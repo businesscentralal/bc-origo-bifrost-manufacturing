@@ -1,7 +1,7 @@
 # Changelog
 
 
-## 28.0.0.0 - 2026-11-30 (first AppSource release)
+## [28.0.0.0] - 2026-11-30 (first AppSource release)
 
 - #44: Requires Business Central 28.2 or later (was 28.5); exception to the 28.0 rule (Gunnar 26.11.2026). `application` in `app/app.json` and `test/app.json` set to 28.2.0.0; version unchanged. The floor is set by `OnBeforeShowReleasedProdOrderDocument` (28.1) and `Inventory Setup."Earliest Allowed Val. Date"` (28.2).
 
@@ -88,7 +88,5 @@
 - The JSON field `status` stays the message outcome (`Success` or `Error`). The record status is `recordStatus` (`New`, `Certified`, `UnderDevelopment`, `Closed`). A production BOM header also returns `lowLevelCode` and `usedOnItems`. A routing header returns `usedOnItems` and not `lowLevelCode`. A version returns neither.
 - `Data.Records.Set` of `Status` on production BOM header 99000771, production BOM version 99000779, routing header 99000763 and routing version 99000786 is refused. Foundation reports that dedicated-field refusal as `PermissionDenied` with a next step that names the message type. `BlockedByWriteGuard` is not the code Foundation returns for this hint.
 - Closed and New are `InvalidParameter`. `PreconditionFailed` is documented and is not raised by these two types. The same status again returns `changed` false and writes nothing. Certification uses `Validate(Status)` and the standard Business Central checks. A version's own commit is suppressed only while the call runs.
-
-## [28.0.0.0]
 
 - Repository scaffolded from Bifrost Subscription Billing setup.
