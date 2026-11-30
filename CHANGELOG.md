@@ -1,7 +1,7 @@
 # Changelog
 
 
-## Unreleased
+## 28.0.0.0 - 2026-11-30 (first AppSource release)
 
 - #44: Requires Business Central 28.2 or later (was 28.5); exception to the 28.0 rule (Gunnar 26.11.2026). `application` in `app/app.json` and `test/app.json` set to 28.2.0.0; version unchanged. The floor is set by `OnBeforeShowReleasedProdOrderDocument` (28.1) and `Inventory Setup."Earliest Allowed Val. Date"` (28.2).
 
