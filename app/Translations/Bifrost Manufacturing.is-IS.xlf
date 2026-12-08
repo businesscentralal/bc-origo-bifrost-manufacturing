@@ -71,8 +71,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2336169679 - NamedType 2153863243" size-unit="char" translate="yes" xml:space="preserve">
           <source>Assign the Bifrost Manufacturing permission set to the users and services that call these message types.</source>
-          <target>Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónusta sem kalla á þessar skeytagerðir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónusta sem kalla á þessar skeytagerðir.</note>
+          <target>Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónustna sem kalla á þessar skeytagerðir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónustna sem kalla á þessar skeytagerðir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType PermissionNoteLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2336169679 - NamedType 4227937506" size-unit="char" translate="yes" xml:space="preserve">

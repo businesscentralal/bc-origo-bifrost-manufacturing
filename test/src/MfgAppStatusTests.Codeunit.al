@@ -40,9 +40,11 @@ codeunit 97684 "Mfg App Status Tests ori"
 
         // [THEN] the app answered itself, is not ready and names the number series step
         Assert.AreEqual('app', TextOf(Entry, 'statusSource'), 'Bifrost Manufacturing answers its own status.');
-        Assert.IsFalse(BoolOf(Entry, 'ready'), 'Not ready without the number series.');
         Assert.AreEqual(OrderNosTextEnTok, TextOf(Entry, 'nextStep'), 'The next step names the number series.');
         Assert.IsFalse(Entry.Contains('nextMessageType'), 'Setup is done on a page, not by a message type.');
+        // Overview readiness is expressed by bucket membership; detail requires the ready field.
+        Entry := ResultOf(Invoke(AppNameTok, 1033));
+        Assert.IsFalse(BoolOf(Entry, 'ready'), 'The detail is not ready without the number series.');
     end;
 
     [Test]
@@ -114,9 +116,11 @@ codeunit 97684 "Mfg App Status Tests ori"
 
         // [THEN] the app is ready and points a caller at a read message type
         Assert.AreEqual('app', TextOf(Entry, 'statusSource'), 'Bifrost Manufacturing answers its own status.');
-        Assert.IsTrue(BoolOf(Entry, 'ready'), 'Ready when the setup is complete.');
         Assert.AreEqual(ReadyTextEnTok, TextOf(Entry, 'nextStep'), 'A ready app suggests a read.');
         Assert.AreEqual(ReadTypeTok, TextOf(Entry, 'nextMessageType'), 'The suggested read is a registered message type.');
+        // Catalogue-backed overview entries omit ready; detail always includes it.
+        Entry := ResultOf(Invoke(AppNameTok, 1033));
+        Assert.IsTrue(BoolOf(Entry, 'ready'), 'The detail is ready when the setup is complete.');
     end;
 
     [Test]
@@ -267,8 +271,7 @@ codeunit 97684 "Mfg App Status Tests ori"
     var
         Token: JsonToken;
     begin
-        if Object.Get(Name, Token) then
-            exit(Token.AsValue().AsBoolean());
-        exit(false);
+        Assert.IsTrue(Object.Get(Name, Token), 'Missing ' + Name);
+        exit(Token.AsValue().AsBoolean());
     end;
 }

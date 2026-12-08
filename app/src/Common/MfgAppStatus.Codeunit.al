@@ -30,7 +30,7 @@ codeunit 10077117 "Mfg App Status ori"
         CapacityTextLbl: Label 'In Manufacturing Setup, choose the unit of measure in Show Capacity In.', Comment = 'is-IS=Veldu í framleiðslugrunni mælieininguna í Sýna afkastagetu í.';
         ReadyNextLbl: Label 'Setup is complete. Check component availability for a production order with Manufacturing.ComponentAvailability.Get.', Comment = 'is-IS=Uppsetningu er lokið. Athugaðu framboð íhluta fyrir framleiðslupöntun með Manufacturing.ComponentAvailability.Get.';
         NoOwnSetupNoteLbl: Label 'Bifrost Manufacturing has no setup page of its own. It uses the Business Central Manufacturing Setup.', Comment = 'is-IS=Bifröst - framleiðsla hefur enga eigin uppsetningarsíðu. Hún notar framleiðslugrunn Business Central.';
-        PermissionNoteLbl: Label 'Assign the Bifrost Manufacturing permission set to the users and services that call these message types.', Comment = 'is-IS=Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónusta sem kalla á þessar skeytagerðir.';
+        PermissionNoteLbl: Label 'Assign the Bifrost Manufacturing permission set to the users and services that call these message types.', Comment = 'is-IS=Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónustna sem kalla á þessar skeytagerðir.';
 
     /// <summary>
     /// Answers Help.Apps.Get for Bifrost Manufacturing only: ready when Manufacturing Setup exists with every
