@@ -32,6 +32,7 @@ permissionset 10077036 "BIFROST Mfg ori"
         codeunit "Mfg Order Read Calc ori" = X,
         codeunit "Mfg Order Read Contract ori" = X,
         codeunit "Mfg Registration ori" = X,
+        codeunit "Mfg App Status ori" = X,
         codeunit "Mfg ProdOrder Contract ori" = X,
         codeunit "Prod Order Create Impl ori" = X,
         codeunit "Prod Order Demand Impl ori" = X,

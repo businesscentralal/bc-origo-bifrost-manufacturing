@@ -39,6 +39,60 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Manufacturing.Routing.SetStatus</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType RoutingHintLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 1783714648" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Capacity unit of measure</source>
+          <target>Mælieining afkastagetu</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mælieining afkastagetu</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType CapacityStepLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 2717479685" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Manufacturing Setup, choose the unit of measure in Show Capacity In.</source>
+          <target>Veldu í framleiðslugrunni mælieininguna í Sýna afkastagetu í.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu í framleiðslugrunni mælieininguna í Sýna afkastagetu í.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType CapacityTextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 291099174" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bifrost Manufacturing has no setup page of its own. It uses the Business Central Manufacturing Setup.</source>
+          <target>Bifröst - framleiðsla hefur enga eigin uppsetningarsíðu. Hún notar framleiðslugrunn Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - framleiðsla hefur enga eigin uppsetningarsíðu. Hún notar framleiðslugrunn Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType NoOwnSetupNoteLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 2380439840" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order number series</source>
+          <target>Númeraraðir framleiðslupantana</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Númeraraðir framleiðslupantana</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType OrderNosStepLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 2222404413" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Manufacturing Setup, choose a number series for planned, firm planned and released production orders.</source>
+          <target>Veldu í framleiðslugrunni númeraröð fyrir áætlaðar, fastáætlaðar og útgefnar framleiðslupantanir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu í framleiðslugrunni númeraröð fyrir áætlaðar, fastáætlaðar og útgefnar framleiðslupantanir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType OrderNosTextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 2153863243" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign the Bifrost Manufacturing permission set to the users and services that call these message types.</source>
+          <target>Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónusta sem kalla á þessar skeytagerðir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónusta sem kalla á þessar skeytagerðir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType PermissionNoteLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 4227937506" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup is complete. Check component availability for a production order with Manufacturing.ComponentAvailability.Get.</source>
+          <target>Uppsetningu er lokið. Athugaðu framboð íhluta fyrir framleiðslupöntun með Manufacturing.ComponentAvailability.Get.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppsetningu er lokið. Athugaðu framboð íhluta fyrir framleiðslupöntun með Manufacturing.ComponentAvailability.Get.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType ReadyNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 2299420513" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing Setup</source>
+          <target>Framleiðslugrunnur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslugrunnur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType SetupStepLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2336169679 - NamedType 3044241580" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Manufacturing Setup and fill in the manufacturing defaults.</source>
+          <target>Opnaðu framleiðslugrunn og fylltu út sjálfgildi framleiðslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu framleiðslugrunn og fylltu út sjálfgildi framleiðslu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType SetupTextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 2318483659" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send Certified or UnderDevelopment.</source>
           <target>Sendu Certified eða UnderDevelopment.</target>

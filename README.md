@@ -12,6 +12,8 @@ consumption, so an agent can operate it end to end. It is built on the same basi
 
 **Microsoft source:** <https://github.com/microsoft/BCApps/tree/main/src/Layers/W1/BaseApp/Manufacturing> (manufacturing is part of the Base Application)
 
+**Setup status:** Bifrost Manufacturing reports its own setup state to Foundation's `Help.Apps.Get` (ready, steps and next step from the Business Central Manufacturing Setup: production order number series and Show Capacity In).
+
 **Status:** production order creation, status changes, journal posting, reversals and BOM/routing operations are implemented.
 
 `Manufacturing.ProductionOrder.Create` creates a Planned or FirmPlanned item order using the configured number series. Call `Manufacturing.ProductionOrder.Refresh` to calculate lines, routing and components. Refresh refuses Released and Finished orders; it never posts. Create preserves the caller transaction under Omit Commit. Refresh always commits because the native BC report commits internally; it refuses Omit Commit with `PreconditionFailed` before any write. Run Refresh as a separate committing operation.
@@ -67,6 +69,8 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 | 97650 | codeunit (test fixture) | Mfg WhereUsed Fixture ori |
 | 97651 | table (test MCP fixture) | Mfg WhereUsed MCP Fixture ori |
 | 10077035 | codeunit | Mfg Registration ori |
+| 10077117 | codeunit | Mfg App Status ori (Help.Apps.Get status subscriber, #50) |
+| 97684 | codeunit (test) | Mfg App Status Tests ori |
 | 10077036 | permissionset | BIFROST Mfg ori |
 | 10077037 | permissionsetextension | BIFROST MfgFull ori |
 | 10077038 | permissionsetextension | BIFROST MfgRead ori |

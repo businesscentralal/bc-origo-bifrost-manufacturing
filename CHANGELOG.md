@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+
+- #50: Requires Bifrost Foundation 28.0.22.0 (was 28.0.16.1) in `app/app.json` and `test/app.json`; BC `application`/`platform`/`runtime` unchanged. New codeunit 10077117 `Mfg App Status ori` answers Foundation's `Help Apps Events ori.OnGetAppStatus` for this app's own id only, so `Help.Apps.Get` shows `statusSource` = `app`: ready when the Business Central Manufacturing Setup exists with planned, firm planned and released production order number series and Show Capacity In; steps MFGSETUP, ORDERNOS, CAPACITY (page Manufacturing Setup), next step `Manufacturing.ComponentAvailability.Get` when ready, two notes in the detail. Read-only (SetLoadFields), no writes. Granted by `BIFROST Mfg ori` and `BIFROST MfgRead ori`. Tests: codeunit 97684 `Mfg App Status Tests ori` (dispatcher, 1033/1039).
 
 ## [28.0.0.0] - 2026-11-30 (first AppSource release)
 
