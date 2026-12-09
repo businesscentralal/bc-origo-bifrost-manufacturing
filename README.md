@@ -26,6 +26,8 @@ consumption, so an agent can operate it end to end. It is built on the same basi
 
 `Manufacturing.WhereUsed.Get` finds the owning assemblies that use an item or production BOM, with date-effective versions, native traversal levels and multiplied quantities. Send `type` (`item` or `productionBOM`), `no`, and optionally `calculationDate` and `multiLevel` (defaults to true). A read role is sufficient. Native levels include both item and BOM nodes; a BOM with no owning item has no assembly result. `Manufacturing.ProductionBOM.ExchangeItem` previews the number of new versions, then replaces the component in new versions only after `expectedCount` confirms that count. It requires Manufacturing write access. The native processing-only report is configured through XML using source variable names; its certification commits are suppressed until the batch succeeds. Existing headers, versions and lines stay unchanged. Exchange refuses Omit Commit before writing, so it runs as a separate committing operation.
 
+`Manufacturing.ProductionJournal.PreviewPost` is an **Outbound** operation with effect `read`. Call it through the outbound read path. It simulates posting and rolls back all journal lines and ledger entries. This changes the caller contract from the first release: callers using the inbound path must switch to outbound. It remains chargeable.
+
 Use `describe_message_type` for parameter, response, error and workflow chapters. Ordinary field reads and edits remain with `Data.Records.Get` and `Data.Records.Set`.
 
 ---
