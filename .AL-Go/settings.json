@@ -1,7 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v9.2/.Modules/settings.schema.json",
   "country": "w1",
-  "assignPremiumPlan": true,
   "artifact": "/sandbox/28.2.54975.58979/w1/latest",
   "appSourceCopMandatoryAffixes": [
     "ori"
@@ -57,7 +56,7 @@
     "tools/SharedAlpacaContainer.ps1",
     "tools/Test-SharedAlpacaContainer.ps1"
   ],
-  "repoVersion": "28.0",
+  "repoVersion": "28.0.1",
   "deliverToAppSource": {
     "productId": "124eb702-1796-486d-b286-fcf2668a0e55",
     "mainAppFolder": "app",
