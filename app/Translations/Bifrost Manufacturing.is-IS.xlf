@@ -1156,9 +1156,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Preview Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4110213185 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Preview the entries that posting output and consumption would create. Changes nothing.</source>
-          <target>Forskoðaðu færslurnar sem bókun afkasta og notkunar myndi búa til. Breytir engu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Forskoðaðu færslurnar sem bókun afkasta og notkunar myndi búa til. Breytir engu.</note>
+          <source>Outbound read operation: preview the entries that posting output and consumption would create. Changes nothing.</source>
+          <target>Útleiðandi lesaðgerð: forskoðaðu færslurnar sem bókun afkasta og notkunar myndi búa til. Breytir engu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Útleiðandi lesaðgerð: forskoðaðu færslurnar sem bókun afkasta og notkunar myndi búa til. Breytir engu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Preview Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2844917344 - NamedType 73661084" size-unit="char" translate="yes" xml:space="preserve">

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- #49: `Manufacturing.ProductionJournal.PreviewPost` changes direction from Inbound to Outbound, with effect `read` and chargeability unchanged. **Caller contract change:** callers must switch from the inbound path to the outbound read path. Preview posting still rolls back and commits no journal lines or ledger entries. Help and README name the direction change. New test codeunit 97690 `Mfg 49 Tests ori` covers bilingual dispatcher metadata, rollback and refusals; no new product objects.
+
 
 ## [28.0.0.0] - 2026-11-30 (first AppSource release)
 

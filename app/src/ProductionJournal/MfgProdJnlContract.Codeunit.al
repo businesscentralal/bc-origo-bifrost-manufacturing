@@ -218,6 +218,8 @@ codeunit 10077071 "Mfg ProdJnl Contract ori"
     begin
         Notes := 'The journal is built with Business Central''s Production Journal Mgt, so flushing methods, routing links, picks and blocked items follow standard rules. ' +
             'The calling user''s own production journal batch is used and never keeps lines from this call. ';
+        if Kind = 1 then
+            Notes += 'PreviewPost is an Outbound read operation. Call it through the outbound read path, not the inbound path. Posting is simulated and rolled back; no journal lines or ledger entries are committed. ';
         if Kind = 2 then
             Notes += 'This call commits. Generic writes: Data.Records.Set on Item Journal Line is deliberately not restricted by this app, because Item Journal Line is shared with every inventory flow and Foundation''s generic journal types stay open; the dedicated type is the supported path for production output and consumption.';
     end;

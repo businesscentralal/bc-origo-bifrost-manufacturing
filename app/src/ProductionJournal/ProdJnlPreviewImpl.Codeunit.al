@@ -32,10 +32,10 @@ codeunit 10077073 "Prod Jnl Preview Impl ori" implements "Msg Interface ori", "M
         exit(Database::"Production Order");
     end;
 
-    /// <summary>Declares an inbound operation.</summary>
+    /// <summary>Declares an outbound read operation.</summary>
     procedure GetMessageDirection(): Enum "Msg Direction ori"
     begin
-        exit("Msg Direction ori"::Inbound);
+        exit("Msg Direction ori"::Outbound);
     end;
 
     /// <summary>Returns localized catalogue text.</summary>
@@ -57,7 +57,7 @@ codeunit 10077073 "Prod Jnl Preview Impl ori" implements "Msg Interface ori", "M
     /// <summary>Returns localized selection text.</summary>
     procedure GetSelectionDescription(): Text
     var
-        ValueLbl: Label 'Preview the entries that posting output and consumption would create. Changes nothing.', Comment = 'is-IS=Forskoðaðu færslurnar sem bókun afkasta og notkunar myndi búa til. Breytir engu.';
+        ValueLbl: Label 'Outbound read operation: preview the entries that posting output and consumption would create. Changes nothing.', Comment = 'is-IS=Útleiðandi lesaðgerð: forskoðaðu færslurnar sem bókun afkasta og notkunar myndi búa til. Breytir engu.';
     begin
         exit(ValueLbl);
     end;
