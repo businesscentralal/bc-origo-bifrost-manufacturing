@@ -21,6 +21,7 @@ permissionsetextension 10077038 "BIFROST MfgRead ori" extends "BIFROST Read ori"
         codeunit "Mfg Order Read Calc ori" = X,
         codeunit "Mfg Order Read Contract ori" = X,
         codeunit "Mfg Registration ori" = X,
+        codeunit "Mfg App Status ori" = X,
         codeunit "Mfg Write Check ori" = X,
         codeunit "Mfg Status Contract ori" = X,
         codeunit "Prod Ord Fin Check Impl ori" = X,

@@ -29,6 +29,8 @@ Allocated ids (record every new id here):
 | 10077114 | codeunit | Prod Order Replan Proc ori |
 | 10077115 | codeunit | Prod Order Reschedule Impl ori (enum value 10077115, Manufacturing.ProductionOrder.Reschedule) |
 | 10077116 | codeunit | Prod Order Reschedule Proc ori |
+| 10077117 | codeunit | Mfg App Status ori |
+| 97684 | codeunit (test) | Mfg App Status Tests ori |
 | 97653 | codeunit (test) | Mfg Reverse Tests ori |
 | 97654 | codeunit (test) | Mfg Reverse Perm Tests ori |
 | 97655 | table (test fixture) | Mfg Reverse MCP Fixture ori |
@@ -206,7 +208,7 @@ Default branch: main
 
 ## Dependencies
 - Base Application (application floor 28.5.0.0)
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.11.669, same floor as Bifrost Subscription Billing)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.22.0, matching app/app.json and test/app.json)
 
 ## Naming Rules
 - Every object carries the `ori` suffix (AppSource mandatory affix), max 30 characters.
