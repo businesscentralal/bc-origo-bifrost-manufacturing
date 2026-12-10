@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- #60: Blank-component refusal on Icelandic base apps now gets the localized explanation (`PlatformCheckExplanation` also matches the session-language "<No. caption> í <table caption>" opening), and test `AC15_BlankComponentNumber_UsesSessionLanguage` asserts the session-language caption in the platform-error part (new test `Scenario_AC05_CaptionOnlyInExplanation_NotAccepted`). No new objects.
+
 - #50: Requires Bifrost Foundation 28.0.22.0 (was 28.0.16.1) in `app/app.json` and `test/app.json`; BC `application`/`platform`/`runtime` unchanged. New codeunit 10077117 `Mfg App Status ori` answers Foundation's `Help Apps Events ori.OnGetAppStatus` for this app's own id only, so `Help.Apps.Get` shows `statusSource` = `app`: ready when the Business Central Manufacturing Setup exists with planned, firm planned and released production order number series and Show Capacity In; steps MFGSETUP, ORDERNOS, CAPACITY (page Manufacturing Setup), next step `Manufacturing.ComponentAvailability.Get` when ready, two notes in the detail. Read-only (SetLoadFields), no writes. Granted by `BIFROST Mfg ori` and `BIFROST MfgRead ori`. Tests: codeunit 97684 `Mfg App Status Tests ori` (dispatcher, 1033/1039).
 
 - #49: `Manufacturing.ProductionJournal.PreviewPost` changes direction from Inbound to Outbound, with effect `read` and chargeability unchanged. **Caller contract change:** callers must switch from the inbound path to the outbound read path. Preview posting still rolls back and commits no journal lines or ledger entries. Help and README name the direction change. New test codeunit 97690 `Mfg 49 Tests ori` covers bilingual dispatcher metadata, rollback and refusals; no new product objects.

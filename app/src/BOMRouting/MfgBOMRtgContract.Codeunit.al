@@ -135,6 +135,8 @@ codeunit 10077086 "Mfg BOMRtg Contract ori"
     /// <param name="PlatformError">The unmodified platform error text.</param>
     /// <returns>The explanation, or empty when the failure is not one of the known checks.</returns>
     local procedure PlatformCheckExplanation(PlatformError: Text): Text
+    var
+        ProductionBOMLine: Record "Production BOM Line";
     begin
         if PlatformError.Contains('circular reference') or PlatformError.Contains('hringvísun') then
             exit(CircularRefExplainTxt);
@@ -147,10 +149,13 @@ codeunit 10077086 "Mfg BOMRtg Contract ori"
         if PlatformError.Contains('sequenced') or PlatformError.Contains('raðað') then
             exit(SequencedExplainTxt);
         // FieldError("No.") stays "No." inside the Icelandic sentence "Tilgreina verður No.".
+        // Icelandic base apps caption the field "Nr.": match the session-language opening built from the captions.
         if PlatformError.Contains('No. must have a value') or
            PlatformError.Contains('You must specify No. in Production BOM Line') or
            PlatformError.Contains('Tilgreina verður No.') or
-           PlatformError.Contains('Nr. verður að hafa gildi')
+           PlatformError.Contains('Nr. verður að hafa gildi') or
+           PlatformError.Contains(ProductionBOMLine.FieldCaption("No.") + ' in ' + ProductionBOMLine.TableCaption()) or
+           PlatformError.Contains(ProductionBOMLine.FieldCaption("No.") + ' í ' + ProductionBOMLine.TableCaption())
         then
             exit(BlankComponentNoExplainTxt);
         exit('');
