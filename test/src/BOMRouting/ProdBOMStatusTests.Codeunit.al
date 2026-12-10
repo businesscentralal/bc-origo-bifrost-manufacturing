@@ -375,12 +375,14 @@ codeunit 97660 "Prod BOM Status Tests ori"
     procedure AC15_BlankComponentNumber_UsesSessionLanguage()
     var
         Header: Record "Production BOM Header";
+        ProductionBOMLine: Record "Production BOM Line";
         Response: JsonObject;
         LanguageIds: List of [Integer];
         BomNo: Code[20];
         OriginalLanguageId: Integer;
         LanguageId: Integer;
         ExpectedExplanation: Text;
+        ExpectedFieldPortion: Text;
     begin
         OriginalLanguageId := GlobalLanguage();
         LanguageIds.Add(1033);
@@ -395,20 +397,48 @@ codeunit 97660 "Prod BOM Status Tests ori"
             // [WHEN] Certification runs in each supported session language.
             GlobalLanguage(LanguageId);
             Response := Lib.SetBomStatus(BomNo, '', 'Certified', false);
+            // The captions are read while the session language is still active.
+            ExpectedFieldPortion := ProductionBOMLine.FieldCaption("No.") + Lib.ExpectedText(' in ', ' í ') + ProductionBOMLine.TableCaption();
             GlobalLanguage(OriginalLanguageId);
 
             // [THEN] The explanation is localized while the platform error, status and context remain safe.
-            Lib.AssertRefusal(Response, 'BusinessCentralError', 'No.');
+            Lib.AssertRefusal(Response, 'BusinessCentralError', '');
             if LanguageId = 1039 then
                 ExpectedExplanation := 'Nr. verður að hafa gildi á línu framleiðsluefnislistans.'
             else
                 ExpectedExplanation := 'No. must have a value on the production BOM line.';
             Assert.IsTrue(Lib.GetText(Response, 'error').StartsWith(ExpectedExplanation), 'The session-language explanation precedes the platform error.');
+            Assert.IsTrue(PlatformErrorPart(Lib.GetText(Response, 'error'), ExpectedExplanation).Contains(ExpectedFieldPortion), 'The platform error must name the field and table in the session language: ' + ExpectedFieldPortion);
             Header.Get(BomNo);
             Assert.AreEqual(Header.Status::New, Header.Status, 'A failed certification must leave the status unchanged.');
             Assert.IsFalse(Context.IsActive(), 'The certification context must be clear after a refusal.');
             Lib.Sweep();
         end;
+    end;
+
+    /// <summary>Verifies that a caption found only in the explanation or the record key is not accepted as the platform error.</summary>
+    [Test]
+    procedure Scenario_AC05_CaptionOnlyInExplanation_NotAccepted()
+    var
+        Explanation: Text;
+        FieldPortion: Text;
+    begin
+        // [GIVEN] An explanation and a field portion that are both session-language independent literals.
+        Explanation := 'Nr. verður að hafa gildi á línu framleiðsluefnislistans.';
+        FieldPortion := 'Nr. í Framl.uppskriftarlína';
+
+        // [WHEN] The caption occurs only in the explanation, or only in the record key.
+        // [THEN] The platform-error part does not contain the field portion.
+        Assert.IsFalse(PlatformErrorPart(Explanation + ' Villa í kerfi.', Explanation).Contains(FieldPortion), 'Caption only in the explanation must fail.');
+        Assert.IsFalse(PlatformErrorPart(Explanation + ' Villa Nr. framleiðsluuppskriftar=''X''.', Explanation).Contains(FieldPortion), 'Caption only in the key must fail.');
+        Assert.IsTrue(PlatformErrorPart(Explanation + ' Tilgreina verður Nr. í Framl.uppskriftarlína Nr.', Explanation).Contains(FieldPortion), 'The real platform wording must pass.');
+    end;
+
+    local procedure PlatformErrorPart(ErrorText: Text; ExpectedExplanation: Text): Text
+    begin
+        if ErrorText.StartsWith(ExpectedExplanation) then
+            exit(CopyStr(ErrorText, StrLen(ExpectedExplanation) + 2));
+        exit(ErrorText);
     end;
 
     local procedure ResponseTextContains(ResponseJson: JsonObject; Fragment: Text): Boolean
