@@ -2,7 +2,7 @@
   "id": "bd08a710-8845-4316-a53b-afd28f21f75a",
   "name": "Bifrost Manufacturing",
   "publisher": "Origo",
-  "version": "28.0.1.0",
+  "version": "28.0.2.0",
   "brief": "Bifrost Manufacturing - message types for manufacturing",
   "description": "Bifröst message types for the manufacturing area of Business Central (production orders, production BOMs, routings, work and machine centers, output and consumption), so an agent can operate it end to end.",
   "url": "https://www.origo.is/",

@@ -56,7 +56,7 @@
     "tools/SharedAlpacaContainer.ps1",
     "tools/Test-SharedAlpacaContainer.ps1"
   ],
-  "repoVersion": "28.0.1",
+  "repoVersion": "28.0.2",
   "deliverToAppSource": {
     "productId": "124eb702-1796-486d-b286-fcf2668a0e55",
     "mainAppFolder": "app",
