@@ -2,7 +2,7 @@
   "id": "564eea9a-e27b-4358-bbae-28d380268382",
   "name": "Bifrost Manufacturing - Tests",
   "publisher": "Origo",
-  "version": "28.0.0.0",
+  "version": "28.0.1.0",
   "brief": "Bifrost Manufacturing - Tests",
   "description": "Tests for Bifrost Manufacturing.",
   "privacyStatement": "https://www.origo.is/um-origo/stefnur/personuverndarstefna",
@@ -21,7 +21,7 @@
       "id": "bd08a710-8845-4316-a53b-afd28f21f75a",
       "name": "Bifrost Manufacturing",
       "publisher": "Origo",
-      "version": "28.0.0.0"
+      "version": "28.0.1.0"
     },
     {
       "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
