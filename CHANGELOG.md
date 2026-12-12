@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- #66 (CI only, Refs OrigoSoftwareSolutions/bc-origo-bifrost-core#1832): sync `.github/workflows/RuntimePackage.yaml` from core `main` at 19d3bfc1c7e25133bdf12ae57bc8cb47ff76cf4b so a matrix major below `app.json` `application` is skipped with a step-summary line instead of failing the job. No AL change, no object IDs.
+
 - #64 (CI only, port of OrigoSoftwareSolutions/bc-origo-bifrost-iceland#394): the Alpaca v2.11 container wait no longer hangs when the Test job reconnects to the container the Default job already started. A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise Test fails after 10 minutes (5 with no new log line) and Default after 20 minutes (10 with no new log line), with a clear message. `tools/SharedAlpacaContainer.ps1` patches the downloaded `Wait-AlpacaContainerReady.psm1` before import; the Alpaca v2.11 fixture `tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1` is registered in `.AL-Go/settings.json` `fullBuildPatterns`, and `tools/Test-SharedAlpacaContainer.ps1` / `tools/Test-BifrostPipeline.ps1` cover the happy, invalid and edge paths. No AL, message type, page or docs change. No new object IDs.
 
 - #60: Blank-component refusal on Icelandic base apps now gets the localized explanation (`PlatformCheckExplanation` also matches the session-language "<No. caption> í <table caption>" opening), and test `AC15_BlankComponentNumber_UsesSessionLanguage` asserts the session-language caption in the platform-error part (new test `Scenario_AC05_CaptionOnlyInExplanation_NotAccepted`). No new objects.
