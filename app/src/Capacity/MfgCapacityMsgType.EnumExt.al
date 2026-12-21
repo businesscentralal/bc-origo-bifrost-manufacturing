@@ -17,4 +17,10 @@ enumextension 10077126 "Mfg Capacity MsgType ori" extends "Message Type ori"
         Caption = 'Manufacturing.CapacityJournal.Post', Locked = true;
         Implementation = "Msg Interface ori" = "Mfg Capacity Post Impl ori", "Msg Discovery ori" = "Mfg Capacity Post Impl ori", "Msg Contract ori" = "Mfg Capacity Post Impl ori", "Msg Confirm ori" = "Mfg Capacity Post Impl ori";
     }
+    /// <summary>Recalculate work or machine center calendar entries for a date range with the native calculation.</summary>
+    value(10077132; "Manufacturing.CapacityCalendar.Calculate")
+    {
+        Caption = 'Manufacturing.CapacityCalendar.Calculate', Locked = true;
+        Implementation = "Msg Interface ori" = "Mfg Capacity Calc Impl ori", "Msg Discovery ori" = "Mfg Capacity Calc Impl ori", "Msg Contract ori" = "Mfg Capacity Calc Impl ori";
+    }
 }

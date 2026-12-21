@@ -21,6 +21,8 @@ codeunit 10077124 "Mfg Capacity Request ori"
         ConflictLbl: Label 'The identifiers refer to different centers.', Comment = 'is-IS=Auðkennin vísa á mismunandi stöðvar.';
         BlockedLbl: Label 'The selected center or its work center is blocked.', Comment = 'is-IS=Valin stöð eða vinnustöð hennar er læst.';
         BlockedNextLbl: Label 'Ask an administrator to review the blocked center before retrying.', Comment = 'is-IS=Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.';
+        NoCalendarLbl: Label 'The work center has no shop calendar.', Comment = 'is-IS=Vinnustöðin er ekki með vinnudagatal.';
+        NoCalendarNextLbl: Label 'Set a shop calendar on the work center with Data.Records.Set, then calculate again.', Comment = 'is-IS=Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.';
         PermissionLbl: Label 'The Manufacturing read role is required.', Comment = 'is-IS=Leshlutverk framleiðslu er áskilið.';
         PermissionNextLbl: Label 'Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.', Comment = 'is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.';
 
@@ -50,6 +52,32 @@ codeunit 10077124 "Mfg Capacity Request ori"
         if not (PeriodType in ['day', 'week', 'month']) then
             exit(Invalid(Argument, 'periodType'));
         exit(ReadCenter(Request, Argument, Center, MachineNo));
+    end;
+
+    /// <summary>Validates strict calendar calculation parameters and requires a shop calendar on the work center.</summary>
+    internal procedure ReadCalculate(var Argument: Record "Message Argument ori"; var Center: Record "Work Center"; var MachineNo: Code[20]; var StartingDate: Date; var EndingDate: Date): Boolean
+    var
+        Request: JsonObject;
+        Allowed: List of [Text];
+        KeyName: Text;
+    begin
+        Request := Argument.GetRequestJson();
+        Allowed := 'type|no|systemId|startingDate|endingDate'.Split('|');
+        foreach KeyName in Request.Keys() do
+            if not Allowed.Contains(KeyName) then
+                exit(Refuse(Argument, "Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownLbl, KeyName), KeyName, FormatNextLbl));
+        if not ReadDate(Request, 'startingDate', Argument, StartingDate) then
+            exit(false);
+        if not ReadDate(Request, 'endingDate', Argument, EndingDate) then
+            exit(false);
+        if EndingDate < StartingDate then
+            exit(Invalid(Argument, 'endingDate'));
+        if not ReadCenter(Request, Argument, Center, MachineNo) then
+            exit(false);
+        Center.Get(Center."No.");
+        if Center."Shop Calendar Code" = '' then
+            exit(Refuse(Argument, "Bifrost Error Code ori"::PreconditionFailed, NoCalendarLbl, 'no/systemId', NoCalendarNextLbl));
+        exit(true);
     end;
 
     /// <summary>Resolves a work or machine center without writing records.</summary>
