@@ -107,6 +107,7 @@ codeunit 97637 "Mfg Reopen Fixture ori"
         Line."Due Date" := Order."Due Date";
         Line."Unit Cost" := 10;
         Line."Cost Amount" := 10;
+        Line."Inventory Posting Group" := Prefix;
         Line.Insert();
         Component.Status := Order.Status;
         Component."Prod. Order No." := Order."No.";

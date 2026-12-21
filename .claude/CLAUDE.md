@@ -19,6 +19,12 @@ Allocated ids (record every new id here):
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077128 | codeunit | Mfg Capacity Post Impl ori (enum value 10077128, Manufacturing.CapacityJournal.Post) |
+| 10077129 | codeunit | Mfg Capacity Post Request ori |
+| 10077130 | codeunit | Mfg Capacity Post Proc ori |
+| 10077131 | codeunit | Mfg Capacity Post Contract ori |
+| 97674 | codeunit (test) | Mfg Capacity Post Tests ori |
+| 97675 | codeunit (test fault) | Mfg Capacity Post Fault ori |
 | 10077123 | codeunit | Mfg Capacity Load Impl ori (enum value 10077123, Manufacturing.CapacityLoad.Get) |
 | 10077124 | codeunit | Mfg Capacity Request ori |
 | 10077125 | codeunit | Mfg Capacity Load Calc ori |
@@ -110,7 +116,7 @@ Allocated ids (record every new id here):
 | 97644 | codeunit (test library) | Mfg Demand Test Lib ori |
 | 97646 | table (test MCP fixture) | Mfg Demand MCP Fixture ori |
 | 97652 | codeunit (test) | Mfg Demand Fixture Tests ori |
-| 97674-97679 | reserved | unused; the story name BOM Routing OmitCommit Tests ori is 32 characters, so 97665 uses the shortened name |
+| 97676-97679 | reserved | unused; the story name BOM Routing OmitCommit Tests ori is 32 characters, so 97665 uses the shortened name |
 
 | 97604 | codeunit (test) | Prod Order Create Tests ori |
 | 97605 | codeunit (test) | Prod Order Refresh Tests ori |

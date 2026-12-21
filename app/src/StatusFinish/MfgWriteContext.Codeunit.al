@@ -16,6 +16,7 @@ codeunit 10077063 "Mfg Write Context ori"
         TargetFinishWithoutOutput: Boolean;
         FinishAcknowledged: Boolean;
         PlanningCount: Integer;
+        CapacityCount: Integer;
         ReverseItems: List of [Integer];
         ReverseCapacity: List of [Integer];
 
@@ -67,6 +68,7 @@ codeunit 10077063 "Mfg Write Context ori"
         TargetFinishWithoutOutput := false;
         FinishAcknowledged := false;
         PlanningCount := 0;
+        CapacityCount := 0;
     end;
 
     /// <summary>Marks that Finish already refused or the caller acknowledged every missing output and consumption warning.</summary>
@@ -113,5 +115,16 @@ codeunit 10077063 "Mfg Write Context ori"
     internal procedure GetPlanningCount(): Integer
     begin
         exit(PlanningCount);
+    end;
+    /// <summary>Carries the validated capacity request count into its posting boundary.</summary>
+    internal procedure SetCapacityCount(Value: Integer)
+    begin
+        CapacityCount := Value;
+    end;
+
+    /// <summary>Returns the validated capacity line count.</summary>
+    internal procedure GetCapacityCount(): Integer
+    begin
+        exit(CapacityCount);
     end;
 }

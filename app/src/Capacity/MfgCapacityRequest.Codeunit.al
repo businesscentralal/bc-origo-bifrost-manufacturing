@@ -10,6 +10,8 @@ codeunit 10077124 "Mfg Capacity Request ori"
     Access = Internal;
 
     var
+        LinePrefix: Text;
+        LineLbl: Label 'Line %1: %2', Comment = '%1 = line index, %2 = refusal, is-IS=Lína %1: %2';
         InvalidLbl: Label 'Invalid value for %1.', Comment = '%1 = parameter, is-IS=Ógilt gildi fyrir %1.';
         MissingLbl: Label '%1 is required.', Comment = '%1 = parameter, is-IS=%1 er áskilið.';
         UnknownLbl: Label 'Unknown parameter %1.', Comment = '%1 = parameter, is-IS=Óþekkt færibreyta %1.';
@@ -50,7 +52,8 @@ codeunit 10077124 "Mfg Capacity Request ori"
         exit(ReadCenter(Request, Argument, Center, MachineNo));
     end;
 
-    local procedure ReadCenter(Request: JsonObject; var Argument: Record "Message Argument ori"; var Center: Record "Work Center"; var MachineNo: Code[20]): Boolean
+    /// <summary>Resolves a work or machine center without writing records.</summary>
+    internal procedure ReadCenter(Request: JsonObject; var Argument: Record "Message Argument ori"; var Center: Record "Work Center"; var MachineNo: Code[20]): Boolean
     var
         Machine: Record "Machine Center";
         Kind: Text;
@@ -111,7 +114,8 @@ codeunit 10077124 "Mfg Capacity Request ori"
         exit(true);
     end;
 
-    local procedure ReadText(Request: JsonObject; Name: Text; Maximum: Integer; Required: Boolean; var Argument: Record "Message Argument ori"; var Value: Text): Boolean
+    /// <summary>Reads one strict JSON string.</summary>
+    internal procedure ReadText(Request: JsonObject; Name: Text; Maximum: Integer; Required: Boolean; var Argument: Record "Message Argument ori"; var Value: Text): Boolean
     var
         Token: JsonToken;
         Raw: Text;
@@ -130,7 +134,8 @@ codeunit 10077124 "Mfg Capacity Request ori"
         exit(true);
     end;
 
-    local procedure ReadDate(Request: JsonObject; Name: Text; var Argument: Record "Message Argument ori"; var Value: Date): Boolean
+    /// <summary>Reads one required ISO date.</summary>
+    internal procedure ReadDate(Request: JsonObject; Name: Text; var Argument: Record "Message Argument ori"; var Value: Date): Boolean
     var
         Raw: Text;
     begin
@@ -163,8 +168,18 @@ codeunit 10077124 "Mfg Capacity Request ori"
         exit(Refuse(Argument, "Bifrost Error Code ori"::PreconditionFailed, BlockedLbl, 'no/systemId', BlockedNextLbl));
     end;
 
+    /// <summary>Names the zero-based request line in shared selector and format refusals.</summary>
+    internal procedure SetLineIndex(Index: Integer)
+    begin
+        LinePrefix := Format(Index, 0, 9);
+    end;
+
     local procedure Refuse(var Argument: Record "Message Argument ori"; ErrorCode: Enum "Bifrost Error Code ori"; MessageText: Text; Parameter: Text; NextStep: Text): Boolean
     begin
+        if LinePrefix <> '' then begin
+            MessageText := StrSubstNo(LineLbl, LinePrefix, MessageText);
+            Parameter := 'lines[' + LinePrefix + '].' + Parameter;
+        end;
         Argument.RespondWithError(ErrorCode, MessageText, Parameter, '', '', NextStep);
         exit(false);
     end;

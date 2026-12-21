@@ -45,6 +45,12 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077128 | codeunit | Mfg Capacity Post Impl ori (enum value 10077128, Manufacturing.CapacityJournal.Post) |
+| 10077129 | codeunit | Mfg Capacity Post Request ori |
+| 10077130 | codeunit | Mfg Capacity Post Proc ori |
+| 10077131 | codeunit | Mfg Capacity Post Contract ori |
+| 97674 | codeunit (test) | Mfg Capacity Post Tests ori |
+| 97675 | codeunit (test fault) | Mfg Capacity Post Fault ori |
 | 10077123 | codeunit | Mfg Capacity Load Impl ori (enum value 10077123, Manufacturing.CapacityLoad.Get) |
 | 10077124 | codeunit | Mfg Capacity Request ori |
 | 10077125 | codeunit | Mfg Capacity Load Calc ori |
@@ -200,7 +206,7 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 | 97644 | codeunit (test library) | Mfg Demand Test Lib ori |
 | 97646 | table (test MCP fixture) | Mfg Demand MCP Fixture ori |
 | 97652 | codeunit (test) | Mfg Demand Fixture Tests ori |
-| 97674-97679 | reserved | unused; the story name BOM Routing OmitCommit Tests ori is 32 characters, so 97665 uses the shortened name |
+| 97676-97679 | reserved | unused; the story name BOM Routing OmitCommit Tests ori is 32 characters, so 97665 uses the shortened name |
 
 The version commit suppression uses a locally bound manual subscriber. Its lifetime is the status call, including exception unwinding; the single-instance context reports that binding without retaining a Boolean after an error.
 
@@ -284,7 +290,9 @@ The response identifies the center and its `capacityUnitOfMeasure`. Each `period
 
 The Bifrost Read role with Manufacturing access is sufficient. Unknown or conflicting identifiers, invalid dates or JSON values, undeclared keys and blocked centers produce structured, logged refusals with a localized next step. A center with no calculated calendar returns zero capacity. Help chapters remain English in both languages; discovery and refusal text are translated to Icelandic.
 
-See [the capacity request and response examples](docs/capacity-load.md). Calendar calculation belongs to #70. Capacity journal posting is not part of this slice.
+See [the capacity request and response examples](docs/capacity-load.md). Calendar calculation belongs to #70.
+
+`Manufacturing.CapacityJournal.Post` posts confirmed capacity lines through native BC. Every line requires a released production order and an operation at the selected center. Unlinked lines are refused under ruling 7912908731 point 6 after two identical native stop-time posting refusals. The request is atomic and requires `expectedCount` equal to its line count plus the Manufacturing posting role. See [capacity journal posting](docs/capacity-journal-post.md).
 
 ## Production planning carry out
 

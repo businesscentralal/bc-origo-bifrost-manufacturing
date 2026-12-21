@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- #30: add `Manufacturing.CapacityJournal.Post` with released-order setup/run/stop/scrap posting and explicit unlinked refusal under the authorized native-failure fallback, strict indexed validation, confirmation, posting permissions and atomic rollback. Add English help, Icelandic discovery/refusals and dispatcher tests for both locales. Objects: codeunits 10077128–10077131, tests 97674–97675; extend capacity enum 10077126, request 10077124 and write context 10077063.
+
 ### Added
 - #31: `Manufacturing.PlanningWorksheet.CarryOut` with count confirmation, localized skips, Planned/Firm Planned native production actions and whole-request rollback. Cancel and Released targets cannot delete or change orders through this operation. New app IDs 10077118–10077122; test IDs 97685–97689 and 97691–97692. Raw fixtures own their posting groups, unit, location, customer, BOM, routing and calculated calendar and remove exact tracked records.
 

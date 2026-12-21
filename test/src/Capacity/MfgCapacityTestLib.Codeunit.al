@@ -1,9 +1,11 @@
 namespace Origo.Bifrost.Manufacturing.Test;
 
+using Microsoft.Inventory.Ledger;
 using Microsoft.Manufacturing.Capacity;
 using Microsoft.Manufacturing.Document;
 using Microsoft.Manufacturing.MachineCenter;
 using Microsoft.Manufacturing.Routing;
+using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.WorkCenter;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
@@ -22,6 +24,7 @@ codeunit 97659 "Mfg Capacity Test Lib ori"
         Order: Record "Production Order";
         Line: Record "Prod. Order Line";
         Machine: Record "Machine Center";
+        StopCode: Record Stop;
         Routing: Record "Routing Header";
         RoutingLine: Record "Routing Line";
         Need: Record "Prod. Order Capacity Need";
@@ -30,8 +33,11 @@ codeunit 97659 "Mfg Capacity Test Lib ori"
     begin
         Cleanup(Prefix);
         BaseFixture.Seed(Prefix, Order);
+        StopCode.Code := Prefix;
+        StopCode.Insert();
         Machine."No." := Prefix + '-M';
         Machine.Validate("Work Center No.", Prefix);
+        Machine."Gen. Prod. Posting Group" := Prefix;
         Machine.Capacity := 1;
         Machine.Efficiency := 100;
         Machine.Insert(true);
@@ -69,6 +75,7 @@ codeunit 97659 "Mfg Capacity Test Lib ori"
         Need: Record "Prod. Order Capacity Need";
         Calendar: Record "Calendar Entry";
         Machine: Record "Machine Center";
+        StopCode: Record Stop;
     begin
         if not (Prefix in ['X30CAPT', 'X30MCPW', 'X30MCPI']) then
             Error('Only owned issue 30 fixture prefixes can be cleaned.');
@@ -79,6 +86,9 @@ codeunit 97659 "Mfg Capacity Test Lib ori"
         Calendar.DeleteAll();
         if Machine.Get(Prefix + '-M') then
             Machine.Delete(false);
+        if StopCode.Get(Prefix) then
+            StopCode.Delete();
+        CleanupPostedCapacity(Prefix);
         BaseFixture.Cleanup(Prefix);
     end;
 
@@ -134,5 +144,27 @@ codeunit 97659 "Mfg Capacity Test Lib ori"
             Assert.AreEqual(Counts[4], Center.Count(), 'Work centers unchanged.');
             Assert.AreEqual(Counts[5], Machine.Count(), 'Machine centers unchanged.');
         end;
+    end;
+    local procedure CleanupPostedCapacity(Prefix: Code[10])
+    var
+        Entry: Record "Capacity Ledger Entry";
+        OtherEntry: Record "Capacity Ledger Entry";
+        Register: Record "Item Register";
+    begin
+        Entry.SetRange("Work Center No.", Prefix);
+        if Entry.FindFirst() then begin
+            Register.SetFilter("From Capacity Entry No.", '>=%1', Entry."Entry No.");
+            Entry.FindLast();
+            Register.SetFilter("To Capacity Entry No.", '<=%1', Entry."Entry No.");
+            if Register.FindSet() then
+                repeat
+                    OtherEntry.SetRange("Entry No.", Register."From Capacity Entry No.", Register."To Capacity Entry No.");
+                    OtherEntry.SetFilter("Work Center No.", '<>%1', Prefix);
+                    if OtherEntry.IsEmpty() and (Register."From Entry No." = 0) and (Register."To Entry No." = 0) then
+                        Register.Delete();
+                until Register.Next() = 0;
+        end;
+        Entry.SetRange("Order No.", '');
+        Entry.DeleteAll();
     end;
 }
