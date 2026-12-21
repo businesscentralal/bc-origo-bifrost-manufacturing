@@ -2,10 +2,12 @@
 
 ## [Unreleased]
 
+- #30: add `Manufacturing.CapacityJournal.Post` with released-order setup/run/stop/scrap posting and explicit unlinked refusal under the authorized native-failure fallback, strict indexed validation, confirmation, posting permissions and atomic rollback. Add English help, Icelandic discovery/refusals and dispatcher tests for both locales. Objects: codeunits 10077128–10077131, tests 97674–97675; extend capacity enum 10077126, request 10077124 and write context 10077063.
+
 ### Added
 - #31: `Manufacturing.PlanningWorksheet.CarryOut` with count confirmation, localized skips, Planned/Firm Planned native production actions and whole-request rollback. Cancel and Released targets cannot delete or change orders through this operation. New app IDs 10077118–10077122; test IDs 97685–97689 and 97691–97692. Raw fixtures own their posting groups, unit, location, customer, BOM, routing and calculated calendar and remove exact tracked records.
 
-## Unreleased
+- #30 (Load slice): add `Manufacturing.CapacityLoad.Get` for work and machine centers, with native effective capacity and scheduled demand, clipped day/ISO-week/month periods, capacity units, two-decimal load and null at zero capacity. Includes strict localized refusals, read-role checks, English help, raw-data AL/MCP fixtures and cleanup. New app objects 10077123–10077127; test objects 97658, 97659, 97670, 97673. Ledger drift for 97618, 97619, 97648 and 97669 was already corrected on main. Calendar calculation is tracked in #70; journal posting remains pending the native unlinked-time constraint.
 
 - #66 (CI only, Refs OrigoSoftwareSolutions/bc-origo-bifrost-core#1832): sync `.github/workflows/RuntimePackage.yaml` from core `main` at 19d3bfc1c7e25133bdf12ae57bc8cb47ff76cf4b so a matrix major below `app.json` `application` is skipped with a step-summary line instead of failing the job. No AL change, no object IDs.
 

@@ -107,6 +107,7 @@ codeunit 97637 "Mfg Reopen Fixture ori"
         Line."Due Date" := Order."Due Date";
         Line."Unit Cost" := 10;
         Line."Cost Amount" := 10;
+        Line."Inventory Posting Group" := Prefix;
         Line.Insert();
         Component.Status := Order.Status;
         Component."Prod. Order No." := Order."No.";
@@ -409,7 +410,7 @@ codeunit 97637 "Mfg Reopen Fixture ori"
         Absence: Record "Calendar Absence Entry";
         OwnedItems: Text;
     begin
-        if not (Prefix in ['X22REOPEN', 'X22MCPEN', 'X22MCPIS', 'X25REV', 'X25OTHER', 'X25MCPEN', 'X25MCPIS']) then
+        if not (Prefix in ['X22REOPEN', 'X22MCPEN', 'X22MCPIS', 'X25REV', 'X25OTHER', 'X25MCPEN', 'X25MCPIS', 'X30CAPT', 'X30MCPW', 'X30MCPI']) then
             Error('Only owned lifecycle fixture prefixes can be cleaned.');
         OwnedItems := Prefix + '-C|' + Prefix + '-P';
         CleanupRegisters(Prefix, OwnedItems);
