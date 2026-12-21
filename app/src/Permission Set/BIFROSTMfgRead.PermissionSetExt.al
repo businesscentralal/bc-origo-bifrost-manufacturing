@@ -12,6 +12,10 @@ using Origo.Bifrost;
 permissionsetextension 10077038 "BIFROST MfgRead ori" extends "BIFROST Read ori"
 {
     Permissions =
+        codeunit "Mfg Capacity Load Impl ori" = X,
+        codeunit "Mfg Capacity Request ori" = X,
+        codeunit "Mfg Capacity Load Calc ori" = X,
+        codeunit "Mfg Capacity Contract ori" = X,
         codeunit "Mfg WhereUsed Impl ori" = X,
         codeunit "Mfg WhereUsed Calc ori" = X,
         codeunit "Mfg WhereUsed Contract ori" = X,

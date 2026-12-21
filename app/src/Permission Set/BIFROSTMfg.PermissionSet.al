@@ -14,6 +14,10 @@ permissionset 10077036 "BIFROST Mfg ori"
     Access = Public;
 
     Permissions =
+        codeunit "Mfg Capacity Load Impl ori" = X,
+        codeunit "Mfg Capacity Request ori" = X,
+        codeunit "Mfg Capacity Load Calc ori" = X,
+        codeunit "Mfg Capacity Contract ori" = X,
         codeunit "Mfg Output Reverse ori" = X,
         codeunit "Mfg Consumption Reverse ori" = X,
         codeunit "Mfg Reverse Plan ori" = X,

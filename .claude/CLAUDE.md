@@ -19,6 +19,15 @@ Allocated ids (record every new id here):
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077123 | codeunit | Mfg Capacity Load Impl ori (enum value 10077123, Manufacturing.CapacityLoad.Get) |
+| 10077124 | codeunit | Mfg Capacity Request ori |
+| 10077125 | codeunit | Mfg Capacity Load Calc ori |
+| 10077126 | enumextension | Mfg Capacity MsgType ori |
+| 10077127 | codeunit | Mfg Capacity Contract ori |
+| 97658 | codeunit (test) | Mfg Capacity Tests ori |
+| 97659 | codeunit (test fixture) | Mfg Capacity Test Lib ori |
+| 97670 | permissionset (test) | Mfg Cap NoGrant ori |
+| 97673 | table (test MCP fixture) | Mfg Capacity MCP Fixture ori |
 | 10077107 | enumextension | Mfg Reverse MsgType ori |
 | 10077108 | codeunit | Mfg Output Reverse ori |
 | 10077109 | codeunit | Mfg Consumption Reverse ori |
@@ -89,7 +98,7 @@ Allocated ids (record every new id here):
 | 97644 | codeunit (test library) | Mfg Demand Test Lib ori |
 | 97646 | table (test MCP fixture) | Mfg Demand MCP Fixture ori |
 | 97652 | codeunit (test) | Mfg Demand Fixture Tests ori |
-| 97670, 97673-97679 | reserved | unused; the story name BOM Routing OmitCommit Tests ori is 32 characters, so 97665 uses the shortened name |
+| 97674-97679 | reserved | unused; the story name BOM Routing OmitCommit Tests ori is 32 characters, so 97665 uses the shortened name |
 
 | 97604 | codeunit (test) | Prod Order Create Tests ori |
 | 97605 | codeunit (test) | Prod Order Refresh Tests ori |

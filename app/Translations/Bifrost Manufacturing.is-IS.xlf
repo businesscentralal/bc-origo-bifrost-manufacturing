@@ -2451,6 +2451,90 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - framleiðslubókun</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST MfgPost ori - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1341641878 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read work or machine center capacity, allocated time and availability by period.</source>
+          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341641878 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read work or machine center capacity, allocated time and availability by period.</source>
+          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetKeywords - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341641878 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read work or machine center capacity, allocated time and availability by period.</source>
+          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 4221581950" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected center or its work center is blocked.</source>
+          <target>Valin stöð eða vinnustöð hennar er læst.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valin stöð eða vinnustöð hennar er læst.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType BlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 3928552519" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to review the blocked center before retrying.</source>
+          <target>Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType BlockedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 650235816" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The identifiers refer to different centers.</source>
+          <target>Auðkennin vísa á mismunandi stöðvar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Auðkennin vísa á mismunandi stöðvar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType ConflictLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 4063910082" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the parameters and formats documented by describe_message_type.</source>
+          <target>Notaðu færibreytur og snið sem describe_message_type lýsir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu færibreytur og snið sem describe_message_type lýsir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FormatNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1066607173" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid value for %1.</source>
+          <target>Ógilt gildi fyrir %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Ógilt gildi fyrir %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType InvalidLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2313980857" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read the centers with Data.Records.Get and send matching identifiers.</source>
+          <target>Lestu stöðvarnar með Data.Records.Get og sendu samsvarandi auðkenni.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu stöðvarnar með Data.Records.Get og sendu samsvarandi auðkenni.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType LookupNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is required.</source>
+          <target>%1 er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=%1 er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType MissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected work or machine center was not found.</source>
+          <target>Valin vinnu- eða vélastöð fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valin vinnu- eða vélastöð fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Manufacturing read role is required.</source>
+          <target>Leshlutverk framleiðslu er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leshlutverk framleiðslu er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType PermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.</source>
+          <target>Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType PermissionNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown parameter %1.</source>
+          <target>Óþekkt færibreyta %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Óþekkt færibreyta %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType UnknownLbl</note>
+        </trans-unit>
       </group>
     </body>
   </file>
