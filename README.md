@@ -266,7 +266,7 @@ permissions are checked separately in fresh sessions on Foundation main.
 
 ## Capacity load (#30)
 
-`Manufacturing.CapacityLoad.Get` reads work or machine center load without changing business data. Send `type` (`workCenter` or `machineCenter`), `no` or `systemId`, inclusive `startingDate` and `endingDate` in YYYY-MM-DD format, and `periodType` (`day`, `week`, `month`). If both identifiers are supplied, they must agree.
+`Manufacturing.CapacityLoad.Get` reads work or machine center load without changing business data. Send `type` (`workCenter` or `machineCenter`), `no` or `systemId`, inclusive `startingDate` and `endingDate` in YYYY-MM-DD format, and `periodType` (`day`, `week`, `month`). Send exactly one identifier. A conflicting pair returns ConflictingIdentifiers; a matching pair returns InvalidParameterFormat.
 
 The response identifies the center and its `capacityUnitOfMeasure`. Each `periods[]` row contains inclusive dates, effective `capacity`, `allocatedQuantity`, `availability` (capacity minus allocation), and `loadPercent` (allocation / capacity × 100, rounded to two decimals). At zero capacity, `loadPercent` is JSON null. ISO weeks start Monday; first and last periods are clipped to the requested dates. Demand follows the same native FlowFields as Work Center Load and Machine Center Load, including all production-order statuses. The native pages display the percentage to one decimal.
 

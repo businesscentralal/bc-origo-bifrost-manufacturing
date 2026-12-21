@@ -25,7 +25,7 @@ codeunit 10077127 "Mfg Capacity Contract ori"
         Contract: Codeunit "Msg Contract Mgt ori";
     begin
         Target.Add(Contract.TargetEntry('data.no', 'code', 'Work or machine center number, together with type.'));
-        Target.Add(Contract.TargetEntry('data.systemId', 'guid', 'Center SystemId; any supplied number must identify the same center.'));
+        Target.Add(Contract.TargetEntry('data.systemId', 'guid', 'Center SystemId instead of no; send exactly one identifier.'));
     end;
 
     /// <summary>Documents all accepted parameters.</summary>
@@ -35,7 +35,7 @@ codeunit 10077127 "Mfg Capacity Contract ori"
     begin
         Parameters.Add(Contract.Parameter('type', 'string', true, 'workCenter or machineCenter; case-sensitive.'));
         Parameters.Add(Contract.Parameter('no', 'string', false, 'Nonblank center number, at most 20 characters; required unless systemId is supplied.'));
-        Parameters.Add(Contract.Parameter('systemId', 'string', false, 'Nonzero center GUID, at most 38 characters; required unless no is supplied. Supplied identifiers must agree.'));
+        Parameters.Add(Contract.Parameter('systemId', 'string', false, 'Nonzero center GUID, at most 38 characters; send exactly one of no or systemId. A conflicting pair returns ConflictingIdentifiers; a matching pair returns InvalidParameterFormat.'));
         Parameters.Add(Contract.Parameter('startingDate', 'string', true, 'Inclusive first date, YYYY-MM-DD.'));
         Parameters.Add(Contract.Parameter('endingDate', 'string', true, 'Inclusive last date, YYYY-MM-DD, on or after startingDate.'));
         Parameters.Add(Contract.Parameter('periodType', 'string', true, 'day, week or month. Weeks start Monday. First and last periods are clipped to the date range.'));
@@ -63,7 +63,7 @@ codeunit 10077127 "Mfg Capacity Contract ori"
         Contract: Codeunit "Msg Contract Mgt ori";
     begin
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'A required parameter or center identity is missing.', 'Send type, no or systemId, startingDate, endingDate and periodType.'));
-        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A parameter is blank, has the wrong JSON type, length or format, or the date range is reversed.', 'Use the documented formats and a non-reversed date range.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A parameter is blank, has the wrong JSON type, length or format, both matching identifiers are supplied, or the date range is reversed.', 'Use the documented formats and a non-reversed date range.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'An undeclared parameter was supplied.', 'Remove the unknown key.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The center or parent work center was not found.', 'Read the centers with Data.Records.Get and correct the identifiers.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'Supplied identifiers refer to different centers.', 'Send identifiers for the same center.'));

@@ -235,8 +235,7 @@ codeunit 97658 "Mfg Capacity Tests ori"
         Request.Add('systemId', Format(Other.SystemId, 0, 4));
         Fixture.Refusal(Request, 'ConflictingIdentifiers');
         Request.Replace('systemId', Format(Center.SystemId, 0, 4));
-        foreach LanguageId in Languages do
-            Success(Fixture.Invoke(Request, LanguageId));
+        Fixture.Refusal(Request, 'InvalidParameterFormat');
         Request.Remove('no');
         foreach LanguageId in Languages do
             Success(Fixture.Invoke(Request, LanguageId));
@@ -260,8 +259,9 @@ codeunit 97658 "Mfg Capacity Tests ori"
         Fixture.Refusal(Request, 'PreconditionFailed');
         Machine.Blocked := false;
         Machine.Modify();
-        Request.Remove('no');
         Request.Add('systemId', Format(Machine.SystemId, 0, 4));
+        Fixture.Refusal(Request, 'InvalidParameterFormat');
+        Request.Remove('no');
         foreach LanguageId in Languages do
             Success(Fixture.Invoke(Request, LanguageId));
         Other.Delete();

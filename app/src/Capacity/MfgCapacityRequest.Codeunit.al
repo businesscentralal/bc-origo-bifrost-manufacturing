@@ -78,8 +78,11 @@ codeunit 10077124 "Mfg Capacity Request ori"
             if IdText <> '' then begin
                 if not Center.GetBySystemId(Id) then
                     exit(NotFound(Argument));
-                if (Number <> '') and (Center."No." <> UpperCase(Number)) then
-                    exit(Conflict(Argument));
+                if Number <> '' then begin
+                    if Center."No." <> UpperCase(Number) then
+                        exit(Conflict(Argument));
+                    exit(Invalid(Argument, 'no/systemId'));
+                end;
             end else
                 if not Center.Get(Number) then
                     exit(NotFound(Argument));
@@ -89,8 +92,11 @@ codeunit 10077124 "Mfg Capacity Request ori"
             if IdText <> '' then begin
                 if not Machine.GetBySystemId(Id) then
                     exit(NotFound(Argument));
-                if (Number <> '') and (Machine."No." <> UpperCase(Number)) then
-                    exit(Conflict(Argument));
+                if Number <> '' then begin
+                    if Machine."No." <> UpperCase(Number) then
+                        exit(Conflict(Argument));
+                    exit(Invalid(Argument, 'no/systemId'));
+                end;
             end else
                 if not Machine.Get(Number) then
                     exit(NotFound(Argument));

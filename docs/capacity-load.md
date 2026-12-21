@@ -22,7 +22,7 @@ Read effective capacity and scheduled production demand for a work or machine ce
 | --- | --- | --- |
 | type | Yes | `workCenter` or `machineCenter` |
 | no | Unless systemId is provided | Nonblank center number, at most 20 characters |
-| systemId | Unless no is provided | Nonzero center GUID, at most 38 characters; supplied identifiers must agree |
+| systemId | Unless no is provided | Nonzero center GUID, at most 38 characters; send exactly one of no or systemId |
 | startingDate | Yes | Inclusive YYYY-MM-DD date |
 | endingDate | Yes | Inclusive YYYY-MM-DD date on or after startingDate |
 | periodType | Yes | `day`, `week` or `month`; weeks start Monday |
@@ -41,7 +41,7 @@ Illustrative quantities for a center whose capacity unit is hours:
 
 ## Error Response
 
-`MissingParameter`, `InvalidParameterFormat`, `UnknownParameter`, `RecordNotFound`, `ConflictingIdentifiers`, `PermissionDenied` and `PreconditionFailed` return `status: Error`, the error code, an explanation and `nextStep`. Refusals change no business records and are recorded in Foundation's message log. A blocked machine center or blocked parent work center is refused. A missing calendar returns zero capacity.
+`MissingParameter`, `InvalidParameterFormat`, `UnknownParameter`, `RecordNotFound`, `ConflictingIdentifiers`, `PermissionDenied` and `PreconditionFailed` return `status: Error`, the error code, an explanation and `nextStep`. Refusals change no business records and are recorded in Foundation's message log. A conflicting identifier pair returns ConflictingIdentifiers; a matching pair returns InvalidParameterFormat. A blocked machine center or blocked parent work center is refused. A missing calendar returns zero capacity.
 
 ## Configuration
 
