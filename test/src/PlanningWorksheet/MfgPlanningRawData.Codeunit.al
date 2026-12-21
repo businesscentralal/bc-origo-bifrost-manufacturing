@@ -37,7 +37,7 @@ codeunit 97691 "Mfg Planning RawData ori"
         Item.Validate("Replenishment System", Item."Replenishment System"::"Prod. Order");
         Item.Validate("Reordering Policy", Item."Reordering Policy"::Order);
         Item.Validate("Manufacturing Policy", Item."Manufacturing Policy"::"Make-to-Order");
-        Item.Validate("Flushing Method", Item."Flushing Method"::Manual);
+        Item.Validate("Flushing Method", Item."Flushing Method"::"Pick + Manual");
         Item.Modify(true);
     end;
 
