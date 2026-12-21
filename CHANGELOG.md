@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+### Added
+- #31: `Manufacturing.PlanningWorksheet.CarryOut` with count confirmation, localized skips, Planned/Firm Planned native production actions and whole-request rollback. Cancel and Released targets cannot delete or change orders through this operation. New app IDs 10077118–10077122; test IDs 97685–97689 and 97691–97692. Raw fixtures own their posting groups, unit, location, customer, BOM, routing and calculated calendar and remove exact tracked records.
 
 - #30 (Load slice): add `Manufacturing.CapacityLoad.Get` for work and machine centers, with native effective capacity and scheduled demand, clipped day/ISO-week/month periods, capacity units, two-decimal load and null at zero capacity. Includes strict localized refusals, read-role checks, English help, raw-data AL/MCP fixtures and cleanup. New app objects 10077123–10077127; test objects 97658, 97659, 97670, 97673. Ledger drift for 97618, 97619, 97648 and 97669 was already corrected on main. Calendar calculation is tracked in #70; journal posting remains pending the native unlinked-time constraint.
 
