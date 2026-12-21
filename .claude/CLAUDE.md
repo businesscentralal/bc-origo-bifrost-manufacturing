@@ -19,6 +19,16 @@ Allocated ids (record every new id here):
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077118 | codeunit | Mfg Planning Impl ori (enum value 10077118, Manufacturing.PlanningWorksheet.CarryOut) |
+| 10077119 | codeunit | Mfg Planning Plan ori |
+| 10077120 | codeunit | Mfg Planning Proc ori |
+| 10077121 | codeunit | Mfg Planning Contract ori |
+| 10077122 | enumextension | Mfg Planning MsgType ori |
+| 97685 | codeunit (test) | Mfg Planning Tests ori |
+| 97686 | codeunit (test library) | Mfg Planning Test Lib ori |
+| 97687 | codeunit (test) | Mfg Planning Perm Tests ori |
+| 97688 | table (test MCP fixture) | Mfg Planning MCP Fixture ori |
+| 97689 | codeunit (test MCP fixture) | Mfg Planning MCP Tests ori |
 | 10077107 | enumextension | Mfg Reverse MsgType ori |
 | 10077108 | codeunit | Mfg Output Reverse ori |
 | 10077109 | codeunit | Mfg Consumption Reverse ori |

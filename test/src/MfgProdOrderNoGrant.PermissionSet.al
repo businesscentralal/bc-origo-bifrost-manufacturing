@@ -12,7 +12,13 @@ permissionset 97609 "Mfg NoGrant Tst ori"
     Assignable = true;
     Caption = 'Mfg permission test', Locked = true;
     IncludedPermissionSets = "Mfg Platform Tst ori";
-    Permissions = codeunit "Mfg Test Data ori" = X,
+    Permissions = table "Mfg Planning MCP Fixture ori" = X,
+                  tabledata "Mfg Planning MCP Fixture ori" = RIMD,
+                  codeunit "Mfg Planning Test Lib ori" = X,
+                  codeunit "Mfg Planning Tests ori" = X,
+                  codeunit "Mfg Planning Perm Tests ori" = X,
+                  codeunit "Mfg Planning MCP Tests ori" = X,
+                  codeunit "Mfg Test Data ori" = X,
                   codeunit "Mfg ProdOrder Perm Tests ori" = X,
                   codeunit "BOM Routing Test Lib ori" = X,
                   codeunit "BOM Routing Perm Tests ori" = X,

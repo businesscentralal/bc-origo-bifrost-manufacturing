@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- #31: `Manufacturing.PlanningWorksheet.CarryOut` with count confirmation, localized skips, Planned/Firm Planned native production actions and whole-request rollback. Cancel and Released targets cannot delete or change orders through this operation. New app IDs 10077118–10077122; test IDs 97685–97689.
+
 ## Unreleased
 
 - #66 (CI only, Refs OrigoSoftwareSolutions/bc-origo-bifrost-core#1832): sync `.github/workflows/RuntimePackage.yaml` from core `main` at 19d3bfc1c7e25133bdf12ae57bc8cb47ff76cf4b so a matrix major below `app.json` `application` is skipped with a step-summary line instead of failing the job. No AL change, no object IDs.

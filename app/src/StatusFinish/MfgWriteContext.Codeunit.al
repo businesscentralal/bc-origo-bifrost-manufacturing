@@ -15,6 +15,7 @@ codeunit 10077063 "Mfg Write Context ori"
         TargetUpdateUnitCost: Boolean;
         TargetFinishWithoutOutput: Boolean;
         FinishAcknowledged: Boolean;
+        PlanningCount: Integer;
         ReverseItems: List of [Integer];
         ReverseCapacity: List of [Integer];
 
@@ -65,6 +66,7 @@ codeunit 10077063 "Mfg Write Context ori"
         TargetUpdateUnitCost := false;
         TargetFinishWithoutOutput := false;
         FinishAcknowledged := false;
+        PlanningCount := 0;
     end;
 
     /// <summary>Marks that Finish already refused or the caller acknowledged every missing output and consumption warning.</summary>
@@ -100,5 +102,16 @@ codeunit 10077063 "Mfg Write Context ori"
     begin
         if FinishAcknowledged then
             ShowWarning := false;
+    end;
+    /// <summary>Carries the confirmed eligible line count into the planning write boundary.</summary>
+    internal procedure SetPlanningCount(Value: Integer)
+    begin
+        PlanningCount := Value;
+    end;
+
+    /// <summary>Returns the confirmed planning count for revalidation.</summary>
+    internal procedure GetPlanningCount(): Integer
+    begin
+        exit(PlanningCount);
     end;
 }
