@@ -54,7 +54,7 @@ codeunit 97685 "Mfg Planning Tests ori"
             Routing.SetRange("Prod. Order No.", Order."No.");
             Assert.IsFalse(Routing.IsEmpty(), 'Planning routing was transferred.');
             Lib.CleanupWorksheet(Batch);
-            Schedule.Cleanup(Item."No.");
+            Lib.CleanupItem(Item."No.");
             Clear(ItemNos);
             ItemNos.Add(Item."No.");
             Demand.Cleanup(Sales, ItemNos);
@@ -85,7 +85,7 @@ codeunit 97685 "Mfg Planning Tests ori"
         SupportedActions.Add(Action::"Resched. & Chg. Qty.");
         foreach LanguageId in Languages() do
             foreach Action in SupportedActions do begin
-                Schedule.CreateRefreshedOrder(Item, Order);
+                Lib.CreateRefreshedOrder(Item, Order);
                 Lib.CreateWorksheet(Batch);
                 Lib.CreateLine(Batch, Line, Item, 10000);
                 if Action = Action::Reschedule then
@@ -104,7 +104,7 @@ codeunit 97685 "Mfg Planning Tests ori"
                 Assert.AreEqual(Line.Quantity, Order.Quantity, 'The suggested quantity is applied.');
                 Assert.AreEqual(Line."Due Date", Order."Due Date", 'The suggested date is applied.');
                 Lib.CleanupWorksheet(Batch);
-                Schedule.Cleanup(Item."No.");
+                Lib.CleanupItem(Item."No.");
             end;
     end;
 
@@ -129,7 +129,7 @@ codeunit 97685 "Mfg Planning Tests ori"
         SupplySystems.Add(Replenishment::Transfer);
         SupplySystems.Add(Replenishment::Assembly);
         foreach LanguageId in Languages() do begin
-            Schedule.CreateRefreshedOrder(Item, Order);
+            Lib.CreateRefreshedOrder(Item, Order);
             OrderLine.SetRange(Status, Order.Status);
             OrderLine.SetRange("Prod. Order No.", Order."No.");
             OrderLineCount := OrderLine.Count();
@@ -161,7 +161,7 @@ codeunit 97685 "Mfg Planning Tests ori"
             Assert.IsTrue(Order.Get(Order.Status, Order."No."), 'Cancel keeps its referenced order.');
             Assert.AreEqual(OrderLineCount, OrderLine.Count(), 'Cancel keeps every referenced production line.');
             Lib.CleanupWorksheet(Batch);
-            Schedule.Cleanup(Item."No.");
+            Lib.CleanupItem(Item."No.");
             Clear(Lines);
         end;
     end;
@@ -182,7 +182,7 @@ codeunit 97685 "Mfg Planning Tests ori"
     begin
         // Story #31 clarification 1 | Time: WorkDate | Risk: None.
         foreach LanguageId in Languages() do begin
-            Schedule.CreateRefreshedOrder(Item, Order);
+            Lib.CreateRefreshedOrder(Item, Order);
             StatusResponse := StatusLib.ChangeStatus(Order, 'Released', 1, LanguageId);
             AssertSuccess(StatusResponse);
             StatusLib.ReadBack(StatusResponse, Order);
@@ -203,7 +203,7 @@ codeunit 97685 "Mfg Planning Tests ori"
             Order.Get(Order.Status, Order."No.");
             Assert.AreEqual(BeforeQuantity, Order.Quantity, 'Released quantity remains unchanged.');
             Lib.CleanupWorksheet(Batch);
-            Schedule.Cleanup(Item."No.");
+            Lib.CleanupItem(Item."No.");
             Clear(Lines);
         end;
     end;
@@ -221,7 +221,7 @@ codeunit 97685 "Mfg Planning Tests ori"
     begin
         // Story #31 clarification 4 | Time: WorkDate +12D | Risk: late native item lookup must fail.
         foreach LanguageId in Languages() do begin
-            Schedule.CreateRefreshedOrder(Item, Order);
+            Lib.CreateRefreshedOrder(Item, Order);
             BeforeQuantity := Order.Quantity;
             BeforeDue := Order."Due Date";
             Lib.CreateWorksheet(Batch);
@@ -241,7 +241,7 @@ codeunit 97685 "Mfg Planning Tests ori"
             Line."No." := Item."No.";
             Line.Modify(false);
             Lib.CleanupWorksheet(Batch);
-            Schedule.Cleanup(Item."No.");
+            Lib.CleanupItem(Item."No.");
         end;
     end;
 
@@ -257,8 +257,7 @@ codeunit 97685 "Mfg Planning Tests ori"
     begin
         // Story #31 C1/clarification 2 | Time: WorkDate | Risk: None.
         foreach LanguageId in Languages() do begin
-            Data.SetupNumbering(false);
-            Data.CreateItem(Item);
+            Lib.CreateItem(Item);
             Lib.CreateWorksheet(Batch);
             Lib.CreateLine(Batch, Line, Item, 10000);
             Commit();
@@ -324,7 +323,10 @@ codeunit 97685 "Mfg Planning Tests ori"
             Request := Lib.Request(Batch, 1);
             Request.Replace('worksheetTemplateName', '12345678901');
             Lib.Refusal(Request, 'InvalidParameter', LanguageId);
+            Request := Lib.Request(Batch, 1);
+            Lib.Refusal(Request, 'PreconditionFailed', LanguageId, true);
             Lib.CleanupWorksheet(Batch);
+            Lib.CleanupItem(Item."No.");
             Clear(Lines);
         end;
     end;
@@ -343,8 +345,7 @@ codeunit 97685 "Mfg Planning Tests ori"
     begin
         // Story #31 clarification 2/AC05 | Time: WorkDate +12D | Risk: None.
         foreach LanguageId in Languages() do begin
-            Data.SetupNumbering(false);
-            Data.CreateItem(Item);
+            Lib.CreateItem(Item);
             Lib.CreateWorksheet(Batch);
             Lib.CreateLine(Batch, Line, Item, 10000);
             Lines.Add(10000);
@@ -360,7 +361,7 @@ codeunit 97685 "Mfg Planning Tests ori"
             Order.FindFirst();
             Assert.AreEqual(Order.Status::Planned, Order.Status, 'Explicit Planned is honored for New.');
             Lib.CleanupWorksheet(Batch);
-            Schedule.Cleanup(Item."No.");
+            Lib.CleanupItem(Item."No.");
             Order.Reset();
             Clear(Lines);
         end;

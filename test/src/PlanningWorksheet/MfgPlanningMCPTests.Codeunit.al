@@ -44,7 +44,6 @@ codeunit 97689 "Mfg Planning MCP Tests ori"
         Sales: Record "Sales Header";
         Batch: Record "Requisition Wksh. Name";
         Lib: Codeunit "Mfg Planning Test Lib ori";
-        Schedule: Codeunit "Mfg Schedule Test Lib ori";
         Demand: Codeunit "Mfg Demand Test Lib ori";
         Assert: Codeunit "Library Assert";
         ItemNos: List of [Code[20]];
@@ -56,10 +55,10 @@ codeunit 97689 "Mfg Planning MCP Tests ori"
         Batch."Worksheet Template Name" := Fixture."Template Name";
         Batch.Name := Fixture."Batch Name";
         Lib.CleanupWorksheet(Batch);
-        Schedule.Cleanup(Fixture."Item No.");
         ItemNos.Add(Fixture."Item No.");
         if Sales.Get(Sales."Document Type"::Order, Fixture."Sales No.") then
             Demand.Cleanup(Sales, ItemNos);
+        Lib.CleanupItem(Fixture."Item No.");
         Fixture.Delete();
         Commit();
     end;

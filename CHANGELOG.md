@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Added
-- #31: `Manufacturing.PlanningWorksheet.CarryOut` with count confirmation, localized skips, Planned/Firm Planned native production actions and whole-request rollback. Cancel and Released targets cannot delete or change orders through this operation. New app IDs 10077118–10077122; test IDs 97685–97689.
+- #31: `Manufacturing.PlanningWorksheet.CarryOut` with count confirmation, localized skips, Planned/Firm Planned native production actions and whole-request rollback. Cancel and Released targets cannot delete or change orders through this operation. New app IDs 10077118–10077122; test IDs 97685–97689 and 97691–97692. Raw fixtures own their posting groups, unit, location, customer, BOM, routing and calculated calendar and remove exact tracked records.
 
 ## Unreleased
 

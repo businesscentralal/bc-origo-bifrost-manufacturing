@@ -55,6 +55,8 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 | 97687 | codeunit (test) | Mfg Planning Perm Tests ori |
 | 97688 | table (test MCP fixture) | Mfg Planning MCP Fixture ori |
 | 97689 | codeunit (test MCP fixture) | Mfg Planning MCP Tests ori |
+| 97691 | codeunit (raw test fixture) | Mfg Planning RawData ori |
+| 97692 | table (raw fixture ownership) | Mfg Planning Owned ori |
 | 10077107 | enumextension | Mfg Reverse MsgType ori |
 | 10077108 | codeunit | Mfg Output Reverse ori |
 | 10077109 | codeunit | Mfg Consumption Reverse ori |

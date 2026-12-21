@@ -14,6 +14,7 @@ codeunit 97686 "Mfg Planning Test Lib ori"
 {
     var
         Data: Codeunit "Mfg Test Data ori";
+        Raw: Codeunit "Mfg Planning RawData ori";
         Assert: Codeunit "Library Assert";
 
     /// <summary>Creates a uniquely named planning worksheet without using demonstration data.</summary>
@@ -35,13 +36,10 @@ codeunit 97686 "Mfg Planning Test Lib ori"
     procedure CalculateDemand(var Item: Record Item; var Sales: Record "Sales Header"; var Batch: Record "Requisition Wksh. Name"; var Line: Record "Requisition Line")
     var
         Calculate: Report "Calculate Plan - Plan. Wksh.";
-        Demand: Codeunit "Mfg Demand Test Lib ori";
-        ItemNos: List of [Code[20]];
+
     begin
-        Data.SetupNumbering(false);
-        Data.CreateManufacturedItem(Item);
-        ItemNos.Add(Item."No.");
-        Demand.CreateSalesOrder(Sales, ItemNos, true);
+        Raw.CreateItem(Item, true);
+        Raw.CreateDemand(Item, Sales);
         CreateWorksheet(Batch);
         Item.SetRecFilter();
         Commit();
@@ -96,6 +94,43 @@ codeunit 97686 "Mfg Planning Test Lib ori"
         Line.Modify(true);
     end;
 
+    /// <summary>Creates an item from raw owned posting groups and units.</summary>
+    procedure CreateItem(var Item: Record Item)
+    begin
+        Raw.CreateItem(Item, false);
+    end;
+
+    /// <summary>Creates and refreshes an owned manufactured order through the public dispatcher.</summary>
+    procedure CreateRefreshedOrder(var Item: Record Item; var Order: Record "Production Order")
+    var
+        Schedule: Codeunit "Mfg Schedule Test Lib ori";
+        Response: JsonObject;
+        Text: Text;
+    begin
+        Raw.CreateItem(Item, true);
+        Data.CreateOrder(Order, Item, Order.Status::"Firm Planned");
+        Commit();
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.ProductionOrder.Refresh", Schedule.RefreshRequest(Order), 1033, false);
+        Response.WriteTo(Text);
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), Text);
+        Order.Get(Order.Status, Order."No.");
+    end;
+
+    /// <summary>Removes owned production orders and every exact raw fixture record.</summary>
+    procedure CleanupItem(ItemNo: Code[20])
+    var
+        Item: Record Item;
+        Owned: Record "Mfg Planning Owned ori";
+        Schedule: Codeunit "Mfg Schedule Test Lib ori";
+    begin
+        Schedule.Cleanup(ItemNo);
+        Raw.Cleanup(ItemNo);
+        Assert.IsFalse(Item.Get(ItemNo), 'Owned parent item is removed.');
+        Owned.SetRange(Owner, CopyStr(ItemNo, 1, 10));
+        Assert.RecordIsEmpty(Owned);
+        Commit();
+    end;
+
     /// <summary>Builds a worksheet request, omitting confirmation when the count is negative.</summary>
     procedure Request(Batch: Record "Requisition Wksh. Name"; ExpectedCount: Integer): JsonObject
     var
@@ -115,7 +150,7 @@ codeunit 97686 "Mfg Planning Test Lib ori"
     end;
 
     /// <summary>Asserts the worksheet and business counts remain unchanged and the refusal is logged with a next step.</summary>
-    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer)
+    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer; OmitCommit: Boolean := false)
     var
         Line: Record "Requisition Line";
         Order: Record "Production Order";
@@ -130,7 +165,7 @@ codeunit 97686 "Mfg Planning Test Lib ori"
         LineCount := Line.Count();
         OrderCount := Order.Count();
         OrderLineCount := OrderLine.Count();
-        Response := Data.Invoke("Message Type ori"::"Manufacturing.PlanningWorksheet.CarryOut", Payload, LanguageId, false, MessageId);
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.PlanningWorksheet.CarryOut", Payload, LanguageId, OmitCommit, MessageId);
         Data.AssertRefusal(Response, Code);
         Logger.AssertLoggedError(MessageId, Code);
         Assert.AreEqual(LineCount, Line.Count(), 'Refusal must preserve worksheet lines.');
