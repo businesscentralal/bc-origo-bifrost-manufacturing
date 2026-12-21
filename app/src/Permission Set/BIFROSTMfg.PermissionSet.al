@@ -14,6 +14,10 @@ permissionset 10077036 "BIFROST Mfg ori"
     Access = Public;
 
     Permissions =
+        codeunit "Mfg Planning Impl ori" = X,
+        codeunit "Mfg Planning Plan ori" = X,
+        codeunit "Mfg Planning Proc ori" = X,
+        codeunit "Mfg Planning Contract ori" = X,
         codeunit "Mfg Output Reverse ori" = X,
         codeunit "Mfg Consumption Reverse ori" = X,
         codeunit "Mfg Reverse Plan ori" = X,

@@ -45,6 +45,18 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077118 | codeunit | Mfg Planning Impl ori (enum value 10077118, Manufacturing.PlanningWorksheet.CarryOut) |
+| 10077119 | codeunit | Mfg Planning Plan ori |
+| 10077120 | codeunit | Mfg Planning Proc ori |
+| 10077121 | codeunit | Mfg Planning Contract ori |
+| 10077122 | enumextension | Mfg Planning MsgType ori |
+| 97685 | codeunit (test) | Mfg Planning Tests ori |
+| 97686 | codeunit (test library) | Mfg Planning Test Lib ori |
+| 97687 | codeunit (test) | Mfg Planning Perm Tests ori |
+| 97688 | table (test MCP fixture) | Mfg Planning MCP Fixture ori |
+| 97689 | codeunit (test MCP fixture) | Mfg Planning MCP Tests ori |
+| 97691 | codeunit (raw test fixture) | Mfg Planning RawData ori |
+| 97692 | table (raw fixture ownership) | Mfg Planning Owned ori |
 | 10077107 | enumextension | Mfg Reverse MsgType ori |
 | 10077108 | codeunit | Mfg Output Reverse ori |
 | 10077109 | codeunit | Mfg Consumption Reverse ori |
@@ -254,3 +266,9 @@ also assign `BIFROST API ori` for the persisted message envelope; that transport
 does not grant write access to the Manufacturing gate. Test-only helper Execute grants
 keep the checks independent of test order. Full-role success and missing native table
 permissions are checked separately in fresh sessions on Foundation main.
+
+### Production planning carry out
+
+`Manufacturing.PlanningWorksheet.CarryOut` carries out accepted production suggestions in a named planning worksheet. It supports New, Change Qty., Reschedule and Resched. & Chg. Qty. for Planned and Firm Planned orders. Omit `lineNos` to select accepted production lines; an explicit nonempty array removes duplicates and reports ineligible lines in `skipped`.
+
+Omit `expectedCount` to receive the number of unique eligible lines without changing data, then repeat with that count. New orders default to FirmPlanned; `prodOrderStatus: Planned` affects only new orders. Cancel stays skipped, Released targets refuse the entire request before confirmation, and a later failure rolls back every earlier order change and worksheet removal. Purchase, transfer and assembly suggestions use `Inventory.PlanningWorksheet.CarryOut`. Requires the Manufacturing write role plus native permissions.
