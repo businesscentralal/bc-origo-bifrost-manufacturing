@@ -150,7 +150,13 @@ codeunit 97686 "Mfg Planning Test Lib ori"
     end;
 
     /// <summary>Asserts the worksheet and business counts remain unchanged and the refusal is logged with a next step.</summary>
-    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer; OmitCommit: Boolean := false)
+    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer)
+    begin
+        Refusal(Payload, Code, LanguageId, false);
+    end;
+
+    /// <summary>Verifies a refusal with an explicit caller Omit Commit setting.</summary>
+    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer; OmitCommit: Boolean)
     var
         Line: Record "Requisition Line";
         Order: Record "Production Order";
