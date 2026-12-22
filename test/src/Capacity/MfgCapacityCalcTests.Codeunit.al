@@ -7,7 +7,7 @@ using Origo.Bifrost;
 using System.TestLibraries.Security.AccessControl;
 using System.TestLibraries.Utilities;
 
-/// <summary>Issue 70 Calculate: rebuild twice gives the same entries, absences keep user-entered fields, refusals, languages, restricted roles.</summary>
+/// <summary>Issue 70 Calculate: rebuild twice gives the same entries, absences keep user-entered fields, noFilter, refusals, languages, restricted roles.</summary>
 codeunit 97677 "Mfg Capacity Calc Tests ori"
 {
     Subtype = Test;
@@ -19,6 +19,7 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         Data: Codeunit "Mfg Test Data ori";
         Assert: Codeunit "Library Assert";
         PrefixTok: Label 'X30CAPT', Locked = true;
+        SliceTok: Label '%1|%2|%3|%4|%5|%6|%7|%8|%9;', Locked = true;
 
     [Test]
     procedure AC01_WorkCenterTwiceSameEntriesAbsencesKept()
@@ -40,43 +41,286 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         LanguageId: Integer;
         AbsenceBefore: Text;
         OutsideBefore: Text;
-        CalendarOutsideBefore: Text;
-        CalendarFirst: Text;
-        Unit: Text;
-        Entries: Integer;
-        Capacity: Decimal;
+        Expected: Text;
     begin
+        // Shop calendar 08:00-17:00 every day; the center gets capacity 2 at 80 % efficiency, in hours.
         Fixture.Seed(PrefixTok, IsMachine);
         DeleteAbsences();
-        Request := Calculate(IsMachine, WorkDate(), WorkDate() + 3);
+        SetCapacity(IsMachine, 2, 80);
         AddAbsences(IsMachine);
+        Expected := ExpectedCalendar(IsMachine);
+        Assert.AreNotEqual(Expected, CalendarKeys(IsMachine, WorkDate(), WorkDate() + 3), 'The seeded calendar differs, so the calculation must rebuild it.');
         AbsenceBefore := AbsenceFields(IsMachine, WorkDate(), WorkDate() + 3);
-        OutsideBefore := AbsenceFull(IsMachine, WorkDate() - 20, WorkDate() - 20);
-        CalendarOutsideBefore := CalendarFull(IsMachine, WorkDate() + 4, WorkDate() + 30) + CalendarFull(IsMachine, WorkDate() - 30, WorkDate() - 1);
+        OutsideBefore := OutsideSnapshot(IsMachine);
+        Request := Calculate(IsMachine, WorkDate(), WorkDate() + 3);
         Languages.Add(1033);
         Languages.Add(1039);
         foreach LanguageId in Languages do begin
             Response := Data.Invoke("Message Type ori"::"Manufacturing.CapacityCalendar.Calculate", Request, LanguageId, false);
             Assert.AreEqual('Success', Data.TextValue(Response, 'status'), 'Calculate succeeds.');
-            Entries := CountEntries(IsMachine, WorkDate(), WorkDate() + 3);
-            Assert.IsTrue(Entries > 0, 'Calendar entries exist after calculation.');
-            Assert.AreEqual(Entries, Data.NumberValue(Response, 'entriesCreated'), 'Entry count in response.');
-            Assert.AreEqual(SumCapacity(IsMachine, WorkDate(), WorkDate() + 3), Data.NumberValue(Response, 'totalCapacity'), 'Total capacity in response.');
-            Unit := Data.TextValue(Response, 'capacityUnitOfMeasure');
-            Assert.AreEqual(PrefixTok, Unit, 'Capacity unit.');
-            if CalendarFirst = '' then
-                CalendarFirst := CalendarKeys(IsMachine, WorkDate(), WorkDate() + 3)
-            else
-                Assert.AreEqual(CalendarFirst, CalendarKeys(IsMachine, WorkDate(), WorkDate() + 3), 'Second calculation gives the same calendar entries.');
-            Assert.AreEqual(AbsenceBefore, AbsenceFields(IsMachine, WorkDate(), WorkDate() + 3), 'User-entered absence fields are unchanged.');
+            Assert.AreEqual(Expected, CalendarKeys(IsMachine, WorkDate(), WorkDate() + 3), 'Calendar entries have the expected slices, capacity and absence after every run.');
+            Assert.AreEqual(8, Data.NumberValue(Response, 'entriesCreated'), 'Entry count in response.');
+            Assert.AreEqual(55.2, Data.NumberValue(Response, 'totalCapacity'), 'Total capacity in response.');
+            Assert.AreEqual(PrefixTok, Data.TextValue(Response, 'capacityUnitOfMeasure'), 'Capacity unit.');
+            Assert.IsFalse(Response.Contains('centers'), 'A single center answer has no centers array.');
+            Assert.AreEqual(AbsenceBefore, AbsenceFields(IsMachine, WorkDate(), WorkDate() + 3), 'Absence identity and user-entered fields are unchanged.');
             Assert.IsTrue(AllUpdated(IsMachine, WorkDate(), WorkDate() + 3), 'Native calculation re-applies absences in scope.');
-            Assert.AreEqual(OutsideBefore, AbsenceFull(IsMachine, WorkDate() - 20, WorkDate() - 20), 'Out-of-scope absence is untouched.');
-            Assert.AreEqual(CalendarOutsideBefore, CalendarFull(IsMachine, WorkDate() + 4, WorkDate() + 30) + CalendarFull(IsMachine, WorkDate() - 30, WorkDate() - 1), 'Out-of-scope calendar entries are untouched.');
-            Capacity := SumCapacity(IsMachine, WorkDate(), WorkDate() + 3);
-            Assert.IsTrue(Capacity >= 0, 'Capacity is computed.');
+            Assert.AreEqual(OutsideBefore, OutsideSnapshot(IsMachine), 'Calendar and absence rows outside the center and dates are untouched.');
         end;
         DeleteAbsences();
         Fixture.Cleanup(PrefixTok);
+    end;
+
+    /// <summary>Hand-calculated result: hours x (capacity - absence) and 80 % of it, split where an absence starts or ends.</summary>
+    local procedure ExpectedCalendar(IsMachine: Boolean) Result: Text
+    begin
+        Result := ExpectedSlice(IsMachine, 0, '08:00:00', '17:00:00', '18', '14.4', '0');
+        Result += ExpectedSlice(IsMachine, 1, '08:00:00', '09:00:00', '2', '1.6', '0');
+        Result += ExpectedSlice(IsMachine, 1, '09:00:00', '10:00:00', '0', '0', '2');
+        Result += ExpectedSlice(IsMachine, 1, '10:00:00', '17:00:00', '14', '11.2', '0');
+        Result += ExpectedSlice(IsMachine, 2, '08:00:00', '09:00:00', '2', '1.6', '0');
+        Result += ExpectedSlice(IsMachine, 2, '09:00:00', '10:00:00', '1', '0.8', '1');
+        Result += ExpectedSlice(IsMachine, 2, '10:00:00', '17:00:00', '14', '11.2', '0');
+        Result += ExpectedSlice(IsMachine, 3, '08:00:00', '17:00:00', '18', '14.4', '0');
+    end;
+
+    local procedure ExpectedSlice(IsMachine: Boolean; DayOffset: Integer; FromTime: Text; ToTime: Text; Total: Text; Effective: Text; AbsenceCapacity: Text): Text
+    begin
+        if IsMachine then
+            exit(StrSubstNo(SliceTok, 'machine', PrefixTok + '-M', Format(WorkDate() + DayOffset, 0, 9), PrefixTok, FromTime, ToTime, Total, Effective, AbsenceCapacity));
+        exit(StrSubstNo(SliceTok, 'work', PrefixTok, Format(WorkDate() + DayOffset, 0, 9), PrefixTok, FromTime, ToTime, Total, Effective, AbsenceCapacity));
+    end;
+
+    [Test]
+    procedure AC01_NoFilterCalculatesMatchingWorkCenters()
+    begin
+        CheckFilter(false, PrefixTok, PrefixTok + '2');
+    end;
+
+    [Test]
+    procedure AC01_NoFilterCalculatesMatchingMachineCenters()
+    begin
+        CheckFilter(true, PrefixTok + '-M', PrefixTok + '-M2');
+    end;
+
+    local procedure CheckFilter(IsMachine: Boolean; FirstNo: Code[20]; SecondNo: Code[20])
+    var
+        Response: JsonObject;
+        Request: JsonObject;
+        Token: JsonToken;
+        Centers: JsonArray;
+        Languages: List of [Integer];
+        LanguageId: Integer;
+        UnselectedBefore: Text;
+    begin
+        SeedFilterCenters();
+        UnselectedBefore := CenterSnapshot(IsMachine, UnselectedNo(IsMachine)) + CenterSnapshot(not IsMachine, UnselectedNo(not IsMachine));
+        Request := CalculateFilter(IsMachine, FirstNo + '*');
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach LanguageId in Languages do begin
+            Response := Data.Invoke("Message Type ori"::"Manufacturing.CapacityCalendar.Calculate", Request, LanguageId, false);
+            Assert.AreEqual('Success', Data.TextValue(Response, 'status'), 'Calculate with noFilter succeeds.');
+            Assert.AreEqual(FirstNo + '*', Data.TextValue(Response, 'noFilter'), 'Applied filter.');
+            Assert.AreEqual(2, Data.NumberValue(Response, 'centersCalculated'), 'Number of centers.');
+            Assert.IsFalse(Response.Contains('no'), 'Center identity is reported per center.');
+            Response.Get('centers', Token);
+            Centers := Token.AsArray();
+            Assert.AreEqual(2, Centers.Count(), 'One result per matching center.');
+            // Four days of nine hours at capacity 1 and capacity 3.
+            CheckCenter(Centers, 0, IsMachine, FirstNo, 36);
+            CheckCenter(Centers, 1, IsMachine, SecondNo, 108);
+            Assert.AreEqual(UnselectedBefore, CenterSnapshot(IsMachine, UnselectedNo(IsMachine)) + CenterSnapshot(not IsMachine, UnselectedNo(not IsMachine)), 'Centers outside the filter are untouched.');
+        end;
+        CleanupFilterCenters();
+    end;
+
+    local procedure CheckCenter(Centers: JsonArray; Index: Integer; IsMachine: Boolean; ExpectedNo: Code[20]; ExpectedCapacity: Decimal)
+    var
+        Center: Record "Work Center";
+        Machine: Record "Machine Center";
+        Entry: Record "Calendar Entry";
+        Token: JsonToken;
+        ExpectedId: Guid;
+    begin
+        Centers.Get(Index, Token);
+        if IsMachine then begin
+            Machine.Get(ExpectedNo);
+            ExpectedId := Machine.SystemId;
+        end else begin
+            Center.Get(ExpectedNo);
+            ExpectedId := Center.SystemId;
+        end;
+        Assert.AreEqual(ExpectedNo, Data.TextValue(Token.AsObject(), 'no'), 'Center number.');
+        Assert.AreEqual(Format(ExpectedId, 0, 4).ToLower(), Data.TextValue(Token.AsObject(), 'systemId'), 'Center SystemId.');
+        Assert.AreEqual(PrefixTok, Data.TextValue(Token.AsObject(), 'capacityUnitOfMeasure'), 'Capacity unit.');
+        Assert.AreEqual(4, Data.NumberValue(Token.AsObject(), 'entriesCreated'), 'Entries per center.');
+        Assert.AreEqual(ExpectedCapacity, Data.NumberValue(Token.AsObject(), 'totalCapacity'), 'Capacity per center.');
+        ApplyCenterFilter(Entry, IsMachine, ExpectedNo);
+        Entry.SetRange(Date, WorkDate(), WorkDate() + 3);
+        Assert.AreEqual(4, Entry.Count(), 'Calendar entries stored per center.');
+        Entry.CalcSums("Capacity (Effective)");
+        Assert.AreEqual(ExpectedCapacity, Entry."Capacity (Effective)", 'Capacity stored per center.');
+    end;
+
+    [Test]
+    procedure AC04_NoFilterRefusals()
+    var
+        Center: Record "Work Center";
+        Request: JsonObject;
+        Before: Text;
+    begin
+        SeedFilterCenters();
+        Center.Get(PrefixTok);
+        Before := FilterSnapshot();
+        Refuse(CalculateFilter(false, 'X30NOPE*'), 'RecordNotFound');
+        Refuse(CalculateFilter(true, 'X30NOPE*'), 'RecordNotFound');
+        Refuse(CalculateFilter(false, '(' + PrefixTok), 'InvalidParameterFormat');
+        Refuse(CalculateFilter(false, ' '), 'InvalidParameterFormat');
+        Refuse(CalculateFilter(false, PadStr('X', 251, 'X')), 'InvalidParameterFormat');
+        Request := CalculateFilter(false, PrefixTok + '*');
+        Request.Add('no', PrefixTok);
+        Refuse(Request, 'InvalidParameterFormat');
+        Request := CalculateFilter(false, PrefixTok + '*');
+        Request.Add('systemId', Format(Center.SystemId, 0, 4));
+        Refuse(Request, 'InvalidParameterFormat');
+        Assert.AreEqual(Before, FilterSnapshot(), 'Refused selectors change nothing.');
+        // One center that cannot be calculated refuses the whole request.
+        Center.Get(PrefixTok + '2');
+        Center.Blocked := true;
+        Center.Modify();
+        Refuse(CalculateFilter(false, PrefixTok + '*'), 'PreconditionFailed');
+        Center.Blocked := false;
+        Center."Shop Calendar Code" := '';
+        Center.Modify();
+        Refuse(CalculateFilter(false, PrefixTok + '*'), 'PreconditionFailed');
+        BlockSecondMachine();
+        Refuse(CalculateFilter(true, PrefixTok + '-M*'), 'PreconditionFailed');
+        // Business Central rejects the second center after the first one was rebuilt: everything rolls back.
+        Center."Shop Calendar Code" := PrefixTok;
+        Center.Capacity := 0;
+        Center.Modify();
+        Refuse(CalculateFilter(false, PrefixTok + '*'), 'BusinessCentralError');
+        Assert.AreEqual(Before, FilterSnapshot(), 'A failing center leaves every calendar unchanged.');
+        CleanupFilterCenters();
+    end;
+
+    local procedure BlockSecondMachine()
+    var
+        Machine: Record "Machine Center";
+    begin
+        Machine.Get(PrefixTok + '-M2');
+        Machine.Blocked := true;
+        Machine.Modify();
+    end;
+
+    local procedure SeedFilterCenters()
+    var
+        ShopCalendar: Codeunit "Shop Calendar Management";
+    begin
+        CleanupFilterCenters();
+        Fixture.Seed(PrefixTok, false);
+        AddWorkCenter(PrefixTok + '2', 3);
+        AddWorkCenter(UnselectedNo(false), 1);
+        AddMachineCenter(PrefixTok + '-M2', 3);
+        AddMachineCenter(UnselectedNo(true), 1);
+        ShopCalendar.CalculateSchedule("Capacity Type"::"Work Center", UnselectedNo(false), UnselectedNo(false), WorkDate(), WorkDate() + 3);
+        ShopCalendar.CalculateSchedule("Capacity Type"::"Machine Center", UnselectedNo(true), PrefixTok, WorkDate(), WorkDate() + 3);
+    end;
+
+    local procedure AddWorkCenter(CenterNo: Code[20]; CenterCapacity: Decimal)
+    var
+        Center: Record "Work Center";
+    begin
+        Center.Get(PrefixTok);
+        Center."No." := CenterNo;
+        Center.Capacity := CenterCapacity;
+        Clear(Center.SystemId);
+        Center.Insert();
+    end;
+
+    local procedure AddMachineCenter(CenterNo: Code[20]; CenterCapacity: Decimal)
+    var
+        Machine: Record "Machine Center";
+    begin
+        Machine.Get(PrefixTok + '-M');
+        Machine."No." := CenterNo;
+        Machine.Capacity := CenterCapacity;
+        Clear(Machine.SystemId);
+        Machine.Insert();
+    end;
+
+    local procedure UnselectedNo(IsMachine: Boolean): Code[20]
+    begin
+        if IsMachine then
+            exit('X30OTHER-M');
+        exit('X30OTHER');
+    end;
+
+    local procedure CleanupFilterCenters()
+    var
+        Center: Record "Work Center";
+        Machine: Record "Machine Center";
+        Entry: Record "Calendar Entry";
+    begin
+        Entry.SetFilter("No.", '%1|%2|%3|%4', PrefixTok + '2', PrefixTok + '-M2', UnselectedNo(false), UnselectedNo(true));
+        Entry.DeleteAll();
+        Center.SetFilter("No.", '%1|%2', PrefixTok + '2', UnselectedNo(false));
+        Center.DeleteAll();
+        Machine.SetFilter("No.", '%1|%2', PrefixTok + '-M2', UnselectedNo(true));
+        Machine.DeleteAll();
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    local procedure ApplyCenterFilter(var Entry: Record "Calendar Entry"; IsMachine: Boolean; CenterNo: Code[20])
+    begin
+        if IsMachine then
+            Entry.SetRange("Capacity Type", Entry."Capacity Type"::"Machine Center")
+        else
+            Entry.SetRange("Capacity Type", Entry."Capacity Type"::"Work Center");
+        Entry.SetRange("No.", CenterNo);
+    end;
+
+    local procedure CenterSnapshot(IsMachine: Boolean; CenterNo: Code[20]) Result: Text
+    var
+        Entry: Record "Calendar Entry";
+    begin
+        ApplyCenterFilter(Entry, IsMachine, CenterNo);
+        if Entry.FindSet() then
+            repeat
+                Result += EntryText(Entry) + Format(Entry.SystemId) + Format(Entry.SystemModifiedAt, 0, 9);
+            until Entry.Next() = 0;
+    end;
+
+    local procedure FilterSnapshot(): Text
+    begin
+        exit(CenterSnapshot(false, PrefixTok) + CenterSnapshot(false, PrefixTok + '2') + CenterSnapshot(false, UnselectedNo(false)) +
+            CenterSnapshot(true, PrefixTok + '-M') + CenterSnapshot(true, PrefixTok + '-M2') + CenterSnapshot(true, UnselectedNo(true)));
+    end;
+
+    local procedure CalculateFilter(IsMachine: Boolean; CenterFilter: Text) Result: JsonObject
+    begin
+        Result := Calculate(IsMachine, WorkDate(), WorkDate() + 3);
+        Result.Remove('no');
+        Result.Add('noFilter', CenterFilter);
+    end;
+
+    local procedure SetCapacity(IsMachine: Boolean; NewCapacity: Decimal; NewEfficiency: Decimal)
+    var
+        Center: Record "Work Center";
+        Machine: Record "Machine Center";
+    begin
+        if IsMachine then begin
+            Machine.Get(PrefixTok + '-M');
+            Machine.Capacity := NewCapacity;
+            Machine.Efficiency := NewEfficiency;
+            Machine.Modify();
+        end else begin
+            Center.Get(PrefixTok);
+            Center.Capacity := NewCapacity;
+            Center.Efficiency := NewEfficiency;
+            Center.Modify();
+        end;
     end;
 
     local procedure DeleteAbsences()
@@ -156,9 +400,7 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
                 if Pass = 1 then
                     LowerPermissions.AddPermissionSet('BIFROST Read ori')
                 else
-                    begin
-                        LowerPermissions.AddPermissionSet('BIFROST Mfg ori');
-                    end;
+                    LowerPermissions.AddPermissionSet('BIFROST Mfg ori');
                 Response := Data.Invoke("Message Type ori"::"Manufacturing.CapacityCalendar.Calculate", Calculate(false, WorkDate(), WorkDate() + 1), LanguageId, false, MessageId);
                 LowerPermissions.SetOutsideO365Scope();
                 if Pass = 1 then begin
@@ -196,6 +438,7 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         Contract.GetNotes(Notes);
         Assert.AreEqual(English, Notes, 'Help is English in every language.');
         Assert.AreNotEqual(Description, Discovery.GetSelectionDescription(), 'Catalogue text is translated.');
+        Assert.IsTrue(English.Contains('noFilter'), 'Help explains the filter selector.');
         Assert.IsTrue(English.Contains('re-applies absences'), 'Help names the absence re-application.');
         Assert.IsFalse(LowerCase(English).Contains('message type'), 'Help avoids the phrase message type.');
         GlobalLanguage(PreviousLanguage);
@@ -234,32 +477,45 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         end;
     end;
 
+    /// <summary>In scope: one absence already applied (whole capacity) and one not yet applied (half). Out of scope: other dates and the other center type.</summary>
     local procedure AddAbsences(IsMachine: Boolean)
     begin
-        InsertAbsence(IsMachine, WorkDate() + 1, 090000T, 100000T, true);
-        InsertAbsence(IsMachine, WorkDate() + 2, 090000T, 100000T, false);
-        InsertAbsence(IsMachine, WorkDate() - 20, 090000T, 100000T, true);
+        InsertAbsence(IsMachine, WorkDate() + 1, 2, true);
+        InsertAbsence(IsMachine, WorkDate() + 2, 1, false);
+        InsertAbsence(IsMachine, WorkDate() - 20, 1, true);
+        InsertAbsence(IsMachine, WorkDate() + 4, 1, false);
+        InsertAbsence(not IsMachine, WorkDate() + 1, 1, true);
+        InsertAbsence(not IsMachine, WorkDate() + 2, 1, false);
     end;
 
-    local procedure InsertAbsence(IsMachine: Boolean; AbsenceDate: Date; FromTime: Time; ToTime: Time; IsUpdated: Boolean)
+    local procedure InsertAbsence(IsMachine: Boolean; AbsenceDate: Date; AbsenceCapacity: Decimal; Apply: Boolean)
     var
         Absence: Record "Calendar Absence Entry";
+        Entry: Record "Calendar Entry";
+        AbsenceManagement: Codeunit "Calendar Absence Management";
     begin
+        Absence.Init();
         if IsMachine then begin
             Absence."Capacity Type" := Absence."Capacity Type"::"Machine Center";
-            Absence."No." := PrefixTok + '-M';
+            Absence.Validate("No.", PrefixTok + '-M');
         end else begin
             Absence."Capacity Type" := Absence."Capacity Type"::"Work Center";
-            Absence."No." := PrefixTok;
+            Absence.Validate("No.", PrefixTok);
         end;
-        Absence.Date := AbsenceDate;
-        Absence."Starting Time" := FromTime;
-        Absence."Ending Time" := ToTime;
-        Absence."Work Center No." := PrefixTok;
-        Absence.Capacity := 1;
+        Absence.Validate(Date, AbsenceDate);
+        Absence.Validate("Starting Time", 090000T);
+        Absence.Validate("Ending Time", 100000T);
+        Absence.Validate(Capacity, AbsenceCapacity);
         Absence.Description := 'X70 absence';
-        Absence.Updated := IsUpdated;
-        Absence.Insert();
+        Absence.Insert(true);
+        Assert.AreEqual(CreateDateTime(AbsenceDate, 090000T), Absence."Starting Date-Time", 'Absence start is complete.');
+        Assert.AreEqual(CreateDateTime(AbsenceDate, 100000T), Absence."Ending Date-Time", 'Absence end is complete.');
+        if Apply then
+            AbsenceManagement.UpdateAbsence(Absence);
+        ApplyCalendarFilter(Entry, IsMachine, AbsenceDate, AbsenceDate);
+        Entry.SetFilter("Absence Capacity", '>0');
+        Assert.AreEqual(Apply, Absence.Updated, 'Absence Updated flag before the calculation.');
+        Assert.AreEqual(Apply, not Entry.IsEmpty(), 'Absence is applied to the calendar only when requested.');
     end;
 
     local procedure ApplyAbsenceFilter(var Absence: Record "Calendar Absence Entry"; IsMachine: Boolean; FromDate: Date; ToDate: Date)
@@ -282,19 +538,39 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         ApplyAbsenceFilter(Absence, IsMachine, FromDate, ToDate);
         if Absence.FindSet() then
             repeat
-                Result += StrSubstNo('%1|%2|%3|%4|%5|%6|%7|%8;', Absence."Capacity Type", Absence."No.", Absence.Date, Absence."Starting Time", Absence."Ending Time", Absence."Work Center No.", Absence.Capacity, Absence.Description);
+                Result += AbsenceText(Absence);
             until Absence.Next() = 0;
     end;
 
-    local procedure AbsenceFull(IsMachine: Boolean; FromDate: Date; ToDate: Date) Result: Text
-    var
-        Absence: Record "Calendar Absence Entry";
+    local procedure AbsenceText(Absence: Record "Calendar Absence Entry"): Text
     begin
-        ApplyAbsenceFilter(Absence, IsMachine, FromDate, ToDate);
+        exit(StrSubstNo('%1|%2|%3|%4|%5|%6|%7|%8|', Absence."Capacity Type".AsInteger(), Absence."No.", Format(Absence.Date, 0, 9), Format(Absence."Starting Time", 0, 9), Format(Absence."Ending Time", 0, 9), Absence."Work Center No.", Absence."Work Center Group Code", Format(Absence.Capacity, 0, 9)) +
+            StrSubstNo('%1|%2|%3|%4;', Format(Absence."Starting Date-Time", 0, 9), Format(Absence."Ending Date-Time", 0, 9), Absence.Description, Absence.SystemId));
+    end;
+
+    /// <summary>Every calendar and absence row of the fixture work center and its machine that is outside the calculated center or dates, with system metadata.</summary>
+    local procedure OutsideSnapshot(IsMachine: Boolean) Result: Text
+    var
+        Entry: Record "Calendar Entry";
+        Absence: Record "Calendar Absence Entry";
+        ScopeType: Enum "Capacity Type";
+    begin
+        ScopeType := ScopeType::"Work Center";
+        if IsMachine then
+            ScopeType := ScopeType::"Machine Center";
+        Entry.SetRange("Work Center No.", PrefixTok);
+        if Entry.FindSet() then
+            repeat
+                if (Entry."Capacity Type" <> ScopeType) or (Entry.Date < WorkDate()) or (Entry.Date > WorkDate() + 3) then
+                    Result += EntryText(Entry) + Format(Entry.SystemId) + Format(Entry.SystemModifiedAt, 0, 9);
+            until Entry.Next() = 0;
+        Absence.SetRange("Work Center No.", PrefixTok);
         if Absence.FindSet() then
             repeat
-                Result += StrSubstNo('%1|%2|%3|%4|%5;', AbsenceFields(IsMachine, Absence.Date, Absence.Date), Absence.Updated, Absence.SystemModifiedAt, Absence.SystemModifiedBy, Absence.SystemId);
+                if (Absence."Capacity Type" <> ScopeType) or (Absence.Date < WorkDate()) or (Absence.Date > WorkDate() + 3) then
+                    Result += AbsenceText(Absence) + Format(Absence.Updated, 0, 9) + Format(Absence.SystemModifiedAt, 0, 9) + Format(Absence.SystemModifiedBy);
             until Absence.Next() = 0;
+        Assert.IsTrue(Result.Contains('X70 absence'), 'The snapshot covers out-of-scope absences.');
     end;
 
     local procedure AllUpdated(IsMachine: Boolean; FromDate: Date; ToDate: Date): Boolean
@@ -318,23 +594,6 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         Entry.SetRange(Date, FromDate, ToDate);
     end;
 
-    local procedure CountEntries(IsMachine: Boolean; FromDate: Date; ToDate: Date): Integer
-    var
-        Entry: Record "Calendar Entry";
-    begin
-        ApplyCalendarFilter(Entry, IsMachine, FromDate, ToDate);
-        exit(Entry.Count());
-    end;
-
-    local procedure SumCapacity(IsMachine: Boolean; FromDate: Date; ToDate: Date): Decimal
-    var
-        Entry: Record "Calendar Entry";
-    begin
-        ApplyCalendarFilter(Entry, IsMachine, FromDate, ToDate);
-        Entry.CalcSums("Capacity (Effective)");
-        exit(Entry."Capacity (Effective)");
-    end;
-
     local procedure CalendarKeys(IsMachine: Boolean; FromDate: Date; ToDate: Date) Result: Text
     var
         Entry: Record "Calendar Entry";
@@ -342,8 +601,18 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         ApplyCalendarFilter(Entry, IsMachine, FromDate, ToDate);
         if Entry.FindSet() then
             repeat
-                Result += StrSubstNo('%1|%2|%3|%4|%5|%6|%7|%8|%9;', Entry."Capacity Type", Entry."No.", Entry.Date, Entry."Work Shift Code", Entry."Starting Time", Entry."Ending Time", Entry."Capacity (Total)", Entry."Capacity (Effective)", Entry."Absence Capacity");
+                Result += EntryText(Entry);
             until Entry.Next() = 0;
+    end;
+
+    local procedure EntryText(Entry: Record "Calendar Entry"): Text
+    var
+        Kind: Text;
+    begin
+        Kind := 'work';
+        if Entry."Capacity Type" = Entry."Capacity Type"::"Machine Center" then
+            Kind := 'machine';
+        exit(StrSubstNo(SliceTok, Kind, Entry."No.", Format(Entry.Date, 0, 9), Entry."Work Shift Code", Format(Entry."Starting Time", 0, '<Hours24,2><Filler Character,0>:<Minutes,2>:<Seconds,2>'), Format(Entry."Ending Time", 0, '<Hours24,2><Filler Character,0>:<Minutes,2>:<Seconds,2>'), Format(Entry."Capacity (Total)", 0, 9), Format(Entry."Capacity (Effective)", 0, 9), Format(Entry."Absence Capacity", 0, 9)));
     end;
 
     local procedure CalendarFull(IsMachine: Boolean; FromDate: Date; ToDate: Date) Result: Text

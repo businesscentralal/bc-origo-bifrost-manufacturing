@@ -1,5 +1,6 @@
 namespace Origo.Bifrost.Manufacturing;
 
+using Microsoft.Manufacturing.MachineCenter;
 using Microsoft.Manufacturing.WorkCenter;
 using Origo.Bifrost;
 
@@ -142,9 +143,11 @@ codeunit 10077132 "Mfg Capacity Calc Impl ori" implements "Msg Interface ori", "
     procedure ExecuteBifrostTask(var Argument: Record "Message Argument ori")
     var
         Center: Record "Work Center";
+        Machine: Record "Machine Center";
         Gate: Record "Mfg Write Gate ori";
         Request: Codeunit "Mfg Capacity Request ori";
-        MachineNo: Code[20];
+        IsMachine: Boolean;
+        CenterFilter: Text;
         StartingDate: Date;
         EndingDate: Date;
         PreviousTransactionType: TransactionType;
@@ -164,7 +167,7 @@ codeunit 10077132 "Mfg Capacity Calc Impl ori" implements "Msg Interface ori", "
             Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, OmitLbl, '', '', '', OmitNextLbl);
             exit;
         end;
-        if not Request.ReadCalculate(Argument, Center, MachineNo, StartingDate, EndingDate) then
+        if not Request.ReadCalculate(Argument, Center, Machine, IsMachine, CenterFilter, StartingDate, EndingDate) then
             exit;
         Commit();
         PreviousTransactionType := CurrentTransactionType();

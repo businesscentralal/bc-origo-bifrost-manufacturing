@@ -23,6 +23,11 @@ codeunit 10077124 "Mfg Capacity Request ori"
         BlockedNextLbl: Label 'Ask an administrator to review the blocked center before retrying.', Comment = 'is-IS=Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.';
         NoCalendarLbl: Label 'The work center has no shop calendar.', Comment = 'is-IS=Vinnustöðin er ekki með vinnudagatal.';
         NoCalendarNextLbl: Label 'Set a shop calendar on the work center with Data.Records.Set, then calculate again.', Comment = 'is-IS=Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.';
+        FilterNotFoundLbl: Label 'No work or machine center matches noFilter.', Comment = 'is-IS=Engin vinnu- eða vélastöð passar við noFilter.';
+        FilteredParentLbl: Label 'The work center of center %1 was not found. Nothing was calculated.', Comment = '%1 = center number, is-IS=Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.';
+        FilteredBlockedLbl: Label 'Center %1 or its work center is blocked. Nothing was calculated.', Comment = '%1 = center number, is-IS=Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.';
+        FilteredBlockedNextLbl: Label 'Narrow noFilter to leave the blocked center out, or ask an administrator to review it.', Comment = 'is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.';
+        FilteredCalendarLbl: Label 'Work center %1 has no shop calendar. Nothing was calculated.', Comment = '%1 = work center number, is-IS=Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.';
         PermissionLbl: Label 'The Manufacturing read role is required.', Comment = 'is-IS=Leshlutverk framleiðslu er áskilið.';
         PermissionNextLbl: Label 'Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.', Comment = 'is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.';
 
@@ -54,15 +59,16 @@ codeunit 10077124 "Mfg Capacity Request ori"
         exit(ReadCenter(Request, Argument, Center, MachineNo));
     end;
 
-    /// <summary>Validates strict calendar calculation parameters and requires a shop calendar on the work center.</summary>
-    internal procedure ReadCalculate(var Argument: Record "Message Argument ori"; var Center: Record "Work Center"; var MachineNo: Code[20]; var StartingDate: Date; var EndingDate: Date): Boolean
+    /// <summary>Validates strict calendar calculation parameters and returns the selected centers as a filtered record view. Every selected center needs a shop calendar on its work center.</summary>
+    internal procedure ReadCalculate(var Argument: Record "Message Argument ori"; var Center: Record "Work Center"; var Machine: Record "Machine Center"; var IsMachine: Boolean; var CenterFilter: Text; var StartingDate: Date; var EndingDate: Date): Boolean
     var
         Request: JsonObject;
         Allowed: List of [Text];
         KeyName: Text;
+        MachineNo: Code[20];
     begin
         Request := Argument.GetRequestJson();
-        Allowed := 'type|no|systemId|startingDate|endingDate'.Split('|');
+        Allowed := 'type|no|systemId|noFilter|startingDate|endingDate'.Split('|');
         foreach KeyName in Request.Keys() do
             if not Allowed.Contains(KeyName) then
                 exit(Refuse(Argument, "Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownLbl, KeyName), KeyName, FormatNextLbl));
@@ -72,12 +78,94 @@ codeunit 10077124 "Mfg Capacity Request ori"
             exit(false);
         if EndingDate < StartingDate then
             exit(Invalid(Argument, 'endingDate'));
+        if not ReadText(Request, 'noFilter', 250, false, Argument, CenterFilter) then
+            exit(false);
+        if CenterFilter <> '' then
+            exit(ReadCenterFilter(Request, Argument, Center, Machine, IsMachine, CenterFilter));
+        if Request.Contains('type') and not (Request.Contains('no') or Request.Contains('systemId')) then
+            exit(Refuse(Argument, "Bifrost Error Code ori"::MissingParameter, StrSubstNo(MissingLbl, 'no/systemId/noFilter'), 'no/systemId/noFilter', LookupNextLbl));
         if not ReadCenter(Request, Argument, Center, MachineNo) then
             exit(false);
-        Center.Get(Center."No.");
-        if Center."Shop Calendar Code" = '' then
+        IsMachine := MachineNo <> '';
+        if not HasShopCalendar(Center."No.") then
             exit(Refuse(Argument, "Bifrost Error Code ori"::PreconditionFailed, NoCalendarLbl, 'no/systemId', NoCalendarNextLbl));
+        if IsMachine then begin
+            Machine.Get(MachineNo);
+            Machine.SetRecFilter();
+        end else
+            Center.SetRecFilter();
         exit(true);
+    end;
+
+    /// <summary>Resolves noFilter to a center view and refuses the whole request when any matching center cannot be calculated.</summary>
+    local procedure ReadCenterFilter(Request: JsonObject; var Argument: Record "Message Argument ori"; var Center: Record "Work Center"; var Machine: Record "Machine Center"; var IsMachine: Boolean; CenterFilter: Text): Boolean
+    var
+        Kind: Text;
+    begin
+        if not ReadText(Request, 'type', 13, true, Argument, Kind) then
+            exit(false);
+        if not (Kind in ['workCenter', 'machineCenter']) then
+            exit(Invalid(Argument, 'type'));
+        if Request.Contains('no') or Request.Contains('systemId') then
+            exit(Invalid(Argument, 'no/systemId/noFilter'));
+        IsMachine := Kind = 'machineCenter';
+        if not TrySetCenterFilter(Center, Machine, IsMachine, CenterFilter) then
+            exit(Invalid(Argument, 'noFilter'));
+        if IsMachine then begin
+            Machine.ReadIsolation := IsolationLevel::ReadCommitted;
+            Machine.SetLoadFields("No.", "Work Center No.", Blocked);
+            if not Machine.FindSet() then
+                exit(FilterNotFound(Argument));
+            repeat
+                if not CheckFilteredCenter(Argument, Machine."No.", Machine."Work Center No.", Machine.Blocked) then
+                    exit(false);
+            until Machine.Next() = 0;
+        end else begin
+            Center.ReadIsolation := IsolationLevel::ReadCommitted;
+            Center.SetLoadFields("No.", Blocked);
+            if not Center.FindSet() then
+                exit(FilterNotFound(Argument));
+            repeat
+                if not CheckFilteredCenter(Argument, Center."No.", Center."No.", false) then
+                    exit(false);
+            until Center.Next() = 0;
+        end;
+        exit(true);
+    end;
+
+    local procedure CheckFilteredCenter(var Argument: Record "Message Argument ori"; CenterNo: Code[20]; WorkCenterNo: Code[20]; MachineBlocked: Boolean): Boolean
+    var
+        Center: Record "Work Center";
+    begin
+        Center.ReadIsolation := IsolationLevel::ReadCommitted;
+        Center.SetLoadFields(Blocked, "Shop Calendar Code");
+        if not Center.Get(WorkCenterNo) then
+            exit(Refuse(Argument, "Bifrost Error Code ori"::RecordNotFound, StrSubstNo(FilteredParentLbl, CenterNo), 'noFilter', LookupNextLbl));
+        if MachineBlocked or Center.Blocked then
+            exit(Refuse(Argument, "Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(FilteredBlockedLbl, CenterNo), 'noFilter', FilteredBlockedNextLbl));
+        if Center."Shop Calendar Code" = '' then
+            exit(Refuse(Argument, "Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(FilteredCalendarLbl, WorkCenterNo), 'noFilter', NoCalendarNextLbl));
+        exit(true);
+    end;
+
+    /// <summary>Applies the caller's filter expression; false when Business Central cannot parse it. Reads and writes nothing.</summary>
+    [TryFunction]
+    local procedure TrySetCenterFilter(var Center: Record "Work Center"; var Machine: Record "Machine Center"; IsMachine: Boolean; CenterFilter: Text)
+    begin
+        if IsMachine then
+            Machine.SetFilter("No.", CenterFilter)
+        else
+            Center.SetFilter("No.", CenterFilter);
+    end;
+
+    local procedure HasShopCalendar(WorkCenterNo: Code[20]): Boolean
+    var
+        Center: Record "Work Center";
+    begin
+        Center.ReadIsolation := IsolationLevel::ReadCommitted;
+        Center.SetLoadFields("Shop Calendar Code");
+        Center.Get(WorkCenterNo);
+        exit(Center."Shop Calendar Code" <> '');
     end;
 
     /// <summary>Resolves a work or machine center without writing records.</summary>
@@ -184,6 +272,11 @@ codeunit 10077124 "Mfg Capacity Request ori"
     local procedure NotFound(var Argument: Record "Message Argument ori"): Boolean
     begin
         exit(Refuse(Argument, "Bifrost Error Code ori"::RecordNotFound, NotFoundLbl, 'no/systemId', LookupNextLbl));
+    end;
+
+    local procedure FilterNotFound(var Argument: Record "Message Argument ori"): Boolean
+    begin
+        exit(Refuse(Argument, "Bifrost Error Code ori"::RecordNotFound, FilterNotFoundLbl, 'noFilter', LookupNextLbl));
     end;
 
     local procedure Conflict(var Argument: Record "Message Argument ori"): Boolean

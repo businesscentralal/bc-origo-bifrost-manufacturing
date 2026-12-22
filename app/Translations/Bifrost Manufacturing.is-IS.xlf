@@ -2925,6 +2925,36 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NoCalendarNextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 4225912309" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Center %1 or its work center is blocked. Nothing was calculated.</source>
+          <target>Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2580922016" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Narrow noFilter to leave the blocked center out, or ask an administrator to review it.</source>
+          <target>Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 617711883" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work center %1 has no shop calendar. Nothing was calculated.</source>
+          <target>Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = work center number, is-IS=Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredCalendarLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1580876161" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work center of center %1 was not found. Nothing was calculated.</source>
+          <target>Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredParentLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2073622443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No work or machine center matches noFilter.</source>
+          <target>Engin vinnu- eða vélastöð passar við noFilter.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Engin vinnu- eða vélastöð passar við noFilter.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilterNotFoundLbl</note>
+        </trans-unit>
       </group>
     </body>
   </file>
