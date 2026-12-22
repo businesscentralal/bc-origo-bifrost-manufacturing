@@ -29,6 +29,7 @@ codeunit 10077035 "Mfg Registration ori"
         AppInfo: ModuleInfo;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
-        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0);
+        // no own HttpClient in app/ (git grep HttpClient|HttpRequestMessage|HttpResponseMessage at 59f607c0a3d67b8a8b3094b930b8cf9992d19510); Foundation licensing calls excluded.
+        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0, false);
     end;
 }

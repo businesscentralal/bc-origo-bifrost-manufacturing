@@ -21,7 +21,7 @@ machine centers, output and consumption (README).
 - Planning, capacity journal, standard cost and the rest, frozen until Gunnar picks them. UNVERIFIED (from architect memory, 31.10.2026).
 
 ## Neighbours and ownership
-- Depends on Foundation 28.0.16.1 (app.json). Item and inventory operations stay in Bifrost Inventory.
+- Depends on Foundation 28.0.26.0 (app.json). Item and inventory operations stay in Bifrost Inventory.
 
 ## Standing design rules
 | Rule | Date | Source |
