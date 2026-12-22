@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- #70: add `Manufacturing.CapacityCalendar.Calculate` (enum value 10077132, codeunits 10077132-10077134, test codeunit 97677). Runs BC's native calendar reports for one work or machine center (`no` or `systemId`) or every center matching `noFilter` (per-center results in `centers`, all or none; no match is `RecordNotFound`) and a date range; Calendar Entry rows in the range are deleted and rebuilt (Gunnar's exception 21.12.2026, this type only), absences are re-applied natively (Updated flag, Architect ruling 21.12.2026), user-entered absence fields and out-of-scope rows stay unchanged. Needs a shop calendar, commits, refuses Omit Commit. is-IS XLF entries added.
+
 - #30: add `Manufacturing.CapacityJournal.Post` with released-order setup/run/stop/scrap posting and explicit unlinked refusal under the authorized native-failure fallback, strict indexed validation, confirmation, posting permissions and atomic rollback. Add English help, Icelandic discovery/refusals and dispatcher tests for both locales. Objects: codeunits 10077128–10077131, tests 97674–97675; extend capacity enum 10077126, request 10077124 and write context 10077063.
 
 ### Added

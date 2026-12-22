@@ -45,6 +45,10 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077132 | codeunit | Mfg Capacity Calc Impl ori (enum value 10077132, Manufacturing.CapacityCalendar.Calculate) |
+| 10077133 | codeunit | Mfg Capacity Calc Contract ori |
+| 10077134 | codeunit | Mfg Capacity Calc Proc ori |
+| 97677 | codeunit (test) | Mfg Capacity Calc Tests ori |
 | 10077128 | codeunit | Mfg Capacity Post Impl ori (enum value 10077128, Manufacturing.CapacityJournal.Post) |
 | 10077129 | codeunit | Mfg Capacity Post Request ori |
 | 10077130 | codeunit | Mfg Capacity Post Proc ori |
