@@ -2,8 +2,6 @@
 
 ## [Unreleased]
 
-- #72: register Manufacturing with Foundation's explicit `HttpRequired = false` overload because the app makes no own HTTP calls. Raise the Foundation dependency to 28.0.26.0 and verify the registry flag in English and Icelandic, including under the licence administrator role. Changed codeunits 10077035 and 97602; no new object IDs.
-
 - #30: add `Manufacturing.CapacityJournal.Post` with released-order setup/run/stop/scrap posting and explicit unlinked refusal under the authorized native-failure fallback, strict indexed validation, confirmation, posting permissions and atomic rollback. Add English help, Icelandic discovery/refusals and dispatcher tests for both locales. Objects: codeunits 10077128–10077131, tests 97674–97675; extend capacity enum 10077126, request 10077124 and write context 10077063.
 
 ### Added
@@ -21,6 +19,12 @@
 
 - #49: `Manufacturing.ProductionJournal.PreviewPost` changes direction from Inbound to Outbound, with effect `read` and chargeability unchanged. **Caller contract change:** callers must switch from the inbound path to the outbound read path. Preview posting still rolls back and commits no journal lines or ledger entries. Help and README name the direction change. New test codeunit 97690 `Mfg 49 Tests ori` covers bilingual dispatcher metadata, rollback and refusals; no new product objects.
 
+
+## [28.0.2.0] - 2026-12-22 (unreleased)
+
+### Changed
+
+- #72: register Manufacturing with Foundation's explicit `HttpRequired = false` overload because the app makes no own HTTP calls. Raise the Foundation dependency to 28.0.26.0 and verify the registry flag in English and Icelandic, including under the licence administrator role. Changed codeunits 10077035 and 97602; no new object IDs.
 
 ## [28.0.0.0] - 2026-11-30 (first AppSource release)
 
