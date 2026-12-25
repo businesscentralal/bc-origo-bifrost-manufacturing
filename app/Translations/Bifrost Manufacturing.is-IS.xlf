@@ -2807,8 +2807,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 2375740725" size-unit="char" translate="yes" xml:space="preserve">
           <source>This message type posts only lines linked to a Released production order, stop-time-only lines included.</source>
-          <target>Þessi skeytategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun, einnig línur sem innihalda aðeins stöðvunartíma.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Þessi skeytategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun, einnig línur sem innihalda aðeins stöðvunartíma.</note>
+          <target>Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LinkedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 36975328" size-unit="char" translate="yes" xml:space="preserve">
