@@ -19,7 +19,7 @@ codeunit 10077129 "Mfg Capacity Post Request ori"
         UnknownLbl: Label 'Unknown parameter %1.', Comment = '%1 = parameter, is-IS=Óþekkt færibreyta %1.';
         LineLbl: Label 'Line %1: %2', Comment = '%1 = line index, %2 = refusal, is-IS=Lína %1: %2';
         FormatNextLbl: Label 'Use the parameters and formats documented by describe_message_type.', Comment = 'is-IS=Notaðu færibreytur og snið sem describe_message_type lýsir.';
-        LinkedLbl: Label 'Unlinked capacity posting is unavailable on this Business Central version.', Comment = 'is-IS=Ótengd afkastabókun er ekki tiltæk í þessari útgáfu Business Central.';
+        LinkedLbl: Label 'This message type posts only lines linked to a Released production order, stop-time-only lines included.', Comment = 'is-IS=Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.';
         LinkedNextLbl: Label 'Send prodOrderNo and operationNo for a Released order, or use Manufacturing.ProductionJournal.Post.', Comment = 'is-IS=Sendu prodOrderNo og operationNo fyrir útgefna pöntun eða notaðu Manufacturing.ProductionJournal.Post.';
         NotFoundLbl: Label 'The production order, operation or stop code was not found.', Comment = 'is-IS=Framleiðslupöntunin, aðgerðin eða stöðvunarkóðinn fannst ekki.';
         ReleasedLbl: Label 'The production order must be Released and the operation must belong to the selected center.', Comment = 'is-IS=Framleiðslupöntunin verður að vera útgefin og aðgerðin verður að tilheyra valinni stöð.';

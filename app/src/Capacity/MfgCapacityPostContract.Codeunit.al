@@ -47,7 +47,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
         LineParameters.Add(Contract.Parameter('routingReferenceNo', 'integer', false, 'Nonnegative routing reference. Supply when several routing references use the operation at this center. Invalid without a linked order.'));
         LineParameters.Add(Contract.Parameter('setupTime', 'number', false, 'Nonnegative setup time in the returned capacityUnitOfMeasure. Default 0. Requires a linked released order.'));
         LineParameters.Add(Contract.Parameter('runTime', 'number', false, 'Nonnegative run time in capacityUnitOfMeasure. Default 0. Requires a linked released order.'));
-        LineParameters.Add(Contract.Parameter('stopTime', 'number', false, 'Nonnegative stop time in capacityUnitOfMeasure. Default 0. Requires a linked released order and stopCode. Unlinked posting is refused on this BC version.'));
+        LineParameters.Add(Contract.Parameter('stopTime', 'number', false, 'Nonnegative stop time in capacityUnitOfMeasure. Default 0. Requires a linked released order and stopCode. This message type posts only lines linked to a Released production order, stop-time-only lines included.'));
         LineParameters.Add(Contract.Parameter('scrapQuantity', 'number', false, 'Nonnegative scrap quantity in the production item unit, not a time. Default 0. Requires a linked order. At least one quantity per line must be positive.'));
         LineParameters.Add(Contract.Parameter('stopCode', 'string', false, 'Existing stop code, maximum 10 characters. Required whenever stopTime is positive.'));
         LineSchema.Add('parameters', LineParameters);
@@ -80,7 +80,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The center, released order operation, routing reference or stop code does not exist.', 'Read the records with Data.Records.Get and correct the indicated line.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'Center identifiers conflict or several routing references match the operation.', 'Send exactly one center identifier; supply routingReferenceNo for an ambiguous operation.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'Manufacturing write or posting permission is missing.', 'Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.'));
-        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'A center is blocked, an order is not Released, its operation uses another center, or the line is unlinked. Native unlinked stop-time posting refused during verification, so every unlinked line is PreconditionFailed.', 'Send prodOrderNo and operationNo for a Released order, or use Manufacturing.ProductionJournal.Post; resolve blocked centers before retrying.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'A center is blocked, an order is not Released, its operation uses another center, or the line is not linked to a production order. This message type posts only lines linked to a Released production order, stop-time-only lines included.', 'Send prodOrderNo and operationNo for a Released order, or use Manufacturing.ProductionJournal.Post; resolve blocked centers before retrying.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationRequired, 'expectedCount was omitted.', 'Resend the same request with the returned line count.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationMismatch, 'expectedCount differs from the request line count.', 'Review the request and supply its exact line count.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Native posting rejected the date, setup or another posting condition. The entire request is rolled back.', 'Correct the condition named by Business Central and retry. No journal batch, journal lines or ledger entries from the request remain.'));
@@ -142,7 +142,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
     /// <summary>Returns an English overview in every language.</summary>
     internal procedure GetOverview(var Overview: Text)
     var
-        OverviewLbl: Label 'Post capacity time through standard Business Central posting. Every line requires a released order and its operation at the selected center; unlinked posting is unavailable.', Locked = true;
+        OverviewLbl: Label 'Post capacity time through standard Business Central posting. This message type posts only lines linked to a Released production order and its operation at the selected center, stop-time-only lines included.', Locked = true;
     begin
         Overview := OverviewLbl;
     end;
@@ -150,7 +150,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
     /// <summary>Explains atomicity and native posting restrictions.</summary>
     internal procedure GetNotes(var Notes: Text)
     var
-        NotesLbl: Label 'The entire request is atomic. An invalid line or native posting failure leaves no ledger entries, journal lines or temporary batch. Times use the center capacity unit; scrap uses the item unit. Unlinked posting is refused: native verification reported that the general product posting group must have a value on the journal line. Posting never creates output quantities or bypasses native checks. A blocked parent work center also blocks machine-center posting.', Locked = true;
+        NotesLbl: Label 'The entire request is atomic. An invalid line or native posting failure leaves no ledger entries, journal lines or temporary batch. Times use the center capacity unit; scrap uses the item unit. This message type posts only lines linked to a Released production order, stop-time-only lines included. Posting never creates output quantities or bypasses native checks. A blocked parent work center also blocks machine-center posting.', Locked = true;
     begin
         Notes := NotesLbl;
     end;

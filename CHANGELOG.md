@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - #76 (tests only): codeunit 97677 now refreshes the test order after `Manufacturing.CapacityCalendar.Calculate` and checks that its capacity need moves to the calculated entries, for a work center and a machine center. No app change, no new objects.
+- #75: the refusal and help of `Manufacturing.CapacityJournal.Post` no longer blame the Business Central version or test setup for refusing unlinked lines. They state the rule: only lines linked to a Released production order are posted, stop-time-only lines included. Behaviour, error code, parameter and next step are unchanged.
 
 - #70: add `Manufacturing.CapacityCalendar.Calculate` (enum value 10077132, codeunits 10077132-10077134, test codeunit 97677). Runs BC's native calendar reports for one work or machine center (`no` or `systemId`) or every center matching `noFilter` (per-center results in `centers`, all or none; no match is `RecordNotFound`) and a date range; Calendar Entry rows in the range are deleted and rebuilt (Gunnar's exception 21.12.2026, this type only), absences are re-applied natively (Updated flag, Architect ruling 21.12.2026), user-entered absence fields and out-of-scope rows stay unchanged. Needs a shop calendar, commits, refuses Omit Commit. is-IS XLF entries added.
 
