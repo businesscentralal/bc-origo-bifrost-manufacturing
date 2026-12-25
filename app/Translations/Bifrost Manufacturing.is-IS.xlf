@@ -2806,9 +2806,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LineLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 2375740725" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unlinked capacity posting is unavailable on this Business Central version.</source>
-          <target>Ótengd afkastabókun er ekki tiltæk í þessari útgáfu Business Central.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Ótengd afkastabókun er ekki tiltæk í þessari útgáfu Business Central.</note>
+          <source>This message type posts only lines linked to a Released production order, stop-time-only lines included.</source>
+          <target>Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LinkedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 36975328" size-unit="char" translate="yes" xml:space="preserve">
@@ -2864,6 +2864,96 @@
           <target>Lína %1: %2</target>
           <note from="Developer" annotates="general" priority="2">%1 = line index, %2 = refusal, is-IS=Lína %1: %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType LineLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing write permission is required to calculate a center calendar.</source>
+          <target>Skrifheimild framleiðslu er áskilin til að reikna dagatal stöðvar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild framleiðslu er áskilin til að reikna dagatal stöðvar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType DeniedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
+          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calendar calculation always commits and cannot run with Omit Commit. Nothing was changed.</source>
+          <target>Dagatalsútreikningur vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Dagatalsútreikningur vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType OmitLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 1749238134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run the calculation as a separate committing operation without Omit Commit.</source>
+          <target>Keyrðu útreikninginn sem aðskilda aðgerð sem vistar, án Omit Commit.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Keyrðu útreikninginn sem aðskilda aðgerð sem vistar, án Omit Commit.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType OmitNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 807145736" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the shop calendar or center named in the Business Central error and retry. Nothing was changed.</source>
+          <target>Leiðréttu vinnudagatalið eða stöðina sem Business Central villan nefnir og reyndu aftur. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu vinnudagatalið eða stöðina sem Business Central villan nefnir og reyndu aftur. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType BcNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recalculate work or machine center calendar entries for a date range with the native calculation. Entries in the range are rebuilt and absences re-applied. Commits and cannot be undone.</source>
+          <target>Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil með innbyggðum útreikningi. Færslur eru endurbyggðar og fjarvistir færðar á aftur. Vistar og er óafturkræft.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil með innbyggðum útreikningi. Færslur eru endurbyggðar og fjarvistir færðar á aftur. Vistar og er óafturkræft.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>calendar, calculate calendar, capacity calendar, work center, machine center, shop calendar, manufacturing</source>
+          <target>dagatal, reikna dagatal, afkastadagatal, vinnustöð, vélastöð, vinnudagatal, framleiðsla</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=dagatal, reikna dagatal, afkastadagatal, vinnustöð, vélastöð, vinnudagatal, framleiðsla</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetKeywords - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recalculate work or machine center calendar entries for a date range.</source>
+          <target>Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1177734987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work center has no shop calendar.</source>
+          <target>Vinnustöðin er ekki með vinnudagatal.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vinnustöðin er ekki með vinnudagatal.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NoCalendarLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 3830473978" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set a shop calendar on the work center with Data.Records.Set, then calculate again.</source>
+          <target>Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NoCalendarNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 4225912309" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Center %1 or its work center is blocked. Nothing was calculated.</source>
+          <target>Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2580922016" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Narrow noFilter to leave the blocked center out, or ask an administrator to review it.</source>
+          <target>Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 617711883" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work center %1 has no shop calendar. Nothing was calculated.</source>
+          <target>Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = work center number, is-IS=Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredCalendarLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1580876161" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work center of center %1 was not found. Nothing was calculated.</source>
+          <target>Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredParentLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2073622443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No work or machine center matches noFilter.</source>
+          <target>Engin vinnu- eða vélastöð passar við noFilter.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Engin vinnu- eða vélastöð passar við noFilter.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilterNotFoundLbl</note>
         </trans-unit>
       </group>
     </body>

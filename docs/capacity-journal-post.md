@@ -5,7 +5,7 @@ description: Post work and machine center time through native Business Central p
 
 # Manufacturing.CapacityJournal.Post
 
-Post capacity time for work and machine centers. Every line requires a Released production order and an operation at the selected center. Unlinked posting is refused under the authorized fallback described below.
+Post capacity time for work and machine centers. This message type posts only lines linked to a Released production order and an operation at the selected center, stop-time-only lines included. The history of that rule is described below.
 
 ```json
 {

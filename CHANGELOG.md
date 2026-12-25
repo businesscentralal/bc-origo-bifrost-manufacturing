@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- #76 (tests only): codeunit 97677 now refreshes the test order after `Manufacturing.CapacityCalendar.Calculate` and checks that its capacity need moves to the calculated entries, for a work center and a machine center. No app change, no new objects.
+- #75: the refusal and help of `Manufacturing.CapacityJournal.Post` no longer blame the Business Central version or test setup for refusing unlinked lines. They state the rule: only lines linked to a Released production order are posted, stop-time-only lines included. Behaviour, error code, parameter and next step are unchanged.
+
+- #70: add `Manufacturing.CapacityCalendar.Calculate` (enum value 10077132, codeunits 10077132-10077134, test codeunit 97677). Runs BC's native calendar reports for one work or machine center (`no` or `systemId`) or every center matching `noFilter` (per-center results in `centers`, all or none; no match is `RecordNotFound`) and a date range; Calendar Entry rows in the range are deleted and rebuilt (Gunnar's exception 21.12.2026, this type only), absences are re-applied natively (Updated flag, Architect ruling 21.12.2026), user-entered absence fields and out-of-scope rows stay unchanged. Needs a shop calendar, commits, refuses Omit Commit. is-IS XLF entries added.
+
 - #30: add `Manufacturing.CapacityJournal.Post` with released-order setup/run/stop/scrap posting and explicit unlinked refusal under the authorized native-failure fallback, strict indexed validation, confirmation, posting permissions and atomic rollback. Add English help, Icelandic discovery/refusals and dispatcher tests for both locales. Objects: codeunits 10077128–10077131, tests 97674–97675; extend capacity enum 10077126, request 10077124 and write context 10077063.
 
 ### Added
@@ -24,7 +29,7 @@
 
 ### Changed
 
-- #72: register Manufacturing with Foundation's explicit `HttpRequired = false` overload because the app makes no own HTTP calls. Raise the Foundation dependency to 28.0.26.0 and verify the registry flag in English and Icelandic, including under the licence administrator role. Changed codeunits 10077035 and 97602; no new object IDs.
+- #72: register Manufacturing with Foundation's explicit `HttpRequired = false` overload because the app makes no own HTTP calls. Raise the Foundation dependency to 28.0.26.0 and verify the registry flag in English and Icelandic, including under the licence administrator role. Changed codeunits 10077035 and 97602; no new object IDs. The pull request build takes Foundation from the latest build of core `main`; the build goes back to the published Foundation 28.0.26 before this app is released.
 
 ## [28.0.0.0] - 2026-11-30 (first AppSource release)
 

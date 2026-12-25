@@ -24,6 +24,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         Data: Codeunit "Mfg Test Data ori";
         Assert: Codeunit "Library Assert";
         PrefixTok: Label 'X30CAPT', Locked = true;
+        RuleTok: Label 'This message type posts only lines linked to a Released production order, stop-time-only lines included.', Locked = true;
 
     [Test]
     procedure AC02_UnlinkedFallbackBothCentersAndLanguages()
@@ -32,7 +33,55 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         Fixture.Seed(PrefixTok, false);
         Refuse(Request(UnlinkedLine(false)), 'PreconditionFailed');
         Refuse(Request(UnlinkedLine(true)), 'PreconditionFailed');
+        CheckUnlinkedReason(Request(UnlinkedLine(false)), 1033, 'only lines linked to a Released production order');
+        CheckUnlinkedReason(Request(UnlinkedLine(true)), 1039, 'aðeins línur sem tengjast útgefinni framleiðslupöntun');
         Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure PublishedContractStatesLinkedOnlyRule()
+    var
+        Contract: Interface "Msg Contract ori";
+        Kind: Enum "Message Type ori";
+        Parameters: JsonArray;
+        Errors: JsonArray;
+        Overview: Text;
+        Notes: Text;
+        Part: Text;
+        Published: Text;
+    begin
+        // #75: the help states the message type's own rule and never gives the BC version or a test-data failure as the reason.
+        Kind := Kind::"Manufacturing.CapacityJournal.Post";
+        Contract := Kind;
+        Assert.IsTrue(Contract.GetParameters(Parameters), 'parameters');
+        Assert.IsTrue(Contract.GetErrors(Errors), 'errors');
+        Assert.IsTrue(Contract.GetOverview(Overview), 'overview');
+        Assert.IsTrue(Contract.GetNotes(Notes), 'notes');
+        Parameters.WriteTo(Part);
+        Assert.IsTrue(Part.Contains(RuleTok), 'stopTime parameter states the rule.');
+        Published := Part;
+        Errors.WriteTo(Part);
+        Assert.IsTrue(Part.Contains(RuleTok), 'PreconditionFailed entry states the rule.');
+        Published += Part;
+        Assert.IsTrue(Overview.Contains('only lines linked to a Released production order'), 'Overview states the rule.');
+        Assert.IsTrue(Notes.Contains(RuleTok), 'Notes state the rule.');
+        Published += Overview + Notes;
+        foreach Part in 'BC version|Business Central version|unavailable|verification|posting group'.Split('|') do
+            Assert.IsFalse(Published.Contains(Part), 'Help must not give this as the reason: ' + Part);
+    end;
+
+    local procedure CheckUnlinkedReason(Payload: JsonObject; LanguageId: Integer; Expected: Text)
+    var
+        Response: JsonObject;
+        Reason: Text;
+    begin
+        Response := Invoke(Payload, LanguageId);
+        Data.AssertRefusal(Response, 'PreconditionFailed');
+        Reason := Data.TextValue(Response, 'error');
+        Assert.IsTrue(Reason.Contains(Expected), 'Reason states the rule: ' + Reason);
+        Assert.IsFalse(Reason.Contains('Business Central'), 'Reason does not blame the version: ' + Reason);
+        Assert.AreEqual('lines[0].prodOrderNo/operationNo', Data.TextValue(Response, 'parameter'), 'Parameter unchanged.');
+        Assert.IsTrue(Data.TextValue(Response, 'nextStep').Contains('Manufacturing.ProductionJournal.Post'), 'Next step unchanged.');
     end;
 
     [Test]
