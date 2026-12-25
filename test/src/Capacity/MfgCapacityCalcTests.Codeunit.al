@@ -1,13 +1,14 @@
 namespace Origo.Bifrost.Manufacturing.Test;
 
 using Microsoft.Manufacturing.Capacity;
+using Microsoft.Manufacturing.Document;
 using Microsoft.Manufacturing.MachineCenter;
 using Microsoft.Manufacturing.WorkCenter;
 using Origo.Bifrost;
 using System.TestLibraries.Security.AccessControl;
 using System.TestLibraries.Utilities;
 
-/// <summary>Issue 70 Calculate: rebuild twice gives the same entries, absences keep user-entered fields, noFilter, refusals, languages, restricted roles.</summary>
+/// <summary>Issue 70 Calculate: rebuild twice gives the same entries, absences keep user-entered fields, order refresh uses the new entries (issue 76), noFilter, refusals, languages, restricted roles.</summary>
 codeunit 97677 "Mfg Capacity Calc Tests ori"
 {
     Subtype = Test;
@@ -89,6 +90,94 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         if IsMachine then
             exit(StrSubstNo(SliceTok, 'machine', PrefixTok + '-M', Format(WorkDate() + DayOffset, 0, 9), PrefixTok, FromTime, ToTime, Total, Effective, AbsenceCapacity));
         exit(StrSubstNo(SliceTok, 'work', PrefixTok, Format(WorkDate() + DayOffset, 0, 9), PrefixTok, FromTime, ToTime, Total, Effective, AbsenceCapacity));
+    end;
+
+    [Test]
+    procedure AC01_WorkCenterRefreshSchedulesOnCalculatedEntries()
+    begin
+        CheckRefresh(false);
+    end;
+
+    [Test]
+    procedure AC01_MachineCenterRefreshSchedulesOnCalculatedEntries()
+    begin
+        CheckRefresh(true);
+    end;
+
+    /// <summary>Issue 76: the fixture need starts at 08:00. The shop calendar then opens at 12:00, which only Calculate carries over to the calendar entries.</summary>
+    local procedure CheckRefresh(IsMachine: Boolean)
+    var
+        Order: Record "Production Order";
+        Manufacturing: Codeunit "Library - Manufacturing";
+    begin
+        Fixture.Seed(PrefixTok, IsMachine);
+        CheckNeed(IsMachine, 080000T, 090000T);
+        MoveWorkingDays(120000T, 170000T);
+        CalculateCalendar(IsMachine);
+        Order.Get(Order.Status::Released, PrefixTok);
+        Manufacturing.RefreshProdOrder(Order, true, false, true, false, false);
+        CheckNeed(IsMachine, 120000T, 130000T);
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    local procedure CalculateCalendar(IsMachine: Boolean)
+    var
+        Response: JsonObject;
+    begin
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.CapacityCalendar.Calculate", Calculate(IsMachine, WorkDate(), WorkDate() + 3), 1033, false);
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), 'Calculate succeeds.');
+    end;
+
+    local procedure MoveWorkingDays(StartingTime: Time; EndingTime: Time)
+    var
+        WorkingDay: Record "Shop Calendar Working Days";
+        DayNo: Integer;
+    begin
+        WorkingDay.SetRange("Shop Calendar Code", PrefixTok);
+        WorkingDay.DeleteAll();
+        for DayNo := 0 to 6 do begin
+            WorkingDay.Init();
+            WorkingDay."Shop Calendar Code" := PrefixTok;
+            WorkingDay.Day := DayNo;
+            WorkingDay."Work Shift Code" := PrefixTok;
+            WorkingDay."Starting Time" := StartingTime;
+            WorkingDay."Ending Time" := EndingTime;
+            WorkingDay.Insert();
+        end;
+    end;
+
+    /// <summary>The routing operation (quantity 1, run time 1 hour) has exactly one capacity need with allocated time, on the expected center and time, inside an available calendar entry.</summary>
+    local procedure CheckNeed(IsMachine: Boolean; ExpectedStart: Time; ExpectedEnd: Time)
+    var
+        Need: Record "Prod. Order Capacity Need";
+        Entry: Record "Calendar Entry";
+        ExpectedType: Enum "Capacity Type";
+        ExpectedNo: Code[20];
+    begin
+        ExpectedType := ExpectedType::"Work Center";
+        ExpectedNo := PrefixTok;
+        if IsMachine then begin
+            ExpectedType := ExpectedType::"Machine Center";
+            ExpectedNo := PrefixTok + '-M';
+        end;
+        Need.SetRange(Status, Need.Status::Released);
+        Need.SetRange("Prod. Order No.", PrefixTok);
+        Need.SetRange("Operation No.", '10');
+        // Business Central also writes a zero-length setup need, because the routing has no setup time.
+        Need.SetFilter("Allocated Time", '>0');
+        Assert.AreEqual(1, Need.Count(), 'The operation has one capacity need with allocated time.');
+        Need.FindFirst();
+        Assert.AreEqual(ExpectedStart, Need."Starting Time", 'Capacity need starting time.');
+        Assert.AreEqual(ExpectedEnd, Need."Ending Time", 'Capacity need ending time.');
+        Assert.AreEqual(WorkDate(), Need.Date, 'Capacity need date.');
+        Assert.AreEqual(ExpectedType, Need.Type, 'Capacity need center type.');
+        Assert.AreEqual(ExpectedNo, Need."No.", 'Capacity need center number.');
+        Assert.AreEqual(PrefixTok, Need."Work Center No.", 'Capacity need work center.');
+        ApplyCalendarFilter(Entry, IsMachine, Need.Date, Need.Date);
+        Entry.SetFilter("Starting Time", '<=%1', Need."Starting Time");
+        Entry.SetFilter("Ending Time", '>=%1', Need."Ending Time");
+        Entry.SetFilter("Capacity (Effective)", '>0');
+        Assert.IsFalse(Entry.IsEmpty(), 'An available calendar entry of the center contains the capacity need.');
     end;
 
     [Test]
