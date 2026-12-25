@@ -2806,9 +2806,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LineLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 2375740725" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unlinked capacity posting is unavailable on this Business Central version.</source>
-          <target>Ótengd afkastabókun er ekki tiltæk í þessari útgáfu Business Central.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Ótengd afkastabókun er ekki tiltæk í þessari útgáfu Business Central.</note>
+          <source>This message type posts only lines linked to a Released production order, stop-time-only lines included.</source>
+          <target>Þessi skeytategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun, einnig línur sem innihalda aðeins stöðvunartíma.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þessi skeytategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun, einnig línur sem innihalda aðeins stöðvunartíma.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LinkedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 36975328" size-unit="char" translate="yes" xml:space="preserve">
