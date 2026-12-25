@@ -146,7 +146,7 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         end;
     end;
 
-    /// <summary>The routing operation (quantity 1, run time 1 hour) has exactly one capacity need with allocated time, on the expected center and time, inside an available calendar entry.</summary>
+    /// <summary>The routing operation (quantity 1, run time 1 hour) has exactly one run need, on the expected center and time, inside an available calendar entry. The only other row is the empty setup need.</summary>
     local procedure CheckNeed(IsMachine: Boolean; ExpectedStart: Time; ExpectedEnd: Time)
     var
         Need: Record "Prod. Order Capacity Need";
@@ -163,9 +163,15 @@ codeunit 97677 "Mfg Capacity Calc Tests ori"
         Need.SetRange(Status, Need.Status::Released);
         Need.SetRange("Prod. Order No.", PrefixTok);
         Need.SetRange("Operation No.", '10');
-        // Business Central also writes a zero-length setup need, because the routing has no setup time.
-        Need.SetFilter("Allocated Time", '>0');
-        Assert.AreEqual(1, Need.Count(), 'The operation has one capacity need with allocated time.');
+        // Forward scheduling also writes a setup need. The routing has no setup time, so that row is empty.
+        Assert.AreEqual(2, Need.Count(), 'The operation has one setup need and one run need, and no other rows.');
+        Need.SetRange("Time Type", Need."Time Type"::"Setup Time");
+        Assert.AreEqual(1, Need.Count(), 'The operation has one setup need.');
+        Need.FindFirst();
+        Assert.AreEqual(0, Need."Allocated Time", 'The setup need has no allocated time.');
+        Assert.AreEqual(Need."Starting Time", Need."Ending Time", 'The setup need has no length.');
+        Need.SetRange("Time Type", Need."Time Type"::"Run Time");
+        Assert.AreEqual(1, Need.Count(), 'The operation has one run need.');
         Need.FindFirst();
         Assert.AreEqual(ExpectedStart, Need."Starting Time", 'Capacity need starting time.');
         Assert.AreEqual(ExpectedEnd, Need."Ending Time", 'Capacity need ending time.');
