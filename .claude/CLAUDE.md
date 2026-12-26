@@ -239,7 +239,7 @@ Default branch: main
 
 ## Dependencies
 - Base Application (application floor 28.5.0.0)
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.22.0, matching app/app.json and test/app.json)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.26.0, matching app/app.json and test/app.json)
 
 ## Naming Rules
 - Every object carries the `ori` suffix (AppSource mandatory affix), max 30 characters.

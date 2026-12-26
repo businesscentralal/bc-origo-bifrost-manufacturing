@@ -29,17 +29,29 @@ codeunit 97602 "Mfg Registration Tst ori"
     var
         TempApps: Record "Registered App ori" temporary;
         AppRegistry: Codeunit "App Registry ori";
+        LanguageIds: List of [Integer];
+        PreviousLanguage: Integer;
+        LanguageId: Integer;
     begin
+        // Story #72, AC2/AC3 | Time: independent of Today() and WorkDate() | Risk: Foundation registry contract.
         // [GIVEN] The module id of the app under test
         Initialize();
 
         // [WHEN] Foundation builds the registry of installed Bifrost applications
-        AppRegistry.GetApps(TempApps);
+        PreviousLanguage := GlobalLanguage();
+        LanguageIds.Add(1033);
+        LanguageIds.Add(1039);
+        foreach LanguageId in LanguageIds do begin
+            GlobalLanguage(LanguageId);
+            AppRegistry.GetApps(TempApps);
+            GlobalLanguage(PreviousLanguage);
 
-        // [THEN] Bifrost Manufacturing is in it, under its own module id and name
-        Assert.IsTrue(TempApps.Get(AppUnderTestId), 'Bifrost Manufacturing should register itself with the Bifrost application registry.');
-        Assert.AreEqual(AppNameTok, TempApps."App Name", 'The registry should carry the app display name.');
-        Assert.AreEqual(0, TempApps."Setup Page Id", 'This app has no setup page of its own.');
+            // [THEN] Manufacturing is listed and does not require the wizard's HTTP step in either locale.
+            Assert.IsTrue(TempApps.Get(AppUnderTestId), 'Bifrost Manufacturing should register itself with the Bifrost application registry.');
+            Assert.AreEqual(AppNameTok, TempApps."App Name", 'The registry should carry the app display name.');
+            Assert.AreEqual(0, TempApps."Setup Page Id", 'This app has no setup page of its own.');
+            Assert.IsFalse(TempApps."Http Required", 'Manufacturing has no own HTTP calls and must not block the HTTP setup step.');
+        end;
     end;
 
     [Test]
@@ -47,20 +59,34 @@ codeunit 97602 "Mfg Registration Tst ori"
     var
         TempApps: Record "Registered App ori" temporary;
         AppRegistry: Codeunit "App Registry ori";
+        LanguageIds: List of [Integer];
+        PreviousLanguage: Integer;
+        LanguageId: Integer;
         Found: Boolean;
+        HttpRequired: Boolean;
     begin
+        // Story #72, AC2/AC3 | Time: independent of Today() and WorkDate() | Risk: restricted licence administrator role.
         // [GIVEN] The module id of the app under test and a session that holds only the licence administrator role
         Initialize();
-        LowerPermissions.SetExactPermissionSet('BIFROST LicAdm ori');
-        LowerPermissions.AddPermissionSet('Mfg Platform Tst ori');
+        PreviousLanguage := GlobalLanguage();
+        LanguageIds.Add(1033);
+        LanguageIds.Add(1039);
+        foreach LanguageId in LanguageIds do begin
+            LowerPermissions.SetExactPermissionSet('BIFROST LicAdm ori');
+            LowerPermissions.AddPermissionSet('Mfg Platform Tst ori');
 
-        // [WHEN] Foundation builds the registry, as it does when Bifrost Setup opens
-        AppRegistry.GetApps(TempApps);
-        Found := TempApps.Get(AppUnderTestId);
-        LowerPermissions.SetOutsideO365Scope();
+            // [WHEN] Foundation builds the registry, as it does when Bifrost Setup opens.
+            GlobalLanguage(LanguageId);
+            AppRegistry.GetApps(TempApps);
+            GlobalLanguage(PreviousLanguage);
+            Found := TempApps.Get(AppUnderTestId);
+            HttpRequired := TempApps."Http Required";
+            LowerPermissions.SetOutsideO365Scope();
 
-        // [THEN] The registration subscriber ran without a permission error and the app is listed
-        Assert.IsTrue(Found, 'Bifrost Manufacturing should register itself under the licence administrator role.');
+            // [THEN] The restricted role sees the registration and the same not-needed HTTP flag.
+            Assert.IsTrue(Found, 'Bifrost Manufacturing should register itself under the licence administrator role.');
+            Assert.IsFalse(HttpRequired, 'The licence administrator must see that Manufacturing does not require HTTP setup.');
+        end;
     end;
 
     /// <summary>

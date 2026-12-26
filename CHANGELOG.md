@@ -25,6 +25,12 @@
 - #49: `Manufacturing.ProductionJournal.PreviewPost` changes direction from Inbound to Outbound, with effect `read` and chargeability unchanged. **Caller contract change:** callers must switch from the inbound path to the outbound read path. Preview posting still rolls back and commits no journal lines or ledger entries. Help and README name the direction change. New test codeunit 97690 `Mfg 49 Tests ori` covers bilingual dispatcher metadata, rollback and refusals; no new product objects.
 
 
+## [28.0.2.0] - 2026-12-22 (unreleased)
+
+### Changed
+
+- #72: register Manufacturing with Foundation's explicit `HttpRequired = false` overload because the app makes no own HTTP calls. Raise the Foundation dependency to 28.0.26.0 and verify the registry flag in English and Icelandic, including under the licence administrator role. Changed codeunits 10077035 and 97602; no new object IDs. The pull request build takes Foundation from the latest build of core `main`; the build goes back to the published Foundation 28.0.26 before this app is released.
+
 ## [28.0.0.0] - 2026-11-30 (first AppSource release)
 
 - #44: Requires Business Central 28.2 or later (was 28.5); exception to the 28.0 rule (Gunnar 26.11.2026). `application` in `app/app.json` and `test/app.json` set to 28.2.0.0; version unchanged. The floor is set by `OnBeforeShowReleasedProdOrderDocument` (28.1) and `Inventory Setup."Earliest Allowed Val. Date"` (28.2).
