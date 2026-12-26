@@ -2229,6 +2229,24 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu auðkenni sem tilheyra sömu framleiðslupöntun og stöðu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType ConflictNextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2523167250 - NamedType 2032949676" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 is already finished. Nothing was changed.</source>
+          <target>Framleiðslupöntun %1 er þegar lokið. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 er þegar lokið. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType FinishedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2523167250 - NamedType 3289019961" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The order is complete. Read the finished order with Data.Records.Get to inspect it.</source>
+          <target>Pöntuninni er lokið. Lestu loknu pöntunina með Data.Records.Get til að skoða hana.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Pöntuninni er lokið. Lestu loknu pöntunina með Data.Records.Get til að skoða hana.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType FinishedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2523167250 - NamedType 3972930354" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 is FirmPlanned. Only a Released order can be finished.</source>
+          <target>Framleiðslupöntun %1 er fastáætluð. Aðeins útgefinni pöntun er hægt að ljúka.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 er fastáætluð. Aðeins útgefinni pöntun er hægt að ljúka.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType FirmPlannedLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2523167250 - NamedType 2313980857" size-unit="char" translate="yes" xml:space="preserve">
           <source>Read production orders with Data.Records.Get and send a valid no or systemId.</source>
           <target>Lestu framleiðslupantanir með Data.Records.Get og sendu gilt no eða systemId.</target>
@@ -2277,12 +2295,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin fannst ekki.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType NotFoundLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2523167250 - NamedType 3879076534" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Production order %1 is %2. Only a Released order can be finished.</source>
-          <target>Framleiðslupöntun %1 er %2. Aðeins útgefinni pöntun er hægt að ljúka.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = order number, %2 = status, is-IS=Framleiðslupöntun %1 er %2. Aðeins útgefinni pöntun er hægt að ljúka.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType NotReleasedLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2523167250 - NamedType 811913157" size-unit="char" translate="yes" xml:space="preserve">
           <source>Production order %1 cannot be finished as there is an outstanding warehouse pick for its components.</source>
           <target>Ekki er hægt að ljúka framleiðslupöntun %1 þar sem útistandandi vöruhúsatínsla er til fyrir íhluti hennar.</target>
@@ -2294,6 +2306,24 @@
           <target>Skráðu eða eyddu útistandandi tínslunni fyrst.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Skráðu eða eyddu útistandandi tínslunni fyrst.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType PickNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2523167250 - NamedType 311527538" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 is Planned. Only a Released order can be finished.</source>
+          <target>Framleiðslupöntun %1 er áætluð. Aðeins útgefinni pöntun er hægt að ljúka.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 er áætluð. Aðeins útgefinni pöntun er hægt að ljúka.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType PlannedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2523167250 - NamedType 1205952682" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Release the order first with Manufacturing.ProductionOrder.ChangeStatus.</source>
+          <target>Gefðu pöntunina fyrst út með Manufacturing.ProductionOrder.ChangeStatus.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Gefðu pöntunina fyrst út með Manufacturing.ProductionOrder.ChangeStatus.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType ReleaseFirstNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2523167250 - NamedType 1353619628" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 is Simulated. Only a Released order can be finished.</source>
+          <target>Framleiðslupöntun %1 er hermd. Aðeins útgefinni pöntun er hægt að ljúka.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 er hermd. Aðeins útgefinni pöntun er hægt að ljúka.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Check ori - NamedType SimulatedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2523167250 - NamedType 3193096050" size-unit="char" translate="yes" xml:space="preserve">
           <source>productionOrderStatus must be Simulated, Planned, FirmPlanned, Released or Finished.</source>

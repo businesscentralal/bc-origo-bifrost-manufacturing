@@ -148,12 +148,15 @@ codeunit 10077057 "Prod Order Finish Impl ori" implements "Msg Interface ori", "
         FinishCheck: Codeunit "Prod Order Finish Check ori";
         StatusImpl: Codeunit "Prod Order Status Impl ori";
         WriteContext: Codeunit "Mfg Write Context ori";
+        Lookup: Codeunit "Mfg Prod Order Lookup ori";
         Request: JsonObject;
         Blockers: JsonArray;
         Warnings: JsonArray;
         Token: JsonToken;
         Finding: JsonObject;
         PostingDate: Date;
+        Received: Text;
+        Expected: Text;
         UpdateUnitCost: Boolean;
         FinishWithoutOutput: Boolean;
         AcceptMissingOutput: Boolean;
@@ -179,7 +182,13 @@ codeunit 10077057 "Prod Order Finish Impl ori" implements "Msg Interface ori", "
         FinishCheck.CollectFindings(ProductionOrder, FinishWithoutOutput, Blockers, Warnings);
         foreach Token in Blockers do begin
             Finding := Token.AsObject();
-            Argument.AddError("Bifrost Error Code ori"::PreconditionFailed, TextOf(Finding, 'message'), CodeParameter(TextOf(Finding, 'code')), '', '', TextOf(Finding, 'nextStep'));
+            Clear(Received);
+            Clear(Expected);
+            if TextOf(Finding, 'code') = 'NotReleased' then begin
+                Received := Lookup.StatusName(ProductionOrder.Status);
+                Expected := Lookup.StatusName(ProductionOrder.Status::Released);
+            end;
+            Argument.AddError("Bifrost Error Code ori"::PreconditionFailed, TextOf(Finding, 'message'), CodeParameter(TextOf(Finding, 'code')), Received, Expected, TextOf(Finding, 'nextStep'));
         end;
         foreach Token in Warnings do begin
             Finding := Token.AsObject();
