@@ -296,7 +296,7 @@ The Bifrost Read role with Manufacturing access is sufficient. Unknown or confli
 
 See [the capacity request and response examples](docs/capacity-load.md). Calendar calculation belongs to #70.
 
-`Manufacturing.CapacityJournal.Post` posts confirmed capacity lines through native BC. Every line requires a released production order and an operation at the selected center. Unlinked lines are refused under ruling 7912908731 point 6 after two identical native stop-time posting refusals. The request is atomic and requires `expectedCount` equal to its line count plus the Manufacturing posting role. See [capacity journal posting](docs/capacity-journal-post.md).
+`Manufacturing.CapacityJournal.Post` posts confirmed capacity lines through native BC. Every line requires a released production order and an operation at the selected center. Unlinked lines are refused under ruling 7912908731 point 6 after two identical native stop-time posting refusals. The request is atomic and requires `expectedCount` equal to its line count plus the Manufacturing posting role. A retry of a posted request is refused with the matching capacity ledger entry number; `repeatAfterEntryNo` allows an intentional additional posting. See [capacity journal posting](docs/capacity-journal-post.md).
 
 ## Production planning carry out
 

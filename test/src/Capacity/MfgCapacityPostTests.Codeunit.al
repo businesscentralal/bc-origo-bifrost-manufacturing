@@ -96,6 +96,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         Entry: Record "Capacity Ledger Entry";
         Line: JsonObject;
         Response: JsonObject;
+        Payload: JsonObject;
         Languages: List of [Integer];
         LanguageId: Integer;
     begin
@@ -106,7 +107,10 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
             Line := LinkedLine(IsMachine);
             Line.Add('scrapQuantity', 0.25);
             Line.Add('routingReferenceNo', 10000);
-            Response := Invoke(Request(Line), LanguageId);
+            Payload := Request(Line);
+            // The document number is asserted below, so the second posting is an explicit repeat (#80).
+            Payload.Add('repeatAfterEntryNo', LastOrderEntryNo());
+            Response := Invoke(Payload, LanguageId);
             Success(Response);
             Assert.AreEqual(1, Data.NumberValue(Response, 'capacityEntriesPosted'), 'One native linked capacity entry.');
         end;
@@ -261,6 +265,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
             Refuse(Request(Line), 'ConflictingIdentifiers');
             Line.Remove('no');
             foreach LanguageId in Languages do begin
+                Line.Replace('documentNo', PrefixTok + Format(LanguageId, 0, 9));
                 Response := Invoke(Request(Line), LanguageId);
                 Success(Response);
             end;
@@ -344,6 +349,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         Commit();
         Response := Invoke(Request(Line), 1033);
         Success(Response);
+        Line.Replace('documentNo', PrefixTok + '1039');
         Response := Invoke(Request(Line), 1039);
         Success(Response);
         Fixture.Cleanup(PrefixTok);
@@ -370,6 +376,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         Languages.Add(1033);
         Languages.Add(1039);
         foreach LanguageId in Languages do begin
+            Line.Replace('documentNo', PrefixTok + Format(LanguageId, 0, 9));
             Response := Invoke(Request(Line), LanguageId);
             Success(Response);
         end;
@@ -378,6 +385,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         Line.Remove('runTime');
         Line.Add('scrapQuantity', 0.1);
         foreach LanguageId in Languages do begin
+            Line.Replace('documentNo', PrefixTok + Format(LanguageId, 0, 9));
             Response := Invoke(Request(Line), LanguageId);
             Success(Response);
         end;
@@ -502,6 +510,378 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         GlobalLanguage(PreviousLanguage);
     end;
 
+    [Test]
+    procedure I80_ReplayRefusedInBothLanguages()
+    var
+        Line: JsonObject;
+        IsMachine: Boolean;
+        Pass: Integer;
+    begin
+        // The identical confirmed request posts once, whatever language the retry uses.
+        for Pass := 1 to 2 do begin
+            IsMachine := Pass = 2;
+            Fixture.Seed(PrefixTok, IsMachine);
+            Line := StopLine(IsMachine);
+            Success(Invoke(Request(Line), 1033));
+            CheckRepeat(Request(Line), 0, LastOrderEntryNo());
+            Assert.AreEqual(1, OrderEntryCount(), 'One posting after the retries.');
+            Fixture.Cleanup(PrefixTok);
+        end;
+    end;
+
+    [Test]
+    procedure I80_GeneratedDocumentNoIsIgnored()
+    var
+        Line: JsonObject;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Line := LinkedLine(false);
+        Line.Remove('documentNo');
+        Success(Invoke(Request(Line), 1039));
+        CheckRepeat(Request(Line), 0, LastOrderEntryNo());
+        // A document number that no entry has makes it another posting.
+        Line.Add('documentNo', PrefixTok);
+        Success(Invoke(Request(Line), 1033));
+        Assert.AreEqual(2, OrderEntryCount(), 'Another document number is another posting.');
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_StopAndRunLineIsOneRepeat()
+    var
+        Line: JsonObject;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Line := StopLine(false);
+        Line.Add('runTime', 0.25);
+        Success(Invoke(Request(Line), 1033));
+        Assert.AreEqual(2, OrderEntryCount(), 'Native posting creates a stop and a run entry.');
+        CheckRepeat(Request(Line), 0, LastOrderEntryNo());
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_RoundedBaseValuesAreCompared()
+    var
+        Line: JsonObject;
+    begin
+        // Business Central stores times rounded to five decimals.
+        Fixture.Seed(PrefixTok, false);
+        Line := LinkedLine(false);
+        Line.Replace('runTime', 0.3333333);
+        Success(Invoke(Request(Line), 1033));
+        CheckRepeat(Request(Line), 0, LastOrderEntryNo());
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_DifferentValuesPost()
+    var
+        Line: JsonObject;
+        Name: Text;
+        Expected: Integer;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Success(Invoke(Request(LinkedLine(false)), 1033));
+        Expected := 1;
+        foreach Name in 'setupTime|runTime|scrapQuantity|postingDate|stopCode'.Split('|') do begin
+            Line := LinkedLine(false);
+            if Line.Contains(Name) then
+                Line.Remove(Name);
+            case Name of
+                'postingDate':
+                    Line.Add(Name, Format(WorkDate() + 1, 0, 9));
+                'stopCode':
+                    Line.Add(Name, PrefixTok);
+                else
+                    Line.Add(Name, 0.125);
+            end;
+            Success(Invoke(Request(Line), 1039));
+            Expected += 1;
+            Assert.AreEqual(Expected, OrderEntryCount(), 'A different value is another posting: ' + Name);
+        end;
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_RepeatAfterEntryNoPostsExactlyOnce()
+    var
+        Payload: JsonObject;
+        FirstEntryNo: Integer;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Payload := Request(StopLine(false));
+        Payload.Add('repeatAfterEntryNo', 0);
+        Success(Invoke(Payload, 1033));
+        FirstEntryNo := LastOrderEntryNo();
+        CheckRepeat(Payload, 0, FirstEntryNo);
+        Payload.Replace('repeatAfterEntryNo', FirstEntryNo);
+        Success(Invoke(Payload, 1039));
+        Assert.AreEqual(2, OrderEntryCount(), 'The intentional repeat adds one posting.');
+        Assert.IsTrue(LastOrderEntryNo() > FirstEntryNo, 'The new entry has a higher number.');
+        CheckRepeat(Payload, 0, LastOrderEntryNo());
+        Assert.AreEqual(2, OrderEntryCount(), 'The retried intentional repeat posts nothing.');
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_RepeatAfterEntryNoInvalidValues()
+    var
+        Entry: Record "Capacity Ledger Entry";
+        Payload: JsonObject;
+        NullValue: JsonValue;
+        LastEntryNo: Integer;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Success(Invoke(Request(StopLine(false)), 1033));
+        Entry.FindLast();
+        LastEntryNo := Entry."Entry No.";
+        Payload := Request(StopLine(false));
+        Payload.Add('repeatAfterEntryNo', -1);
+        RefuseRepeatAfter(Payload);
+        Payload.Replace('repeatAfterEntryNo', 1.5);
+        RefuseRepeatAfter(Payload);
+        Payload.Replace('repeatAfterEntryNo', Format(LastEntryNo, 0, 9));
+        RefuseRepeatAfter(Payload);
+        Payload.Replace('repeatAfterEntryNo', '');
+        RefuseRepeatAfter(Payload);
+        Payload.Replace('repeatAfterEntryNo', true);
+        RefuseRepeatAfter(Payload);
+        NullValue.SetValueToNull();
+        Payload.Replace('repeatAfterEntryNo', NullValue);
+        RefuseRepeatAfter(Payload);
+        Payload.Replace('repeatAfterEntryNo', LastEntryNo + 1);
+        RefuseRepeatAfter(Payload);
+        Payload.Replace('repeatAfterEntryNo', LastEntryNo);
+        Success(Invoke(Payload, 1039));
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_RepeatAfterEntryNoKeepsConfirmation()
+    var
+        Payload: JsonObject;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Success(Invoke(Request(StopLine(false)), 1033));
+        Payload := Request(StopLine(false));
+        Payload.Add('repeatAfterEntryNo', LastOrderEntryNo());
+        Payload.Remove('expectedCount');
+        Refuse(Payload, 'ConfirmationRequired');
+        Payload.Add('expectedCount', 2);
+        Refuse(Payload, 'ConfirmationMismatch');
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_RepeatAfterEntryNoKeepsPostingPermission()
+    var
+        LowerPermissions: Codeunit "Library - Lower Permissions";
+        Payload: JsonObject;
+        Response: JsonObject;
+        MessageId: Guid;
+        Languages: List of [Integer];
+        LanguageId: Integer;
+        Before: Text;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Success(Invoke(Request(StopLine(false)), 1033));
+        Payload := Request(StopLine(false));
+        Payload.Add('repeatAfterEntryNo', LastOrderEntryNo());
+        Languages.Add(1033);
+        Languages.Add(1039);
+        Before := Counts();
+        Commit();
+        foreach LanguageId in Languages do begin
+            LowerPermissions.SetExactPermissionSet('BIFROST API ori');
+            LowerPermissions.AddPermissionSet('D365 BASIC');
+            LowerPermissions.AddPermissionSet('D365 READ');
+            LowerPermissions.AddPermissionSet('Mfg Cap NoGrant ori');
+            LowerPermissions.AddPermissionSet('BIFROST Mfg ori');
+            Response := Data.Invoke("Message Type ori"::"Manufacturing.CapacityJournal.Post", Payload, LanguageId, false, MessageId);
+            LowerPermissions.SetOutsideO365Scope();
+            Data.AssertRefusal(Response, 'PermissionDenied');
+            LogFixture.AssertLoggedError(MessageId, 'PermissionDenied');
+            Assert.AreEqual(Before, Counts(), 'Denied repeat changes no business table.');
+        end;
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_EqualLinesAndPartialRepeat()
+    var
+        Rows: JsonArray;
+        MixedRows: JsonArray;
+        Payload: JsonObject;
+        FirstEntryNo: Integer;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Rows.Add(StopLine(false));
+        Rows.Add(StopLine(false));
+        Payload.Add('lines', Rows);
+        Payload.Add('expectedCount', 2);
+        Success(Invoke(Payload, 1033));
+        Assert.AreEqual(2, OrderEntryCount(), 'expectedCount confirms two equal lines.');
+        CheckRepeat(Payload, 0, LastOrderEntryNo());
+        FirstEntryNo := LastOrderEntryNo();
+        Success(Invoke(Request(LinkedLine(false)), 1033));
+        // Line 0 is new. Lines 1 and 2 are posted; line 1 is named and line 2 has the highest entry number.
+        MixedRows.Add(ScrapLine());
+        MixedRows.Add(StopLine(false));
+        MixedRows.Add(LinkedLine(false));
+        Payload.Replace('lines', MixedRows);
+        Payload.Replace('expectedCount', 3);
+        CheckRepeat(Payload, 1, LastOrderEntryNo());
+        Payload.Add('repeatAfterEntryNo', FirstEntryNo);
+        CheckRepeat(Payload, 2, LastOrderEntryNo());
+        Payload.Replace('repeatAfterEntryNo', LastOrderEntryNo());
+        Success(Invoke(Payload, 1039));
+        Assert.AreEqual(6, OrderEntryCount(), 'All three lines are posted after the explicit repeat.');
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_RolledBackAttemptDoesNotBlockRetry()
+    var
+        Fault: Codeunit "Mfg Capacity Post Fault ori";
+        Rows: JsonArray;
+        Payload: JsonObject;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        Rows.Add(StopLine(false));
+        Rows.Add(StopLine(false));
+        Payload.Add('lines', Rows);
+        Payload.Add('expectedCount', 2);
+        BindSubscription(Fault);
+        RefuseWithText(Payload, 'BusinessCentralError', 'Injected capacity posting-stage rollback failure');
+        UnbindSubscription(Fault);
+        Success(Invoke(Payload, 1039));
+        Assert.AreEqual(2, OrderEntryCount(), 'The retry after a rollback posts both lines.');
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmReversal,ReversalPosted')]
+    procedure I80_ReversedEntryIsNotARepeat()
+    var
+        Routing: Record "Prod. Order Routing Line";
+        Entry: Record "Capacity Ledger Entry";
+        Reverse: JsonObject;
+        EntryNos: JsonArray;
+        Line: JsonObject;
+    begin
+        Fixture.Seed(PrefixTok, false);
+        // Only an operation that is not the last one can be reversed by its capacity entry.
+        Routing.Get(Routing.Status::Released, PrefixTok, 10000, PrefixTok, '10');
+        Routing."Next Operation No." := '20';
+        Routing.Modify();
+        Line := LinkedLine(false);
+        Success(Invoke(Request(Line), 1033));
+        EntryNos.Add(LastOrderEntryNo());
+        Reverse.Add('prodOrderNo', PrefixTok);
+        Reverse.Add('capacityLedgerEntryNos', EntryNos);
+        Reverse.Add('expectedCount', 1);
+        Commit();
+        Success(Data.Invoke("Message Type ori"::"Manufacturing.Output.Reverse", Reverse, 1033, false));
+        Success(Invoke(Request(Line), 1039));
+        Entry.SetRange("Order No.", PrefixTok);
+        Entry.SetRange(Reversed, false);
+        Assert.AreEqual(1, Entry.Count(), 'The corrected posting is accepted once.');
+        CheckRepeat(Request(Line), 0, LastOrderEntryNo());
+        Fixture.Cleanup(PrefixTok);
+    end;
+
+    [Test]
+    procedure I80_HelpDocumentsRepeatContract()
+    var
+        Contract: Interface "Msg Contract ori";
+        Kind: Enum "Message Type ori";
+        Parameters: JsonArray;
+        Errors: JsonArray;
+        Effect: JsonObject;
+        Workflow: JsonObject;
+        Notes: Text;
+        Part: Text;
+    begin
+        Kind := Kind::"Manufacturing.CapacityJournal.Post";
+        Contract := Kind;
+        Contract.GetParameters(Parameters);
+        Contract.GetErrors(Errors);
+        Contract.GetEffect(Effect);
+        Contract.GetWorkflow(Workflow);
+        Contract.GetNotes(Notes);
+        Parameters.WriteTo(Part);
+        Assert.IsTrue(Part.Contains('"repeatAfterEntryNo"'), 'Parameter documented.');
+        Errors.WriteTo(Part);
+        Assert.IsTrue(Part.Contains('repeatAfterEntryNo'), 'Repeat refusal documented.');
+        Workflow.WriteTo(Part);
+        Assert.IsTrue(Part.Contains('repeatAfterEntryNo'), 'Retry workflow documented.');
+        Assert.IsTrue(Notes.Contains('repeatAfterEntryNo'), 'Known limit documented.');
+        Effect.WriteTo(Part);
+        Assert.IsTrue(Part.Contains('repeatAfterEntryNo'), 'Effect documents the repeat rule.');
+        Assert.IsFalse(Part.Contains('posts again'), 'The old retry statement is gone.');
+    end;
+
+    local procedure CheckRepeat(Payload: JsonObject; LineIndex: Integer; EntryNo: Integer)
+    begin
+        CheckRepeatInLanguage(Payload, LineIndex, EntryNo, 1033, 'already posted');
+        CheckRepeatInLanguage(Payload, LineIndex, EntryNo, 1039, 'þegar bókaður');
+    end;
+
+    local procedure CheckRepeatInLanguage(Payload: JsonObject; LineIndex: Integer; EntryNo: Integer; LanguageId: Integer; Expected: Text)
+    var
+        Response: JsonObject;
+        MessageId: Guid;
+        Before: Text;
+        Reason: Text;
+        NextStep: Text;
+    begin
+        Before := Counts();
+        Commit();
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.CapacityJournal.Post", Payload, LanguageId, false, MessageId);
+        Data.AssertRefusal(Response, 'PreconditionFailed');
+        LogFixture.AssertLoggedError(MessageId, 'PreconditionFailed');
+        Assert.AreEqual('lines[' + Format(LineIndex, 0, 9) + ']', Data.TextValue(Response, 'parameter'), 'First matching line.');
+        Reason := Data.TextValue(Response, 'error');
+        Assert.IsTrue(Reason.Contains(Expected), 'Localized reason: ' + Reason);
+        Assert.IsTrue(Reason.Contains(' ' + Format(EntryNo, 0, 9) + '.'), 'Highest matching entry number: ' + Reason);
+        NextStep := Data.TextValue(Response, 'nextStep');
+        Assert.IsTrue(NextStep.Contains('Data.Records.Get'), 'Next step reads the entry: ' + NextStep);
+        Assert.IsTrue(NextStep.Contains('repeatAfterEntryNo ' + Format(EntryNo, 0, 9)), 'Next step names the repeat value: ' + NextStep);
+        Assert.AreEqual(Before, Counts(), 'A repeat leaves no ledger entry, journal template, batch or line.');
+    end;
+
+    local procedure RefuseRepeatAfter(Payload: JsonObject)
+    begin
+        Refuse(Payload, 'InvalidParameterFormat');
+        Assert.AreEqual('repeatAfterEntryNo', Data.TextValue(Invoke(Payload, 1039), 'parameter'), 'The parameter is named.');
+    end;
+
+    local procedure LastOrderEntryNo(): Integer
+    var
+        Entry: Record "Capacity Ledger Entry";
+    begin
+        Entry.SetRange("Order No.", PrefixTok);
+        if Entry.FindLast() then
+            exit(Entry."Entry No.");
+    end;
+
+    local procedure OrderEntryCount(): Integer
+    var
+        Entry: Record "Capacity Ledger Entry";
+    begin
+        Entry.SetRange("Order No.", PrefixTok);
+        exit(Entry.Count());
+    end;
+
+    local procedure ScrapLine() Line: JsonObject
+    begin
+        Line := LinkedLine(false);
+        Line.Remove('setupTime');
+        Line.Remove('runTime');
+        Line.Add('scrapQuantity', 0.1);
+    end;
+
     local procedure StopLine(IsMachine: Boolean) Line: JsonObject
     begin
         if IsMachine then begin
@@ -577,7 +957,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
             if RequiredText <> '' then
                 Assert.IsTrue(Raw.Contains(RequiredText), 'Expected native posting-stage failure: ' + Raw);
             LogFixture.AssertLoggedError(MessageId, Code);
-            Assert.AreEqual(Before, Counts(), 'All six C1 tables unchanged.');
+            Assert.AreEqual(Before, Counts(), 'All C1 ledger and journal tables unchanged.');
         end;
     end;
 
@@ -589,8 +969,9 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         Register: Record "Item Register";
         Journal: Record "Item Journal Line";
         Batch: Record "Item Journal Batch";
+        JournalTemplate: Record "Item Journal Template";
     begin
-        exit(StrSubstNo('%1/%2/%3/%4/%5/%6', Capacity.Count(), ItemEntry.Count(), ValueEntry.Count(), Register.Count(), Journal.Count(), Batch.Count()));
+        exit(StrSubstNo('%1/%2/%3/%4/%5/%6/%7', Capacity.Count(), ItemEntry.Count(), ValueEntry.Count(), Register.Count(), Journal.Count(), Batch.Count(), JournalTemplate.Count()));
     end;
 
     local procedure Success(Response: JsonObject)
@@ -599,5 +980,17 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
     begin
         Response.WriteTo(Raw);
         Assert.AreEqual('Success', Data.TextValue(Response, 'status'), Raw);
+    end;
+
+    [ConfirmHandler]
+    procedure ConfirmReversal(Question: Text[1024]; var Reply: Boolean)
+    begin
+        // Native reversal asks for confirmation in a client session.
+        Reply := true;
+    end;
+
+    [MessageHandler]
+    procedure ReversalPosted(MessageText: Text[1024])
+    begin
     end;
 }

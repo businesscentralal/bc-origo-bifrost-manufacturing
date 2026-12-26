@@ -477,6 +477,18 @@
           <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Óþekkt færibreyta %1.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType UnknownLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 917738239 - Method 949423687 - NamedType 2720976527" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line %1 repeats capacity time that is already posted. The highest matching capacity ledger entry number for this request is %2. Nothing was posted.</source>
+          <target>Lína %1 endurtekur afkastatíma sem er þegar bókaður. Hæsta samsvarandi færslunúmer afkasta fyrir þessa beiðni er %2. Ekkert var bókað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = line index, %2 = entry number, is-IS=Lína %1 endurtekur afkastatíma sem er þegar bókaður. Hæsta samsvarandi færslunúmer afkasta fyrir þessa beiðni er %2. Ekkert var bókað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - Method RefuseRepeat - NamedType RepeatLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - Method 949423687 - NamedType 2047230854" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read entry %1 in table Capacity Ledger Entry with Data.Records.Get. Send the same request with repeatAfterEntryNo %1 only when the time must be posted again.</source>
+          <target>Lestu færslu %1 í töflunni Capacity Ledger Entry með Data.Records.Get. Sendu sömu beiðni með repeatAfterEntryNo %1 aðeins þegar bóka þarf tímann aftur.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = entry number, is-IS=Lestu færslu %1 í töflunni Capacity Ledger Entry með Data.Records.Get. Sendu sömu beiðni með repeatAfterEntryNo %1 aðeins þegar bóka þarf tímann aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - Method RefuseRepeat - NamedType RepeatNextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2498164807 - NamedType 4221581950" size-unit="char" translate="yes" xml:space="preserve">
           <source>The selected center or its work center is blocked.</source>
           <target>Valin stöð eða vinnustöð hennar er læst.</target>

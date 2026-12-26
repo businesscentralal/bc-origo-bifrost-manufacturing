@@ -1,6 +1,7 @@
 namespace Origo.Bifrost.Manufacturing;
 
 using Microsoft.Inventory.Journal;
+using Microsoft.Manufacturing.Capacity;
 using Microsoft.Manufacturing.Document;
 using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.WorkCenter;
@@ -14,6 +15,7 @@ codeunit 10077129 "Mfg Capacity Post Request ori"
     var
         Reader: Codeunit "Mfg Capacity Request ori";
         Index: Integer;
+        RepeatAfterEntryNo: Integer;
         InvalidLbl: Label 'Invalid value for %1.', Comment = '%1 = parameter, is-IS=Ógilt gildi fyrir %1.';
         MissingLbl: Label '%1 is required.', Comment = '%1 = parameter, is-IS=%1 er áskilið.';
         UnknownLbl: Label 'Unknown parameter %1.', Comment = '%1 = parameter, is-IS=Óþekkt færibreyta %1.';
@@ -49,7 +51,7 @@ codeunit 10077129 "Mfg Capacity Post Request ori"
             exit(false);
         Request := Argument.GetRequestJson();
         foreach KeyName in Request.Keys() do
-            if not 'lines|expectedCount'.Split('|').Contains(KeyName) then
+            if not 'lines|expectedCount|repeatAfterEntryNo'.Split('|').Contains(KeyName) then
                 exit(Fail(Argument, "Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownLbl, KeyName), KeyName, FormatNextLbl));
         if not Request.Get('lines', Token) then
             exit(Missing(Argument, 'lines'));
@@ -70,6 +72,45 @@ codeunit 10077129 "Mfg Capacity Post Request ori"
             TempBuffer.Insert();
         end;
         Index := -1;
+        exit(ReadRepeatAfterEntryNo(Request, Argument));
+    end;
+
+    /// <summary>Returns the capacity entry number up to which matching entries are accepted as earlier postings.</summary>
+    internal procedure GetRepeatAfterEntryNo(): Integer
+    begin
+        exit(RepeatAfterEntryNo);
+    end;
+
+    /// <summary>Refuses a request whose line is already posted and names the entry that allows an intentional repeat.</summary>
+    internal procedure RefuseRepeat(var Argument: Record "Message Argument ori"; LineIndex: Integer; MatchingEntryNo: Integer)
+    var
+        RepeatLbl: Label 'Line %1 repeats capacity time that is already posted. The highest matching capacity ledger entry number for this request is %2. Nothing was posted.', Comment = '%1 = line index, %2 = entry number, is-IS=Lína %1 endurtekur afkastatíma sem er þegar bókaður. Hæsta samsvarandi færslunúmer afkasta fyrir þessa beiðni er %2. Ekkert var bókað.';
+        RepeatNextLbl: Label 'Read entry %1 in table Capacity Ledger Entry with Data.Records.Get. Send the same request with repeatAfterEntryNo %1 only when the time must be posted again.', Comment = '%1 = entry number, is-IS=Lestu færslu %1 í töflunni Capacity Ledger Entry með Data.Records.Get. Sendu sömu beiðni með repeatAfterEntryNo %1 aðeins þegar bóka þarf tímann aftur.';
+        EntryText: Text;
+    begin
+        EntryText := Format(MatchingEntryNo, 0, 9);
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(RepeatLbl, LineIndex, EntryText), 'lines[' + Format(LineIndex, 0, 9) + ']', '', '', StrSubstNo(RepeatNextLbl, EntryText));
+    end;
+
+    local procedure ReadRepeatAfterEntryNo(Request: JsonObject; var Argument: Record "Message Argument ori"): Boolean
+    var
+        Entry: Record "Capacity Ledger Entry";
+        Token: JsonToken;
+        Raw: Text;
+        ParameterTok: Label 'repeatAfterEntryNo', Locked = true;
+    begin
+        RepeatAfterEntryNo := 0;
+        if not Request.Get(ParameterTok, Token) then
+            exit(true);
+        Token.WriteTo(Raw);
+        if not Token.IsValue() or not Evaluate(RepeatAfterEntryNo, Raw, 9) or (RepeatAfterEntryNo < 0) or (Raw <> Format(RepeatAfterEntryNo, 0, 9)) then
+            exit(Invalid(Argument, ParameterTok));
+        if RepeatAfterEntryNo = 0 then
+            exit(true);
+        // A number above the last entry would also accept entries that a later retry must find.
+        Entry.SetFilter("Entry No.", '>=%1', RepeatAfterEntryNo);
+        if Entry.IsEmpty() then
+            exit(Invalid(Argument, ParameterTok));
         exit(true);
     end;
 
