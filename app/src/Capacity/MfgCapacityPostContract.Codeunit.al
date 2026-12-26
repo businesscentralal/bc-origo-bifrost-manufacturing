@@ -54,6 +54,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
         LinesParameter.Add('items', LineSchema);
         Parameters.Add(LinesParameter);
         Parameters.Add(Contract.Parameter('expectedCount', 'integer', true, 'Exact number of request lines. Posting is irreversible; omitted count returns ConfirmationRequired and a different count returns ConfirmationMismatch.'));
+        Parameters.Add(Contract.Parameter('repeatAfterEntryNo', 'integer', false, 'Default 0. Capacity ledger entry number for an intentional additional posting: only matching entries with a higher Entry No. count as a repeat. Use the number from the repeat refusal. A negative value, a non-integer or a number above the last capacity ledger entry is InvalidParameterFormat. It never replaces expectedCount.'));
     end;
 
     /// <summary>Documents posted line counts and capacity units.</summary>
@@ -75,12 +76,13 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
         Contract: Codeunit "Msg Contract Mgt ori";
     begin
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'Required line identity, date, paired order keys or linked stop code is absent.', 'Supply the missing field for the indicated zero-based line.'));
-        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A value has the wrong JSON type, format or length; a quantity is negative or all quantities are zero; matching duplicate selectors were supplied.', 'Use the documented formats, exactly one center selector and at least one positive quantity per line.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A value has the wrong JSON type, format or length; a quantity is negative or all quantities are zero; matching duplicate selectors were supplied.', 'Use the documented formats, exactly one center selector and at least one positive quantity per line. For repeatAfterEntryNo use the entry number from the repeat refusal.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'An undeclared top-level or line key was supplied.', 'Remove the unknown key.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The center, released order operation, routing reference or stop code does not exist.', 'Read the records with Data.Records.Get and correct the indicated line.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'Center identifiers conflict or several routing references match the operation.', 'Send exactly one center identifier; supply routingReferenceNo for an ambiguous operation.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'Manufacturing write or posting permission is missing.', 'Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'A center is blocked, an order is not Released, its operation uses another center, or the line is not linked to a production order. This message type posts only lines linked to a Released production order, stop-time-only lines included.', 'Send prodOrderNo and operationNo for a Released order, or use Manufacturing.ProductionJournal.Post; resolve blocked centers before retrying.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'A line is already posted: a capacity ledger entry that is not reversed has the same order, order line, operation, routing reference, center, posting date, times, scrap quantity and stop code, and the same documentNo when it was sent. The parameter names the first matching line as lines[n] and the message gives the highest matching entry number. Nothing is posted.', 'Read the entry with Data.Records.Get. Send the same request with repeatAfterEntryNo set to that number only when the time must be posted again.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationRequired, 'expectedCount was omitted.', 'Resend the same request with the returned line count.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationMismatch, 'expectedCount differs from the request line count.', 'Review the request and supply its exact line count.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Native posting rejected the date, setup or another posting condition. The entire request is rolled back.', 'Correct the condition named by Business Central and retry. No journal batch, journal lines or ledger entries from the request remain.'));
@@ -94,7 +96,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
         Effect.Add('irreversible', true);
         Effect.Add('requiresConfirmation', true);
         Effect.Add('permissionSet', 'BIFROST MfgPost ori');
-        Effect.Add('changes', 'Posts native capacity ledger entries and related costing entries atomically; expectedCount counts request lines. Retrying a successful request posts again.');
+        Effect.Add('changes', 'Posts native capacity ledger entries and related costing entries atomically; expectedCount counts request lines. Repeating a posted request is refused with PreconditionFailed and posts nothing; repeatAfterEntryNo allows one additional posting.');
     end;
 
     /// <summary>Links to capacity load and output posting.</summary>
@@ -110,7 +112,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
     /// <summary>Explains confirmation and safe retries.</summary>
     internal procedure GetWorkflow(var Workflow: JsonObject)
     begin
-        Workflow.Add('text', 'Read centers and released order operations. Prepare lines, review the confirmation count, then post once. Inspect ledger entries before retrying a request with an uncertain outcome.');
+        Workflow.Add('text', 'Read centers and released order operations. Prepare lines, review the confirmation count, then post once. When the outcome is uncertain, send the same request again: if it was posted, the answer is PreconditionFailed with the matching entry number. To post the same time again on purpose, add repeatAfterEntryNo with that number. If that request is also retried, it finds the new entry and is refused.');
     end;
 
     /// <summary>Provides a linked stop-time request.</summary>
@@ -150,7 +152,7 @@ codeunit 10077131 "Mfg Capacity Post Contract ori"
     /// <summary>Explains atomicity and native posting restrictions.</summary>
     internal procedure GetNotes(var Notes: Text)
     var
-        NotesLbl: Label 'The entire request is atomic. An invalid line or native posting failure leaves no ledger entries, journal lines or temporary batch. Times use the center capacity unit; scrap uses the item unit. This message type posts only lines linked to a Released production order, stop-time-only lines included. Posting never creates output quantities or bypasses native checks. A blocked parent work center also blocks machine-center posting.', Locked = true;
+        NotesLbl: Label 'The entire request is atomic. An invalid line or native posting failure leaves no ledger entries, journal lines or temporary batch. Times use the center capacity unit; scrap uses the item unit. This message type posts only lines linked to a Released production order, stop-time-only lines included. Posting never creates output quantities or bypasses native checks. A blocked parent work center also blocks machine-center posting. A genuine second posting with equal values is refused once and then needs repeatAfterEntryNo. Equal lines inside one request are all posted, because expectedCount confirms them.', Locked = true;
     begin
         Notes := NotesLbl;
     end;

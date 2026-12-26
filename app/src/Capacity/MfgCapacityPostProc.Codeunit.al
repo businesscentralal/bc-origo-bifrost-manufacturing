@@ -3,6 +3,7 @@ namespace Origo.Bifrost.Manufacturing;
 using Microsoft.Inventory.Journal;
 using Microsoft.Inventory.Posting;
 using Microsoft.Manufacturing.Capacity;
+using Microsoft.Manufacturing.Document;
 using Origo.Bifrost;
 
 /// <summary>Posts one isolated capacity batch through native BC in a single rollback boundary.</summary>
@@ -24,11 +25,12 @@ codeunit 10077130 "Mfg Capacity Post Proc ori"
             Error(ChangedLbl);
         if not Request.Confirm(Rec, TempBuffer.Count()) then
             exit;
-        PostBatch(Rec, TempBuffer);
+        LockOrders(TempBuffer);
+        PostBatch(Rec, Request, TempBuffer);
     end;
 
     [CommitBehavior(CommitBehavior::Error)]
-    local procedure PostBatch(var Argument: Record "Message Argument ori"; var TempBuffer: Record "Item Journal Line" temporary)
+    local procedure PostBatch(var Argument: Record "Message Argument ori"; Request: Codeunit "Mfg Capacity Post Request ori"; var TempBuffer: Record "Item Journal Line" temporary)
     var
         JournalTemplate: Record "Item Journal Template";
         Batch: Record "Item Journal Batch";
@@ -39,6 +41,8 @@ codeunit 10077130 "Mfg Capacity Post Proc ori"
         Rows: JsonArray;
         Row: JsonObject;
         BeforeEntry: Integer;
+        MatchingEntryNo: Integer;
+        MatchingIndex: Integer;
         DocumentNo: Code[20];
     begin
         JournalTemplate.Name := CopyStr(DelChr(Format(CreateGuid(), 0, 4), '=', '{}-'), 1, 10);
@@ -64,13 +68,15 @@ codeunit 10077130 "Mfg Capacity Post Proc ori"
             BeforeEntry := Entry."Entry No.";
         Journal.SetRange("Journal Template Name", Batch."Journal Template Name");
         Journal.SetRange("Journal Batch Name", Batch.Name);
+        if FindPostedRepeat(Journal, TempBuffer, Request.GetRepeatAfterEntryNo(), MatchingIndex, MatchingEntryNo) then begin
+            DeleteBatch(Journal, Batch, JournalTemplate);
+            Request.RefuseRepeat(Argument, MatchingIndex, MatchingEntryNo);
+            exit;
+        end;
         Journal.FindFirst();
         Post.SetSuppressCommit(true);
         Post.Run(Journal);
-        // Only this request's transient template, batch and any native balancing line are removed.
-        Journal.DeleteAll(true);
-        Batch.Delete(true);
-        JournalTemplate.Delete(true);
+        DeleteBatch(Journal, Batch, JournalTemplate);
         Entry.SetFilter("Entry No.", '>%1', BeforeEntry);
         Result.Add('status', 'Success');
         Result.Add('postedLines', TempBuffer.Count());
@@ -78,6 +84,79 @@ codeunit 10077130 "Mfg Capacity Post Proc ori"
         Result.Add('lines', Rows);
         Argument.SetResponseJson(Result);
         Argument."Content Type" := Argument.GetContentTypeJson();
+    end;
+
+    local procedure LockOrders(var TempBuffer: Record "Item Journal Line" temporary)
+    var
+        Order: Record "Production Order";
+        TempOrder: Record "Production Order" temporary;
+    begin
+        // The order row exists before the first posting, so simultaneous first requests wait here. Ascending order numbers avoid deadlocks.
+        TempBuffer.FindSet();
+        repeat
+            TempOrder.Status := TempOrder.Status::Released;
+            TempOrder."No." := TempBuffer."Order No.";
+            if TempOrder.Insert(false) then;
+        until TempBuffer.Next() = 0;
+        Order.LockTable();
+        Order.SetLoadFields("No.");
+        TempOrder.FindSet();
+        repeat
+            Order.Get(TempOrder.Status, TempOrder."No.");
+        until TempOrder.Next() = 0;
+    end;
+
+    local procedure FindPostedRepeat(var Journal: Record "Item Journal Line"; var TempBuffer: Record "Item Journal Line" temporary; RepeatAfterEntryNo: Integer; var MatchingIndex: Integer; var MatchingEntryNo: Integer): Boolean
+    var
+        Entry: Record "Capacity Ledger Entry";
+    begin
+        Journal.FindSet();
+        repeat
+            TempBuffer.Get('', '', Journal."Line No.");
+            SetRepeatFilters(Entry, Journal, TempBuffer."Document No.", RepeatAfterEntryNo);
+            if Entry.FindLast() then begin
+                if MatchingEntryNo = 0 then
+                    MatchingIndex := Journal."Line No." div 10000 - 1;
+                if Entry."Entry No." > MatchingEntryNo then
+                    MatchingEntryNo := Entry."Entry No.";
+            end;
+        until Journal.Next() = 0;
+        exit(MatchingEntryNo <> 0);
+    end;
+
+    local procedure SetRepeatFilters(var Entry: Record "Capacity Ledger Entry"; Journal: Record "Item Journal Line"; RequestedDocumentNo: Code[20]; RepeatAfterEntryNo: Integer)
+    begin
+        Entry.Reset();
+        Entry.SetLoadFields("Entry No.");
+        Entry.SetFilter("Entry No.", '>%1', RepeatAfterEntryNo);
+        Entry.SetRange("Order Type", Journal."Order Type");
+        Entry.SetRange("Order No.", Journal."Order No.");
+        Entry.SetRange("Order Line No.", Journal."Order Line No.");
+        Entry.SetRange("Routing Reference No.", Journal."Routing Reference No.");
+        Entry.SetRange("Operation No.", Journal."Operation No.");
+        Entry.SetRange(Type, Journal.Type);
+        Entry.SetRange("No.", Journal."No.");
+        Entry.SetRange("Posting Date", Journal."Posting Date");
+        // Native posting stores the journal's base values. One line can create a stop and a run entry with equal values.
+        Entry.SetRange("Setup Time", Journal."Setup Time (Base)");
+        Entry.SetRange("Run Time", Journal."Run Time (Base)");
+        Entry.SetRange("Stop Time", Journal."Stop Time (Base)");
+        Entry.SetRange("Scrap Quantity", Journal."Scrap Quantity (Base)");
+        Entry.SetRange("Output Quantity", 0);
+        Entry.SetRange("Stop Code", Journal."Stop Code");
+        Entry.SetRange(Reversed, false);
+        Entry.SetRange("Reversed Entry No.", 0);
+        // A generated document number differs on every call and is not compared.
+        if RequestedDocumentNo <> '' then
+            Entry.SetRange("Document No.", RequestedDocumentNo);
+    end;
+
+    local procedure DeleteBatch(var Journal: Record "Item Journal Line"; var Batch: Record "Item Journal Batch"; var JournalTemplate: Record "Item Journal Template")
+    begin
+        // Only this request's transient template, batch and any native balancing line are removed.
+        Journal.DeleteAll(true);
+        Batch.Delete(true);
+        JournalTemplate.Delete(true);
     end;
 
     local procedure BuildLine(TempBuffer: Record "Item Journal Line" temporary; Batch: Record "Item Journal Batch"; DocumentNo: Code[20]; var Journal: Record "Item Journal Line")
