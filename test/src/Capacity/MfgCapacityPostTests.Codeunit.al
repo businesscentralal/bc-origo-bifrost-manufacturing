@@ -761,7 +761,7 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmReversal')]
+    [HandlerFunctions('ConfirmReversal,ReversalPosted')]
     procedure I80_ReversedEntryIsNotARepeat()
     var
         Routing: Record "Prod. Order Routing Line";
@@ -987,5 +987,10 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
     begin
         // Native reversal asks for confirmation in a client session.
         Reply := true;
+    end;
+
+    [MessageHandler]
+    procedure ReversalPosted(MessageText: Text[1024])
+    begin
     end;
 }
