@@ -39,7 +39,7 @@ codeunit 10077113 "Prod Order Replan Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Recalculates routing, capacity and component dates for one firm planned or released production order. Refuses one level and all levels. Commits and cannot be undone.', Comment = 'is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.';
+        ValueLbl: Label 'Recalculates routing, capacity and component dates for one firm planned or released production order. Refuses one level and all levels. Commits and cannot be undone.', Comment = 'is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.';
     begin
         exit(ValueLbl);
     end;

@@ -111,6 +111,22 @@ codeunit 97653 "Mfg Reverse Tests ori"
     end;
 
     [Test]
+    procedure Issue83_EmptyRequestsUseEntryTerminology()
+    var
+        Request: JsonObject;
+        Types: List of [Enum "Message Type ori"];
+        Type: Enum "Message Type ori";
+    begin
+        // Issue #83 AC3: public refusals need no posted fixture and preserve all posting counts.
+        Types.Add("Message Type ori"::"Manufacturing.Output.Reverse");
+        Types.Add("Message Type ori"::"Manufacturing.Consumption.Reverse");
+        foreach Type in Types do begin
+            Refusal(Type, Request, 'MissingParameter', 1033);
+            Refusal(Type, Request, 'MissingParameter', 1039);
+        end;
+    end;
+
+    [Test]
     procedure AC03_ConfirmationRequiredAndMismatch()
     var
         Order: Record "Production Order";
@@ -126,6 +142,73 @@ codeunit 97653 "Mfg Reverse Tests ori"
         Refusal("Message Type ori"::"Manufacturing.Output.Reverse", Request, 'ConfirmationMismatch', 1039);
         Lib.Cleanup('X25REV');
         Commit();
+    end;
+
+    [Test]
+    procedure Issue83_FeatureConfirmationTerminology()
+    var
+        Order: Record "Production Order";
+        Types: List of [Enum "Message Type ori"];
+        Type: Enum "Message Type ori";
+        Languages: List of [Integer];
+        LanguageId: Integer;
+        Request: JsonObject;
+        Response: JsonObject;
+        EntryType: Enum "Item Ledger Entry Type";
+        Expected: Text;
+    begin
+        // Issue #83 AC1: the feature still requires confirmation when the optional Foundation preview is off.
+        Lib.Seed('X25REV', false, Order);
+        Lib.PostOrder(Order);
+        Types.Add("Message Type ori"::"Manufacturing.Output.Reverse");
+        Types.Add("Message Type ori"::"Manufacturing.Consumption.Reverse");
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach Type in Types do begin
+            if Type = "Message Type ori"::"Manufacturing.Output.Reverse" then
+                EntryType := EntryType::Output
+            else
+                EntryType := EntryType::Consumption;
+            foreach LanguageId in Languages do begin
+                Request := Lib.Request(Order, Lib.Original(Order, EntryType));
+                Request.Remove('expectedCount');
+                Response := FeatureConfirmationRefusal(Type, Request, 'ConfirmationRequired', LanguageId);
+                if LanguageId = 1039 then
+                    Expected := 'Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.'
+                else
+                    Expected := 'Confirm the number of selected ledger entries with expectedCount.';
+                Assert.AreEqual(Expected, Data.TextValue(Response, 'error'), 'Feature confirmation retains its exact requested-language wording.');
+            end;
+        end;
+        Lib.Cleanup('X25REV');
+        Commit();
+    end;
+
+    local procedure FeatureConfirmationRefusal(Type: Enum "Message Type ori"; Request: JsonObject; Code: Text; LanguageId: Integer): JsonObject
+    var
+        StatusLib: Codeunit "Mfg Status Test Lib ori";
+        Setup: RecordRef;
+        ConfirmField: FieldRef;
+        Response: JsonObject;
+        MessageId: Guid;
+        OriginalConfirm: Boolean;
+        CountsBefore: Text;
+    begin
+        Setup.Open(Database::"Setup ori");
+        Setup.FindFirst();
+        ConfirmField := Setup.Field(36);
+        OriginalConfirm := ConfirmField.Value();
+        Setup.Close();
+        CountsBefore := Lib.Snapshot();
+        StatusLib.SetConfirmRequired(false);
+        Commit();
+        Response := Data.Invoke(Type, Request, LanguageId, false, MessageId);
+        StatusLib.SetConfirmRequired(OriginalConfirm);
+        Commit();
+        Data.AssertRefusal(Response, Code);
+        Fixture.AssertLoggedError(MessageId, Code);
+        Assert.AreEqual(CountsBefore, Lib.Snapshot(), 'Mandatory feature confirmation changes no posting or production rows.');
+        exit(Response);
     end;
 
     [Test]
@@ -381,10 +464,44 @@ codeunit 97653 "Mfg Reverse Tests ori"
         Response := Data.Invoke(Type, Request, LanguageId, false, MessageId);
         Data.AssertRefusal(Response, Code);
         Fixture.AssertLoggedError(MessageId, Code);
+        AssertEntryTerminology(Response, Code, LanguageId);
         Assert.AreEqual(ItemCount, Entry.Count(), 'Refusal creates no item entry.');
         Assert.AreEqual(CapacityCount, Capacity.Count(), 'Refusal creates no capacity entry.');
         Assert.AreEqual(CountsBefore, Lib.Snapshot(), 'All ten posting and production table counts are unchanged.');
         exit(Response);
+    end;
+
+    local procedure AssertEntryTerminology(Response: JsonObject; Code: Text; LanguageId: Integer)
+    var
+        Expected: Text;
+    begin
+        case Code of
+            'MissingParameter':
+                if LanguageId = 1039 then
+                    Expected := 'Sendu framleiðslupöntun og að minnsta kosti eina vöru- eða afkastafærslu.'
+                else
+                    Expected := 'Supply a production order and at least one ledger entry.';
+            'RecordNotFound':
+                if LanguageId = 1039 then
+                    Expected := 'Framleiðslupöntunin eða valin vöru- eða afkastafærsla er ekki til.'
+                else
+                    Expected := 'The production order or selected ledger entry does not exist.';
+            'ConfirmationRequired', 'ConfirmationMismatch':
+                begin
+                    // Foundation normally supplies its own confirmation envelope before the feature executes.
+                    Expected := Data.TextValue(Response, 'error');
+                    if LanguageId = 1039 then begin
+                        Assert.IsTrue(Expected.Contains('valdar framleiðslufærslur') or Expected.Contains('valinna vöru- eða afkastafærslna'), 'Confirmation names production entries in Icelandic.');
+                        Assert.IsFalse(Expected.Contains('fjárhags'), 'Confirmation never names the G/L ledger.');
+                    end else
+                        Assert.IsTrue(Expected.Contains('selected production ledger entries') or (Expected = 'Confirm the number of selected ledger entries with expectedCount.'), 'English confirmation retains the public entry terminology.');
+                    Assert.AreEqual('1', Data.TextValue(Response, 'expected'), 'The confirmation still counts one selected entry.');
+                    exit;
+                end;
+            else
+                exit;
+        end;
+        Assert.AreEqual(Expected, Data.TextValue(Response, 'error'), 'Reversal names the applicable entries in the requested language.');
     end;
 
     /// <summary>Allows the native GUI-only confirmation during AL client tests; API calls never show it.</summary>

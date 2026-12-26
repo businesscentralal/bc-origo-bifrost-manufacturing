@@ -39,7 +39,7 @@ codeunit 10077115 "Prod Order Reschedule Impl ori" implements "Msg Interface ori
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Moves the due date or starting date-time of one firm planned or released production order or one of its lines, then recalculates routing, capacity and component dates. Commits.', Comment = 'is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.';
+        ValueLbl: Label 'Moves the due date or starting date-time of one firm planned or released production order or one of its lines, then recalculates routing, capacity and component dates. Commits.', Comment = 'is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.';
     begin
         exit(ValueLbl);
     end;
@@ -55,7 +55,7 @@ codeunit 10077115 "Prod Order Reschedule Impl ori" implements "Msg Interface ori
     /// <summary>Returns localized selection text.</summary>
     procedure GetSelectionDescription(): Text
     var
-        ValueLbl: Label 'Move the dates of one firm planned or released order or line. Commits.', Comment = 'is-IS=Færðu dagsetningar einnar fastákveðinnar eða útgefinar pöntunar eða línu. Vistar.';
+        ValueLbl: Label 'Move the dates of one firm planned or released order or line. Commits.', Comment = 'is-IS=Færðu dagsetningar einnar fastákveðinnar eða útgefinnar pöntunar eða línu. Vistar.';
     begin
         exit(ValueLbl);
     end;
