@@ -32,6 +32,7 @@ For every line, add `prodOrderNo` and `operationNo` together and use `setupTime`
 | `lines[].scrapQuantity` | Optional nonnegative number, default 0, in the production item's unit. Linked lines only. |
 | `lines[].stopCode` | Existing code, 1–10 characters. Required whenever stop time is positive. |
 | `expectedCount` | Required exact count of request lines. |
+| `repeatAfterEntryNo` | Optional nonnegative integer, default 0. Only matching capacity ledger entries with a higher `Entry No.` count as a repeat. A negative value, a non-integer or a number above the last capacity ledger entry is `InvalidParameterFormat`. |
 
 Every line needs a positive quantity. Every unlinked line, including stop-time-only, is `PreconditionFailed`, with the zero-based line index and guidance to send `prodOrderNo` plus `operationNo` or use `Manufacturing.ProductionJournal.Post`.
 
@@ -41,7 +42,32 @@ The response returns `status`, `postedLines`, `capacityEntriesPosted`, and `line
 
 `expectedCount` counts request lines. Omission returns `ConfirmationRequired`; a different count returns `ConfirmationMismatch`. Neither changes business records. Posting requires Manufacturing write access and `BIFROST MfgPost ori`; Full and Read do not confer the posting token.
 
-Posting is irreversible and not idempotent: repeating a successful request posts again. Inspect the ledger before retrying a request whose outcome is uncertain.
+Posting is irreversible. Repeating a posted request is refused and posts nothing; see the next section.
+
+## Retries and intentional repeats
+
+If the outcome of a request is uncertain, send the same request again. If it was posted, the answer is `PreconditionFailed` with `parameter` = `lines[n]` for the first matching zero-based line. The message gives the highest matching capacity ledger entry number across all lines. One matching line refuses the whole request.
+
+A line matches a capacity ledger entry when these values are equal: production order, order line, operation, routing reference, center type and number, posting date, setup, run and stop time, scrap quantity and stop code. Times and scrap are compared as Business Central stores them (base values, rounded). `documentNo` is compared only when the caller sends it. Entries with output quantity, reversed entries and reversing entries are ignored. The user who posted and the request language do not matter.
+
+To post the same time again on purpose, send the same request with `repeatAfterEntryNo` set to the number from the refusal:
+
+```json
+{
+  "type": "Manufacturing.CapacityJournal.Post",
+  "data": {
+    "lines": [{"type": "workCenter", "no": "WC-01", "postingDate": "2026-12-21", "stopTime": 0.5, "stopCode": "BREAK", "prodOrderNo": "PROD-01", "operationNo": "10"}],
+    "expectedCount": 1,
+    "repeatAfterEntryNo": 1234
+  }
+}
+```
+
+If that request is also retried, it finds the new, higher entry and is refused. `repeatAfterEntryNo` replaces neither `expectedCount` nor the posting permission.
+
+Known limit: a genuine second posting with equal values is refused once and then needs `repeatAfterEntryNo`. Equal lines inside one request are all posted, because `expectedCount` confirms them.
+
+The check locks the Released production orders in ascending order number and then the capacity ledger, in the posting transaction. Of two simultaneous identical requests, one posts and the other is refused.
 
 ## Refusals and atomicity
 
