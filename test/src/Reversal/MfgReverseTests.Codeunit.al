@@ -145,6 +145,73 @@ codeunit 97653 "Mfg Reverse Tests ori"
     end;
 
     [Test]
+    procedure Issue83_FeatureConfirmationTerminology()
+    var
+        Order: Record "Production Order";
+        Types: List of [Enum "Message Type ori"];
+        Type: Enum "Message Type ori";
+        Languages: List of [Integer];
+        LanguageId: Integer;
+        Request: JsonObject;
+        Response: JsonObject;
+        EntryType: Enum "Item Ledger Entry Type";
+        Expected: Text;
+    begin
+        // Issue #83 AC1: the feature still requires confirmation when the optional Foundation preview is off.
+        Lib.Seed('X25REV', false, Order);
+        Lib.PostOrder(Order);
+        Types.Add("Message Type ori"::"Manufacturing.Output.Reverse");
+        Types.Add("Message Type ori"::"Manufacturing.Consumption.Reverse");
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach Type in Types do begin
+            if Type = "Message Type ori"::"Manufacturing.Output.Reverse" then
+                EntryType := EntryType::Output
+            else
+                EntryType := EntryType::Consumption;
+            foreach LanguageId in Languages do begin
+                Request := Lib.Request(Order, Lib.Original(Order, EntryType));
+                Request.Remove('expectedCount');
+                Response := FeatureConfirmationRefusal(Type, Request, 'ConfirmationRequired', LanguageId);
+                if LanguageId = 1039 then
+                    Expected := 'Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.'
+                else
+                    Expected := 'Confirm the number of selected ledger entries with expectedCount.';
+                Assert.AreEqual(Expected, Data.TextValue(Response, 'error'), 'Feature confirmation retains its exact requested-language wording.');
+            end;
+        end;
+        Lib.Cleanup('X25REV');
+        Commit();
+    end;
+
+    local procedure FeatureConfirmationRefusal(Type: Enum "Message Type ori"; Request: JsonObject; Code: Text; LanguageId: Integer): JsonObject
+    var
+        StatusLib: Codeunit "Mfg Status Test Lib ori";
+        Setup: RecordRef;
+        ConfirmField: FieldRef;
+        Response: JsonObject;
+        MessageId: Guid;
+        OriginalConfirm: Boolean;
+        CountsBefore: Text;
+    begin
+        Setup.Open(Database::"Setup ori");
+        Setup.FindFirst();
+        ConfirmField := Setup.Field(36);
+        OriginalConfirm := ConfirmField.Value();
+        Setup.Close();
+        CountsBefore := Lib.Snapshot();
+        StatusLib.SetConfirmRequired(false);
+        Commit();
+        Response := Data.Invoke(Type, Request, LanguageId, false, MessageId);
+        StatusLib.SetConfirmRequired(OriginalConfirm);
+        Commit();
+        Data.AssertRefusal(Response, Code);
+        Fixture.AssertLoggedError(MessageId, Code);
+        Assert.AreEqual(CountsBefore, Lib.Snapshot(), 'Mandatory feature confirmation changes no posting or production rows.');
+        exit(Response);
+    end;
+
+    [Test]
     procedure C1_InputRefusalsAndConflictingIdentifiers()
     var
         Order: Record "Production Order";
@@ -420,10 +487,17 @@ codeunit 97653 "Mfg Reverse Tests ori"
                 else
                     Expected := 'The production order or selected ledger entry does not exist.';
             'ConfirmationRequired', 'ConfirmationMismatch':
-                if LanguageId = 1039 then
-                    Expected := 'Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.'
-                else
-                    Expected := 'Confirm the number of selected ledger entries with expectedCount.';
+                begin
+                    // Foundation normally supplies its own confirmation envelope before the feature executes.
+                    Expected := Data.TextValue(Response, 'error');
+                    if LanguageId = 1039 then begin
+                        Assert.IsTrue(Expected.Contains('valdar framleiðslufærslur') or Expected.Contains('valinna vöru- eða afkastafærslna'), 'Confirmation names production entries in Icelandic.');
+                        Assert.IsFalse(Expected.Contains('fjárhags'), 'Confirmation never names the G/L ledger.');
+                    end else
+                        Assert.IsTrue(Expected.Contains('selected production ledger entries') or (Expected = 'Confirm the number of selected ledger entries with expectedCount.'), 'English confirmation retains the public entry terminology.');
+                    Assert.AreEqual('1', Data.TextValue(Response, 'expected'), 'The confirmation still counts one selected entry.');
+                    exit;
+                end;
             else
                 exit;
         end;
