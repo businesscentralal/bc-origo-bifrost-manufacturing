@@ -273,14 +273,21 @@ codeunit 97681 "Prod Order Replan Tests ori"
         GlobalLanguage(PriorLanguage);
         Assert.AreNotEqual(English, Icelandic, 'Replan keywords are localized.');
         Assert.IsTrue(Icelandic.Split(',').Count() >= English.Split(',').Count(), 'Icelandic replan keywords are at least as long.');
-        MessageType := "Message Type ori"::"Manufacturing.ProductionOrder.Reschedule";
-        Catalogue := MessageType;
-        GlobalLanguage(1033);
-        English := Catalogue.GetDescription();
-        GlobalLanguage(1039);
-        Icelandic := Catalogue.GetDescription();
-        GlobalLanguage(PriorLanguage);
-        Assert.AreNotEqual(English, Icelandic, 'Reschedule description is localized.');
+        foreach MessageType in Types do begin
+            Catalogue := MessageType;
+            Discovery := MessageType;
+            GlobalLanguage(1033);
+            English := Catalogue.GetDescription();
+            GlobalLanguage(1039);
+            Icelandic := Catalogue.GetDescription();
+            ChapterText := Discovery.GetSelectionDescription();
+            GlobalLanguage(PriorLanguage);
+            Assert.AreNotEqual(English, Icelandic, 'Scheduling description is localized.');
+            Assert.IsTrue(Icelandic.Contains('útgefinnar'), 'Icelandic scheduling description uses the genitive singular.');
+            Assert.IsFalse(Icelandic.Contains('útgefinar'), 'Scheduling description has no former spelling.');
+            if MessageType = "Message Type ori"::"Manufacturing.ProductionOrder.Reschedule" then
+                Assert.IsTrue(ChapterText.Contains('útgefinnar'), 'Icelandic reschedule selection uses the genitive singular.');
+        end;
     end;
 
     local procedure CheckRefusal(Role: Code[20])

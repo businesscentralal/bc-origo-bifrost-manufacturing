@@ -13,13 +13,13 @@ codeunit 10077110 "Mfg Reverse Plan ori"
     var
         InvalidLbl: Label 'The reversal request has an invalid parameter.', Comment = 'is-IS=Ógild færibreyta er í bakfærslubeiðninni.';
         CorrectLbl: Label 'Use describe_message_type, supply the order and arrays of unique positive integer entry numbers.', Comment = 'is-IS=Notaðu describe_message_type og sendu pöntunina og fylki með einkvæmum jákvæðum heiltölum fyrir færslunúmer.';
-        MissingLbl: Label 'Supply a production order and at least one ledger entry.', Comment = 'is-IS=Sendu framleiðslupöntun og að minnsta kosti eina fjárhagsfærslu.';
-        NotFoundLbl: Label 'The production order or selected ledger entry does not exist.', Comment = 'is-IS=Framleiðslupöntunin eða valin fjárhagsfærsla er ekki til.';
+        MissingLbl: Label 'Supply a production order and at least one ledger entry.', Comment = 'is-IS=Sendu framleiðslupöntun og að minnsta kosti eina vöru- eða afkastafærslu.';
+        NotFoundLbl: Label 'The production order or selected ledger entry does not exist.', Comment = 'is-IS=Framleiðslupöntunin eða valin vöru- eða afkastafærsla er ekki til.';
         ReadLbl: Label 'Read the production order and its ledger entries with Data.Records.Get, then retry.', Comment = 'is-IS=Lestu framleiðslupöntunina og færslur hennar með Data.Records.Get og reyndu aftur.';
         ConflictLbl: Label 'The supplied identifiers name different production orders.', Comment = 'is-IS=Send auðkenni vísa á ólíkar framleiðslupantanir.';
         StateLbl: Label 'Only a Released production order can be corrected.', Comment = 'is-IS=Aðeins er hægt að leiðrétta útgefna framleiðslupöntun.';
         ReopenLbl: Label 'Use Manufacturing.ProductionOrder.Reopen for a Finished order, or release the order before retrying.', Comment = 'is-IS=Notaðu Manufacturing.ProductionOrder.Reopen fyrir lokna pöntun eða gefðu pöntunina út áður en þú reynir aftur.';
-        CountLbl: Label 'Confirm the number of selected ledger entries with expectedCount.', Comment = 'is-IS=Staðfestu fjölda valinna fjárhagsfærslna með expectedCount.';
+        CountLbl: Label 'Confirm the number of selected ledger entries with expectedCount.', Comment = 'is-IS=Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.';
         CountNextLbl: Label 'Send the same request with expectedCount equal to %1.', Comment = '%1 = selected entry count, is-IS=Sendu sömu beiðni með expectedCount jafnt og %1.';
         NativeNextLbl: Label 'Correct the condition named by Business Central and retry. For a last operation, reverse its output item entry; for a Finished order use Manufacturing.ProductionOrder.Reopen. Nothing was changed.', Comment = 'is-IS=Leiðréttu skilyrðið sem Business Central nefnir og reyndu aftur. Fyrir síðustu aðgerð skaltu bakfæra afkastafærslu vörunnar; fyrir lokna pöntun skaltu nota Manufacturing.ProductionOrder.Reopen. Engu var breytt.';
 

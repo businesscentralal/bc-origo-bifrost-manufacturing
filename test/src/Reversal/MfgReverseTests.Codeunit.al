@@ -111,6 +111,22 @@ codeunit 97653 "Mfg Reverse Tests ori"
     end;
 
     [Test]
+    procedure Issue83_EmptyRequestsUseEntryTerminology()
+    var
+        Request: JsonObject;
+        Types: List of [Enum "Message Type ori"];
+        Type: Enum "Message Type ori";
+    begin
+        // Issue #83 AC3: public refusals need no posted fixture and preserve all posting counts.
+        Types.Add("Message Type ori"::"Manufacturing.Output.Reverse");
+        Types.Add("Message Type ori"::"Manufacturing.Consumption.Reverse");
+        foreach Type in Types do begin
+            Refusal(Type, Request, 'MissingParameter', 1033);
+            Refusal(Type, Request, 'MissingParameter', 1039);
+        end;
+    end;
+
+    [Test]
     procedure AC03_ConfirmationRequiredAndMismatch()
     var
         Order: Record "Production Order";
@@ -381,10 +397,37 @@ codeunit 97653 "Mfg Reverse Tests ori"
         Response := Data.Invoke(Type, Request, LanguageId, false, MessageId);
         Data.AssertRefusal(Response, Code);
         Fixture.AssertLoggedError(MessageId, Code);
+        AssertEntryTerminology(Response, Code, LanguageId);
         Assert.AreEqual(ItemCount, Entry.Count(), 'Refusal creates no item entry.');
         Assert.AreEqual(CapacityCount, Capacity.Count(), 'Refusal creates no capacity entry.');
         Assert.AreEqual(CountsBefore, Lib.Snapshot(), 'All ten posting and production table counts are unchanged.');
         exit(Response);
+    end;
+
+    local procedure AssertEntryTerminology(Response: JsonObject; Code: Text; LanguageId: Integer)
+    var
+        Expected: Text;
+    begin
+        case Code of
+            'MissingParameter':
+                if LanguageId = 1039 then
+                    Expected := 'Sendu framleiðslupöntun og að minnsta kosti eina vöru- eða afkastafærslu.'
+                else
+                    Expected := 'Supply a production order and at least one ledger entry.';
+            'RecordNotFound':
+                if LanguageId = 1039 then
+                    Expected := 'Framleiðslupöntunin eða valin vöru- eða afkastafærsla er ekki til.'
+                else
+                    Expected := 'The production order or selected ledger entry does not exist.';
+            'ConfirmationRequired', 'ConfirmationMismatch':
+                if LanguageId = 1039 then
+                    Expected := 'Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.'
+                else
+                    Expected := 'Confirm the number of selected ledger entries with expectedCount.';
+            else
+                exit;
+        end;
+        Assert.AreEqual(Expected, Data.TextValue(Response, 'error'), 'Reversal names the applicable entries in the requested language.');
     end;
 
     /// <summary>Allows the native GUI-only confirmation during AL client tests; API calls never show it.</summary>

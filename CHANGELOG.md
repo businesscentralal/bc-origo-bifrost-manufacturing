@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- #83: correct Icelandic reversal refusals and confirmations to name item/capacity entries, and scheduling catalogue/selection descriptions to `útgefinnar`. English messages, error codes and help chapters stay unchanged. Extend existing dispatcher/discovery regression tests; no new object IDs.
+
 - #76 (tests only): codeunit 97677 now refreshes the test order after `Manufacturing.CapacityCalendar.Calculate` and checks that its capacity need moves to the calculated entries, for a work center and a machine center. No app change, no new objects.
 - #75: the refusal and help of `Manufacturing.CapacityJournal.Post` no longer blame the Business Central version or test setup for refusing unlinked lines. They state the rule: only lines linked to a Released production order are posted, stop-time-only lines included. Behaviour, error code, parameter and next step are unchanged.
 

@@ -285,6 +285,312 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Lestu útgáfurnar með Data.Records.Get.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg BOMRtg Contract ori - NamedType VersionMissingNextStepTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing write permission is required to calculate a center calendar.</source>
+          <target>Skrifheimild framleiðslu er áskilin til að reikna dagatal stöðvar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild framleiðslu er áskilin til að reikna dagatal stöðvar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType DeniedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
+          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calendar calculation always commits and cannot run with Omit Commit. Nothing was changed.</source>
+          <target>Dagatalsútreikningur vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Dagatalsútreikningur vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType OmitLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 1749238134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run the calculation as a separate committing operation without Omit Commit.</source>
+          <target>Keyrðu útreikninginn sem aðskilda aðgerð sem vistar, án Omit Commit.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Keyrðu útreikninginn sem aðskilda aðgerð sem vistar, án Omit Commit.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType OmitNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 807145736" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the shop calendar or center named in the Business Central error and retry. Nothing was changed.</source>
+          <target>Leiðréttu vinnudagatalið eða stöðina sem Business Central villan nefnir og reyndu aftur. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu vinnudagatalið eða stöðina sem Business Central villan nefnir og reyndu aftur. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType BcNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recalculate work or machine center calendar entries for a date range with the native calculation. Entries in the range are rebuilt and absences re-applied. Commits and cannot be undone.</source>
+          <target>Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil með innbyggðum útreikningi. Færslur eru endurbyggðar og fjarvistir færðar á aftur. Vistar og er óafturkræft.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil með innbyggðum útreikningi. Færslur eru endurbyggðar og fjarvistir færðar á aftur. Vistar og er óafturkræft.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>calendar, calculate calendar, capacity calendar, work center, machine center, shop calendar, manufacturing</source>
+          <target>dagatal, reikna dagatal, afkastadagatal, vinnustöð, vélastöð, vinnudagatal, framleiðsla</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=dagatal, reikna dagatal, afkastadagatal, vinnustöð, vélastöð, vinnudagatal, framleiðsla</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetKeywords - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1165052699 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recalculate work or machine center calendar entries for a date range.</source>
+          <target>Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341641878 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read work or machine center capacity, allocated time and availability by period.</source>
+          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341641878 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read work or machine center capacity, allocated time and availability by period.</source>
+          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetKeywords - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1341641878 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read work or machine center capacity, allocated time and availability by period.</source>
+          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3314088296 - Method 3571782927 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the center, order, posting date or posting setup named by Business Central and retry. Nothing was changed.</source>
+          <target>Leiðréttu stöðina, pöntunina, bókunardagsetninguna eða bókunargrunninn sem Business Central nefnir og reyndu aftur. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðina, pöntunina, bókunardagsetninguna eða bókunargrunninn sem Business Central nefnir og reyndu aftur. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method ExecuteBifrostTask - NamedType NextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3314088296 - Method 3507224617 - NamedType 3337375434" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 capacity journal lines</source>
+          <target>%1 afkastabókarlínur</target>
+          <note from="Developer" annotates="general" priority="2">%1 = count, is-IS=%1 afkastabókarlínur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetConfirmCount - NamedType SummaryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3314088296 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post capacity time through standard Business Central posting. All lines require a released production order and an operation at the selected center.</source>
+          <target>Bókaðu afkastatíma með staðlaðri bókun Business Central. Allar línur krefjast útgefinnar framleiðslupöntunar og aðgerðar á valinni stöð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bókaðu afkastatíma með staðlaðri bókun Business Central. Allar línur krefjast útgefinnar framleiðslupöntunar og aðgerðar á valinni stöð.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3314088296 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>capacity journal, post capacity, stop time, setup time, run time, manufacturing</source>
+          <target>afkastabók, bóka afköst, stöðvunartími, uppsetningartími, keyrslutími, framleiðsla</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=afkastabók, bóka afköst, stöðvunartími, uppsetningartími, keyrslutími, framleiðsla</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetKeywords - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3314088296 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post confirmed capacity journal lines atomically.</source>
+          <target>Bókaðu staðfestar afkastabókarlínur í einni færslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bókaðu staðfestar afkastabókarlínur í einni færslu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1130358046 - Method 1665861916 - NamedType 1068406684" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The capacity line count changed before posting.</source>
+          <target>Fjöldi afkastalína breyttist fyrir bókun.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fjöldi afkastalína breyttist fyrir bókun.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Proc ori - Method OnRun - NamedType ChangedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 644283978" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The operation matches more than one routing reference.</source>
+          <target>Aðgerðin samsvarar fleiri en einni leiðartilvísun.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðgerðin samsvarar fleiri en einni leiðartilvísun.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType AmbiguousLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 3071622107" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Confirm %1 capacity journal lines with expectedCount.</source>
+          <target>Staðfestu %1 afkastabókarlínur með expectedCount.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = line count, is-IS=Staðfestu %1 afkastabókarlínur með expectedCount.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType CountLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 364205578" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send the same request with expectedCount equal to %1.</source>
+          <target>Sendu sömu beiðni með expectedCount jafnt og %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = count, is-IS=Sendu sömu beiðni með expectedCount jafnt og %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType CountNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 4063910082" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the parameters and formats documented by describe_message_type.</source>
+          <target>Notaðu færibreytur og snið sem describe_message_type lýsir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu færibreytur og snið sem describe_message_type lýsir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType FormatNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 1066607173" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid value for %1.</source>
+          <target>Ógilt gildi fyrir %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Ógilt gildi fyrir %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType InvalidLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 1864742080" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line %1: %2</source>
+          <target>Lína %1: %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = line index, %2 = refusal, is-IS=Lína %1: %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LineLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 2375740725" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This message type posts only lines linked to a Released production order, stop-time-only lines included.</source>
+          <target>Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LinkedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 36975328" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send prodOrderNo and operationNo for a Released order, or use Manufacturing.ProductionJournal.Post.</source>
+          <target>Sendu prodOrderNo og operationNo fyrir útgefna pöntun eða notaðu Manufacturing.ProductionJournal.Post.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu prodOrderNo og operationNo fyrir útgefna pöntun eða notaðu Manufacturing.ProductionJournal.Post.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LinkedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is required.</source>
+          <target>%1 er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=%1 er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType MissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production order, operation or stop code was not found.</source>
+          <target>Framleiðslupöntunin, aðgerðin eða stöðvunarkóðinn fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin, aðgerðin eða stöðvunarkóðinn fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType NotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing write and posting permissions are required.</source>
+          <target>Skrif- og bókunarheimildir framleiðslu eru áskildar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrif- og bókunarheimildir framleiðslu eru áskildar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType PermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.</source>
+          <target>Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType PermissionNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 1545111994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read the order routing and supply routingReferenceNo to select one operation at this center.</source>
+          <target>Lestu leið pöntunarinnar og sendu routingReferenceNo til að velja eina aðgerð á þessari stöð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu leið pöntunarinnar og sendu routingReferenceNo til að velja eina aðgerð á þessari stöð.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType ReferenceNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 2127878785" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production order must be Released and the operation must belong to the selected center.</source>
+          <target>Framleiðslupöntunin verður að vera útgefin og aðgerðin verður að tilheyra valinni stöð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin verður að vera útgefin og aðgerðin verður að tilheyra valinni stöð.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType ReleasedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 917738239 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown parameter %1.</source>
+          <target>Óþekkt færibreyta %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Óþekkt færibreyta %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType UnknownLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 4221581950" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected center or its work center is blocked.</source>
+          <target>Valin stöð eða vinnustöð hennar er læst.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valin stöð eða vinnustöð hennar er læst.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType BlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 3928552519" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to review the blocked center before retrying.</source>
+          <target>Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType BlockedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 650235816" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The identifiers refer to different centers.</source>
+          <target>Auðkennin vísa á mismunandi stöðvar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Auðkennin vísa á mismunandi stöðvar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType ConflictLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 4225912309" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Center %1 or its work center is blocked. Nothing was calculated.</source>
+          <target>Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2580922016" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Narrow noFilter to leave the blocked center out, or ask an administrator to review it.</source>
+          <target>Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 617711883" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Work center %1 has no shop calendar. Nothing was calculated.</source>
+          <target>Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = work center number, is-IS=Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredCalendarLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1580876161" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work center of center %1 was not found. Nothing was calculated.</source>
+          <target>Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredParentLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2073622443" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No work or machine center matches noFilter.</source>
+          <target>Engin vinnu- eða vélastöð passar við noFilter.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Engin vinnu- eða vélastöð passar við noFilter.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilterNotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 4063910082" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use the parameters and formats documented by describe_message_type.</source>
+          <target>Notaðu færibreytur og snið sem describe_message_type lýsir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu færibreytur og snið sem describe_message_type lýsir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FormatNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1066607173" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid value for %1.</source>
+          <target>Ógilt gildi fyrir %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Ógilt gildi fyrir %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType InvalidLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1864742080" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Line %1: %2</source>
+          <target>Lína %1: %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = line index, %2 = refusal, is-IS=Lína %1: %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType LineLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2313980857" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read the centers with Data.Records.Get and send matching identifiers.</source>
+          <target>Lestu stöðvarnar með Data.Records.Get og sendu samsvarandi auðkenni.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu stöðvarnar með Data.Records.Get og sendu samsvarandi auðkenni.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType LookupNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is required.</source>
+          <target>%1 er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=%1 er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType MissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1177734987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The work center has no shop calendar.</source>
+          <target>Vinnustöðin er ekki með vinnudagatal.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vinnustöðin er ekki með vinnudagatal.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NoCalendarLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 3830473978" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Set a shop calendar on the work center with Data.Records.Set, then calculate again.</source>
+          <target>Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NoCalendarNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected work or machine center was not found.</source>
+          <target>Valin vinnu- eða vélastöð fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valin vinnu- eða vélastöð fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Manufacturing read role is required.</source>
+          <target>Leshlutverk framleiðslu er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leshlutverk framleiðslu er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType PermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.</source>
+          <target>Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType PermissionNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2498164807 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown parameter %1.</source>
+          <target>Óþekkt færibreyta %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Óþekkt færibreyta %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType UnknownLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1019135171 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Read production order component availability and shortages.</source>
           <target>Lestu framboð íhluta og skort fyrir framleiðslupöntun.</target>
@@ -741,6 +1047,198 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Bakfærðu heilar færslur með expectedCount. Upprunalegar færslur haldast; mótfærslur eru bókaðar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Output Reverse ori - Method GetSelectionDescription - NamedType ValueLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing write permission is required to carry out production suggestions.</source>
+          <target>Skrifheimild framleiðslu er áskilin til að framfylgja framleiðslutillögum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild framleiðslu er áskilin til að framfylgja framleiðslutillögum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType DeniedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
+          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Carry out commits and cannot run with Omit Commit. Nothing was changed.</source>
+          <target>Framfylgd vistar og getur ekki keyrt með Omit Commit. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgd vistar og getur ekki keyrt með Omit Commit. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType OmitLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 1749238134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Run carry out as a separate operation without Omit Commit.</source>
+          <target>Keyrðu framfylgd sem aðskilda aðgerð án Omit Commit.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Keyrðu framfylgd sem aðskilda aðgerð án Omit Commit.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType OmitNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Confirm expectedCount %1 before carrying out these production suggestions. Nothing was changed.</source>
+          <target>Staðfestu expectedCount %1 áður en þessum framleiðslutillögum er framfylgt. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = unique eligible line count, is-IS=Staðfestu expectedCount %1 áður en þessum framleiðslutillögum er framfylgt. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType ConfirmLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2702731386" size-unit="char" translate="yes" xml:space="preserve">
+          <source>expectedCount does not match the %1 eligible production suggestions. Nothing was changed.</source>
+          <target>expectedCount samsvarar ekki %1 gildum framleiðslutillögum. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = unique eligible line count, is-IS=expectedCount samsvarar ekki %1 gildum framleiðslutillögum. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType MismatchLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2139487833" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review the worksheet and send expectedCount %1 to carry out the unique eligible production lines. The call commits.</source>
+          <target>Farðu yfir vinnublaðið og sendu expectedCount %1 til að framfylgja einstökum gildum framleiðslulínum. Kallið vistar.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = unique eligible line count, is-IS=Farðu yfir vinnublaðið og sendu expectedCount %1 til að framfylgja einstökum gildum framleiðslulínum. Kallið vistar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType ConfirmNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2612954968" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the worksheet, referenced order, calendar, routing or BOM named in the error and retry. All selected changes were rolled back.</source>
+          <target>Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða efnislista sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða efnislista sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType NativeNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Carries out accepted production planning suggestions for Planned and Firm Planned orders. Requires expectedCount confirmation. Commits and cannot be undone.</source>
+          <target>Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastákveðnar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastákveðnar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method GetDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>planning worksheet, production order, manufacturing, carry out</source>
+          <target>áætlunarvinnublað, framleiðslupöntun, framleiðsla, framfylgja</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=áætlunarvinnublað, framleiðslupöntun, framleiðsla, framfylgja</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3166404639 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Carry out accepted production planning suggestions. Commits.</source>
+          <target>Framfylgdu samþykktum framleiðslutillögum. Vistar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgdu samþykktum framleiðslutillögum. Vistar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 1021304770" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The suggestion is not accepted.</source>
+          <target>Tillagan er ekki samþykkt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tillagan er ekki samþykkt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType NotAcceptedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 305846167" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accept the suggestion in the planning worksheet before carrying it out.</source>
+          <target>Samþykktu tillöguna á áætlunarvinnublaði áður en henni er framfylgt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Samþykktu tillöguna á áætlunarvinnublaði áður en henni er framfylgt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType AcceptNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3706937354" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The suggestion does not replenish a production order.</source>
+          <target>Tillagan endurnýjar ekki framleiðslupöntun.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tillagan endurnýjar ekki framleiðslupöntun.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType OtherLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3835675547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Inventory.PlanningWorksheet.CarryOut for purchase, transfer and assembly suggestions.</source>
+          <target>Notaðu Inventory.PlanningWorksheet.CarryOut fyrir innkaupa-, flutnings- og samsetningartillögur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Inventory.PlanningWorksheet.CarryOut fyrir innkaupa-, flutnings- og samsetningartillögur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType OtherNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 44179640" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel and unsupported suggestions are excluded because production orders and lines must be kept.</source>
+          <target>Afturköllun og óstuddar tillögur eru undanskildar því varðveita verður framleiðslupantanir og línur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Afturköllun og óstuddar tillögur eru undanskildar því varðveita verður framleiðslupantanir og línur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType CancelLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3593352657" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review and handle this suggestion manually in Business Central.</source>
+          <target>Farðu yfir og afgreiddu þessa tillögu handvirkt í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Farðu yfir og afgreiddu þessa tillögu handvirkt í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType ManualNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 2127878785" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A selected suggestion targets an order outside Planned and Firm Planned. Nothing was changed.</source>
+          <target>Valin tillaga vísar í pöntun sem er hvorki áætluð né fastákveðin. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valin tillaga vísar í pöntun sem er hvorki áætluð né fastákveðin. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType ReleasedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3324832180" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use Manufacturing.ProductionOrder.Reschedule for supported date changes; otherwise handle the order manually in Business Central.</source>
+          <target>Notaðu Manufacturing.ProductionOrder.Reschedule fyrir studdar dagsetningarbreytingar; annars skaltu afgreiða pöntunina handvirkt í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Manufacturing.ProductionOrder.Reschedule fyrir studdar dagsetningarbreytingar; annars skaltu afgreiða pöntunina handvirkt í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType ReleasedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The referenced production order or line no longer exists.</source>
+          <target>Framleiðslupöntunin eða línan sem vísað er í er ekki lengur til.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin eða línan sem vísað er í er ekki lengur til.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType MissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 1682856384" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The planning worksheet does not exist.</source>
+          <target>Áætlunarvinnublaðið er ekki til.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Áætlunarvinnublaðið er ekki til.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType WorksheetLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 278876853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read the planning worksheet template and batch names with Data.Records.Get.</source>
+          <target>Lestu heiti sniðmáts og keyrslu áætlunarvinnublaðs með Data.Records.Get.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu heiti sniðmáts og keyrslu áætlunarvinnublaðs með Data.Records.Get.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType WorksheetNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 3193096050" size-unit="char" translate="yes" xml:space="preserve">
+          <source>prodOrderStatus must be Planned or FirmPlanned.</source>
+          <target>prodOrderStatus verður að vera Planned eða FirmPlanned.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=prodOrderStatus verður að vera Planned eða FirmPlanned.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType StatusLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 354085475" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send Planned or FirmPlanned, or omit prodOrderStatus to create Firm Planned orders. Existing order status stays unchanged.</source>
+          <target>Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastákveðnar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastákveðnar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType StatusNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 436939961" size-unit="char" translate="yes" xml:space="preserve">
+          <source>lineNos must contain at least one line number.</source>
+          <target>lineNos verður að innihalda að minnsta kosti eitt línunúmer.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=lineNos verður að innihalda að minnsta kosti eitt línunúmer.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType EmptyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 86950748" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send positive integer worksheet line numbers, or omit lineNos to select accepted production suggestions.</source>
+          <target>Sendu jákvæð heiltölulínunúmer vinnublaðs, eða slepptu lineNos til að velja samþykktar framleiðslutillögur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu jákvæð heiltölulínunúmer vinnublaðs, eða slepptu lineNos til að velja samþykktar framleiðslutillögur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType LinesNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Worksheet line %1 does not exist.</source>
+          <target>Vinnublaðslína %1 er ekki til.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = worksheet line number, is-IS=Vinnublaðslína %1 er ekki til.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 2945922260" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No eligible production suggestions were selected. Nothing was changed.</source>
+          <target>Engar gildar framleiðslutillögur voru valdar. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Engar gildar framleiðslutillögur voru valdar. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NoneLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 533720321" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review skipped entries, accept supported production suggestions and retry.</source>
+          <target>Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NoneNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1674002485 - Method 4042794447 - NamedType 1068406684" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The eligible worksheet selection changed. Review it and confirm again.</source>
+          <target>Val gildra vinnublaðslína breyttist. Farðu yfir það og staðfestu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Val gildra vinnublaðslína breyttist. Farðu yfir það og staðfestu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Proc ori - Method CarryOut - NamedType ChangedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1674002485 - Method 4042794447 - NamedType 2119438125" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Business Central could not apply the production suggestion. Nothing was changed.</source>
+          <target>Business Central gat ekki framfylgt framleiðslutillögunni. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Business Central gat ekki framfylgt framleiðslutillögunni. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Proc ori - Method CarryOut - NamedType NativeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1674002485 - Method 4042794447 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review the production orders. Use Inventory.PlanningWorksheet.CarryOut for remaining purchase, transfer and assembly suggestions.</source>
+          <target>Farðu yfir framleiðslupantanirnar. Notaðu Inventory.PlanningWorksheet.CarryOut fyrir eftirstandandi innkaupa-, flutnings- og samsetningartillögur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Farðu yfir framleiðslupantanirnar. Notaðu Inventory.PlanningWorksheet.CarryOut fyrir eftirstandandi innkaupa-, flutnings- og samsetningartillögur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Proc ori - Method CarryOut - NamedType NextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 193237593 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting denied: missing 'BIFROST MfgPost ori' permission set.</source>
           <target>Bókun hafnað: vantar heimildasettið 'BIFROST MfgPost ori'.</target>
@@ -887,8 +1385,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 3071622107" size-unit="char" translate="yes" xml:space="preserve">
           <source>Confirm the number of selected ledger entries with expectedCount.</source>
-          <target>Staðfestu fjölda valinna fjárhagsfærslna með expectedCount.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Staðfestu fjölda valinna fjárhagsfærslna með expectedCount.</note>
+          <target>Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Reverse Plan ori - NamedType CountLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 364205578" size-unit="char" translate="yes" xml:space="preserve">
@@ -905,8 +1403,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
           <source>Supply a production order and at least one ledger entry.</source>
-          <target>Sendu framleiðslupöntun og að minnsta kosti eina fjárhagsfærslu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu framleiðslupöntun og að minnsta kosti eina fjárhagsfærslu.</note>
+          <target>Sendu framleiðslupöntun og að minnsta kosti eina vöru- eða afkastafærslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu framleiðslupöntun og að minnsta kosti eina vöru- eða afkastafærslu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Reverse Plan ori - NamedType MissingLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 2612954968" size-unit="char" translate="yes" xml:space="preserve">
@@ -917,8 +1415,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
           <source>The production order or selected ledger entry does not exist.</source>
-          <target>Framleiðslupöntunin eða valin fjárhagsfærsla er ekki til.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin eða valin fjárhagsfærsla er ekki til.</note>
+          <target>Framleiðslupöntunin eða valin vöru- eða afkastafærsla er ekki til.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin eða valin vöru- eða afkastafærsla er ekki til.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Reverse Plan ori - NamedType NotFoundLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 1313893332" size-unit="char" translate="yes" xml:space="preserve">
@@ -2141,8 +2639,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recalculates routing, capacity and component dates for one firm planned or released production order. Refuses one level and all levels. Commits and cannot be undone.</source>
-          <target>Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</note>
+          <target>Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Replan Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
@@ -2327,8 +2825,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Moves the due date or starting date-time of one firm planned or released production order or one of its lines, then recalculates routing, capacity and component dates. Commits.</source>
-          <target>Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</note>
+          <target>Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Reschedule Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
@@ -2339,8 +2837,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Move the dates of one firm planned or released order or line. Commits.</source>
-          <target>Færðu dagsetningar einnar fastákveðinnar eða útgefinar pöntunar eða línu. Vistar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Færðu dagsetningar einnar fastákveðinnar eða útgefinar pöntunar eða línu. Vistar.</note>
+          <target>Færðu dagsetningar einnar fastákveðinnar eða útgefinnar pöntunar eða línu. Vistar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færðu dagsetningar einnar fastákveðinnar eða útgefinnar pöntunar eða línu. Vistar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Reschedule Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2736619585 - NamedType 232473427" size-unit="char" translate="yes" xml:space="preserve">
@@ -2439,6 +2937,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Staðfestu vinnsluleið, eða eina útgáfu hennar, eða settu hana aftur í þróun svo hægt sé að breyta aðgerðum hennar. Sendu no og status Certified eða UnderDevelopment. Sendu versionCode aðeins fyrir eina útgáfu. Closed er ekki stutt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Routing Status Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
+        <trans-unit id="EnumExtension 1811596402 - EnumValue 448946098 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1896130297">
+          <source>Carry out production planning</source>
+          <target>Framfylgja framleiðsluáætlun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgja framleiðsluáætlun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Mfg Planning MsgType ori - EnumValue Manufacturing.PlanningWorksheet.CarryOut - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PermissionSet 293749417 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Manufacturing</source>
           <target>Bifröst - framleiðsla</target>
@@ -2450,510 +2954,6 @@
           <target>Bifröst - framleiðslubókun</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - framleiðslubókun</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST MfgPost ori - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1341641878 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Read work or machine center capacity, allocated time and availability by period.</source>
-          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1341641878 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Read work or machine center capacity, allocated time and availability by period.</source>
-          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetKeywords - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1341641878 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Read work or machine center capacity, allocated time and availability by period.</source>
-          <target>Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Lestu afkastagetu, úthlutaðan tíma og tiltæka getu vinnu- eða vélastöðvar eftir tímabilum.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Load Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 4221581950" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The selected center or its work center is blocked.</source>
-          <target>Valin stöð eða vinnustöð hennar er læst.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Valin stöð eða vinnustöð hennar er læst.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType BlockedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 3928552519" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ask an administrator to review the blocked center before retrying.</source>
-          <target>Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType BlockedNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 650235816" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The identifiers refer to different centers.</source>
-          <target>Auðkennin vísa á mismunandi stöðvar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Auðkennin vísa á mismunandi stöðvar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType ConflictLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 4063910082" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use the parameters and formats documented by describe_message_type.</source>
-          <target>Notaðu færibreytur og snið sem describe_message_type lýsir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu færibreytur og snið sem describe_message_type lýsir.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FormatNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 1066607173" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invalid value for %1.</source>
-          <target>Ógilt gildi fyrir %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Ógilt gildi fyrir %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType InvalidLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 2313980857" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Read the centers with Data.Records.Get and send matching identifiers.</source>
-          <target>Lestu stöðvarnar með Data.Records.Get og sendu samsvarandi auðkenni.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Lestu stöðvarnar með Data.Records.Get og sendu samsvarandi auðkenni.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType LookupNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 is required.</source>
-          <target>%1 er áskilið.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=%1 er áskilið.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType MissingLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The selected work or machine center was not found.</source>
-          <target>Valin vinnu- eða vélastöð fannst ekki.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Valin vinnu- eða vélastöð fannst ekki.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NotFoundLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Manufacturing read role is required.</source>
-          <target>Leshlutverk framleiðslu er áskilið.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leshlutverk framleiðslu er áskilið.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType PermissionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.</source>
-          <target>Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType PermissionNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unknown parameter %1.</source>
-          <target>Óþekkt færibreyta %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Óþekkt færibreyta %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType UnknownLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Manufacturing write permission is required to carry out production suggestions.</source>
-          <target>Skrifheimild framleiðslu er áskilin til að framfylgja framleiðslutillögum.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild framleiðslu er áskilin til að framfylgja framleiðslutillögum.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType DeniedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Carry out commits and cannot run with Omit Commit. Nothing was changed.</source>
-          <target>Framfylgd vistar og getur ekki keyrt með Omit Commit. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgd vistar og getur ekki keyrt með Omit Commit. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType OmitLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 1749238134" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Run carry out as a separate operation without Omit Commit.</source>
-          <target>Keyrðu framfylgd sem aðskilda aðgerð án Omit Commit.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Keyrðu framfylgd sem aðskilda aðgerð án Omit Commit.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType OmitNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Confirm expectedCount %1 before carrying out these production suggestions. Nothing was changed.</source>
-          <target>Staðfestu expectedCount %1 áður en þessum framleiðslutillögum er framfylgt. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = unique eligible line count, is-IS=Staðfestu expectedCount %1 áður en þessum framleiðslutillögum er framfylgt. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType ConfirmLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2702731386" size-unit="char" translate="yes" xml:space="preserve">
-          <source>expectedCount does not match the %1 eligible production suggestions. Nothing was changed.</source>
-          <target>expectedCount samsvarar ekki %1 gildum framleiðslutillögum. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = unique eligible line count, is-IS=expectedCount samsvarar ekki %1 gildum framleiðslutillögum. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType MismatchLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2139487833" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Review the worksheet and send expectedCount %1 to carry out the unique eligible production lines. The call commits.</source>
-          <target>Farðu yfir vinnublaðið og sendu expectedCount %1 til að framfylgja einstökum gildum framleiðslulínum. Kallið vistar.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = unique eligible line count, is-IS=Farðu yfir vinnublaðið og sendu expectedCount %1 til að framfylgja einstökum gildum framleiðslulínum. Kallið vistar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType ConfirmNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2612954968" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Correct the worksheet, referenced order, calendar, routing or BOM named in the error and retry. All selected changes were rolled back.</source>
-          <target>Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða efnislista sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða efnislista sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType NativeNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Carries out accepted production planning suggestions for Planned and Firm Planned orders. Requires expectedCount confirmation. Commits and cannot be undone.</source>
-          <target>Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastákveðnar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastákveðnar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method GetDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
-          <source>planning worksheet, production order, manufacturing, carry out</source>
-          <target>áætlunarvinnublað, framleiðslupöntun, framleiðsla, framfylgja</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=áætlunarvinnublað, framleiðslupöntun, framleiðsla, framfylgja</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3166404639 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Carry out accepted production planning suggestions. Commits.</source>
-          <target>Framfylgdu samþykktum framleiðslutillögum. Vistar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgdu samþykktum framleiðslutillögum. Vistar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 1021304770" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The suggestion is not accepted.</source>
-          <target>Tillagan er ekki samþykkt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tillagan er ekki samþykkt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType NotAcceptedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 305846167" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Accept the suggestion in the planning worksheet before carrying it out.</source>
-          <target>Samþykktu tillöguna á áætlunarvinnublaði áður en henni er framfylgt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Samþykktu tillöguna á áætlunarvinnublaði áður en henni er framfylgt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType AcceptNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3706937354" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The suggestion does not replenish a production order.</source>
-          <target>Tillagan endurnýjar ekki framleiðslupöntun.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tillagan endurnýjar ekki framleiðslupöntun.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType OtherLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3835675547" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Inventory.PlanningWorksheet.CarryOut for purchase, transfer and assembly suggestions.</source>
-          <target>Notaðu Inventory.PlanningWorksheet.CarryOut fyrir innkaupa-, flutnings- og samsetningartillögur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Inventory.PlanningWorksheet.CarryOut fyrir innkaupa-, flutnings- og samsetningartillögur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType OtherNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 44179640" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancel and unsupported suggestions are excluded because production orders and lines must be kept.</source>
-          <target>Afturköllun og óstuddar tillögur eru undanskildar því varðveita verður framleiðslupantanir og línur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Afturköllun og óstuddar tillögur eru undanskildar því varðveita verður framleiðslupantanir og línur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType CancelLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3593352657" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Review and handle this suggestion manually in Business Central.</source>
-          <target>Farðu yfir og afgreiddu þessa tillögu handvirkt í Business Central.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Farðu yfir og afgreiddu þessa tillögu handvirkt í Business Central.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType ManualNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 2127878785" size-unit="char" translate="yes" xml:space="preserve">
-          <source>A selected suggestion targets an order outside Planned and Firm Planned. Nothing was changed.</source>
-          <target>Valin tillaga vísar í pöntun sem er hvorki áætluð né fastákveðin. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Valin tillaga vísar í pöntun sem er hvorki áætluð né fastákveðin. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType ReleasedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3324832180" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use Manufacturing.ProductionOrder.Reschedule for supported date changes; otherwise handle the order manually in Business Central.</source>
-          <target>Notaðu Manufacturing.ProductionOrder.Reschedule fyrir studdar dagsetningarbreytingar; annars skaltu afgreiða pöntunina handvirkt í Business Central.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Manufacturing.ProductionOrder.Reschedule fyrir studdar dagsetningarbreytingar; annars skaltu afgreiða pöntunina handvirkt í Business Central.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType ReleasedNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The referenced production order or line no longer exists.</source>
-          <target>Framleiðslupöntunin eða línan sem vísað er í er ekki lengur til.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin eða línan sem vísað er í er ekki lengur til.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType MissingLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 1682856384" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The planning worksheet does not exist.</source>
-          <target>Áætlunarvinnublaðið er ekki til.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Áætlunarvinnublaðið er ekki til.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType WorksheetLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 278876853" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Read the planning worksheet template and batch names with Data.Records.Get.</source>
-          <target>Lestu heiti sniðmáts og keyrslu áætlunarvinnublaðs með Data.Records.Get.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Lestu heiti sniðmáts og keyrslu áætlunarvinnublaðs með Data.Records.Get.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType WorksheetNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 3193096050" size-unit="char" translate="yes" xml:space="preserve">
-          <source>prodOrderStatus must be Planned or FirmPlanned.</source>
-          <target>prodOrderStatus verður að vera Planned eða FirmPlanned.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=prodOrderStatus verður að vera Planned eða FirmPlanned.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType StatusLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 354085475" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send Planned or FirmPlanned, or omit prodOrderStatus to create Firm Planned orders. Existing order status stays unchanged.</source>
-          <target>Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastákveðnar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastákveðnar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType StatusNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 436939961" size-unit="char" translate="yes" xml:space="preserve">
-          <source>lineNos must contain at least one line number.</source>
-          <target>lineNos verður að innihalda að minnsta kosti eitt línunúmer.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=lineNos verður að innihalda að minnsta kosti eitt línunúmer.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType EmptyLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 86950748" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send positive integer worksheet line numbers, or omit lineNos to select accepted production suggestions.</source>
-          <target>Sendu jákvæð heiltölulínunúmer vinnublaðs, eða slepptu lineNos til að velja samþykktar framleiðslutillögur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu jákvæð heiltölulínunúmer vinnublaðs, eða slepptu lineNos til að velja samþykktar framleiðslutillögur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType LinesNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Worksheet line %1 does not exist.</source>
-          <target>Vinnublaðslína %1 er ekki til.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = worksheet line number, is-IS=Vinnublaðslína %1 er ekki til.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NotFoundLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 2945922260" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No eligible production suggestions were selected. Nothing was changed.</source>
-          <target>Engar gildar framleiðslutillögur voru valdar. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Engar gildar framleiðslutillögur voru valdar. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NoneLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 533720321" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Review skipped entries, accept supported production suggestions and retry.</source>
-          <target>Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NoneNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1674002485 - Method 4042794447 - NamedType 1068406684" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The eligible worksheet selection changed. Review it and confirm again.</source>
-          <target>Val gildra vinnublaðslína breyttist. Farðu yfir það og staðfestu aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Val gildra vinnublaðslína breyttist. Farðu yfir það og staðfestu aftur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Proc ori - Method CarryOut - NamedType ChangedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1674002485 - Method 4042794447 - NamedType 2119438125" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Business Central could not apply the production suggestion. Nothing was changed.</source>
-          <target>Business Central gat ekki framfylgt framleiðslutillögunni. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Business Central gat ekki framfylgt framleiðslutillögunni. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Proc ori - Method CarryOut - NamedType NativeLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1674002485 - Method 4042794447 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Review the production orders. Use Inventory.PlanningWorksheet.CarryOut for remaining purchase, transfer and assembly suggestions.</source>
-          <target>Farðu yfir framleiðslupantanirnar. Notaðu Inventory.PlanningWorksheet.CarryOut fyrir eftirstandandi innkaupa-, flutnings- og samsetningartillögur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Farðu yfir framleiðslupantanirnar. Notaðu Inventory.PlanningWorksheet.CarryOut fyrir eftirstandandi innkaupa-, flutnings- og samsetningartillögur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Proc ori - Method CarryOut - NamedType NextLbl</note>
-        </trans-unit>
-        <trans-unit id="EnumExtension 1811596402 - EnumValue 448946098 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1896130297">
-          <source>Carry out production planning</source>
-          <target>Framfylgja framleiðsluáætlun</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgja framleiðsluáætlun</note>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Mfg Planning MsgType ori - EnumValue Manufacturing.PlanningWorksheet.CarryOut - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3314088296 - Method 3571782927 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Correct the center, order, posting date or posting setup named by Business Central and retry. Nothing was changed.</source>
-          <target>Leiðréttu stöðina, pöntunina, bókunardagsetninguna eða bókunargrunninn sem Business Central nefnir og reyndu aftur. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu stöðina, pöntunina, bókunardagsetninguna eða bókunargrunninn sem Business Central nefnir og reyndu aftur. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method ExecuteBifrostTask - NamedType NextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3314088296 - Method 3507224617 - NamedType 3337375434" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 capacity journal lines</source>
-          <target>%1 afkastabókarlínur</target>
-          <note from="Developer" annotates="general" priority="2">%1 = count, is-IS=%1 afkastabókarlínur</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetConfirmCount - NamedType SummaryLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3314088296 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Post capacity time through standard Business Central posting. All lines require a released production order and an operation at the selected center.</source>
-          <target>Bókaðu afkastatíma með staðlaðri bókun Business Central. Allar línur krefjast útgefinnar framleiðslupöntunar og aðgerðar á valinni stöð.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bókaðu afkastatíma með staðlaðri bókun Business Central. Allar línur krefjast útgefinnar framleiðslupöntunar og aðgerðar á valinni stöð.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3314088296 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>capacity journal, post capacity, stop time, setup time, run time, manufacturing</source>
-          <target>afkastabók, bóka afköst, stöðvunartími, uppsetningartími, keyrslutími, framleiðsla</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=afkastabók, bóka afköst, stöðvunartími, uppsetningartími, keyrslutími, framleiðsla</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetKeywords - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 3314088296 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Post confirmed capacity journal lines atomically.</source>
-          <target>Bókaðu staðfestar afkastabókarlínur í einni færslu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bókaðu staðfestar afkastabókarlínur í einni færslu.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1130358046 - Method 1665861916 - NamedType 1068406684" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The capacity line count changed before posting.</source>
-          <target>Fjöldi afkastalína breyttist fyrir bókun.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Fjöldi afkastalína breyttist fyrir bókun.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Proc ori - Method OnRun - NamedType ChangedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 644283978" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The operation matches more than one routing reference.</source>
-          <target>Aðgerðin samsvarar fleiri en einni leiðartilvísun.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Aðgerðin samsvarar fleiri en einni leiðartilvísun.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType AmbiguousLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 3071622107" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Confirm %1 capacity journal lines with expectedCount.</source>
-          <target>Staðfestu %1 afkastabókarlínur með expectedCount.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = line count, is-IS=Staðfestu %1 afkastabókarlínur með expectedCount.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType CountLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 364205578" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send the same request with expectedCount equal to %1.</source>
-          <target>Sendu sömu beiðni með expectedCount jafnt og %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = count, is-IS=Sendu sömu beiðni með expectedCount jafnt og %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType CountNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 4063910082" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use the parameters and formats documented by describe_message_type.</source>
-          <target>Notaðu færibreytur og snið sem describe_message_type lýsir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Notaðu færibreytur og snið sem describe_message_type lýsir.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType FormatNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 1066607173" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invalid value for %1.</source>
-          <target>Ógilt gildi fyrir %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Ógilt gildi fyrir %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType InvalidLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 1864742080" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line %1: %2</source>
-          <target>Lína %1: %2</target>
-          <note from="Developer" annotates="general" priority="2">%1 = line index, %2 = refusal, is-IS=Lína %1: %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LineLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 2375740725" size-unit="char" translate="yes" xml:space="preserve">
-          <source>This message type posts only lines linked to a Released production order, stop-time-only lines included.</source>
-          <target>Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Þessi skilaboðategund bókar aðeins línur sem tengjast útgefinni framleiðslupöntun. Það á einnig við um línur sem innihalda aðeins stöðvunartíma.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LinkedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 36975328" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Send prodOrderNo and operationNo for a Released order, or use Manufacturing.ProductionJournal.Post.</source>
-          <target>Sendu prodOrderNo og operationNo fyrir útgefna pöntun eða notaðu Manufacturing.ProductionJournal.Post.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu prodOrderNo og operationNo fyrir útgefna pöntun eða notaðu Manufacturing.ProductionJournal.Post.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType LinkedNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
-          <source>%1 is required.</source>
-          <target>%1 er áskilið.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=%1 er áskilið.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType MissingLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The production order, operation or stop code was not found.</source>
-          <target>Framleiðslupöntunin, aðgerðin eða stöðvunarkóðinn fannst ekki.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin, aðgerðin eða stöðvunarkóðinn fannst ekki.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType NotFoundLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Manufacturing write and posting permissions are required.</source>
-          <target>Skrif- og bókunarheimildir framleiðslu eru áskildar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skrif- og bókunarheimildir framleiðslu eru áskildar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType PermissionLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.</source>
-          <target>Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType PermissionNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 1545111994" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Read the order routing and supply routingReferenceNo to select one operation at this center.</source>
-          <target>Lestu leið pöntunarinnar og sendu routingReferenceNo til að velja eina aðgerð á þessari stöð.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Lestu leið pöntunarinnar og sendu routingReferenceNo til að velja eina aðgerð á þessari stöð.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType ReferenceNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 2127878785" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The production order must be Released and the operation must belong to the selected center.</source>
-          <target>Framleiðslupöntunin verður að vera útgefin og aðgerðin verður að tilheyra valinni stöð.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin verður að vera útgefin og aðgerðin verður að tilheyra valinni stöð.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType ReleasedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 917738239 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Unknown parameter %1.</source>
-          <target>Óþekkt færibreyta %1.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Óþekkt færibreyta %1.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType UnknownLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 1864742080" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line %1: %2</source>
-          <target>Lína %1: %2</target>
-          <note from="Developer" annotates="general" priority="2">%1 = line index, %2 = refusal, is-IS=Lína %1: %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType LineLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Manufacturing write permission is required to calculate a center calendar.</source>
-          <target>Skrifheimild framleiðslu er áskilin til að reikna dagatal stöðvar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skrifheimild framleiðslu er áskilin til að reikna dagatal stöðvar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType DeniedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calendar calculation always commits and cannot run with Omit Commit. Nothing was changed.</source>
-          <target>Dagatalsútreikningur vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Dagatalsútreikningur vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType OmitLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 1749238134" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Run the calculation as a separate committing operation without Omit Commit.</source>
-          <target>Keyrðu útreikninginn sem aðskilda aðgerð sem vistar, án Omit Commit.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Keyrðu útreikninginn sem aðskilda aðgerð sem vistar, án Omit Commit.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType OmitNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 807145736" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Correct the shop calendar or center named in the Business Central error and retry. Nothing was changed.</source>
-          <target>Leiðréttu vinnudagatalið eða stöðina sem Business Central villan nefnir og reyndu aftur. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu vinnudagatalið eða stöðina sem Business Central villan nefnir og reyndu aftur. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType BcNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Recalculate work or machine center calendar entries for a date range with the native calculation. Entries in the range are rebuilt and absences re-applied. Commits and cannot be undone.</source>
-          <target>Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil með innbyggðum útreikningi. Færslur eru endurbyggðar og fjarvistir færðar á aftur. Vistar og er óafturkræft.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil með innbyggðum útreikningi. Færslur eru endurbyggðar og fjarvistir færðar á aftur. Vistar og er óafturkræft.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 1027590672 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>calendar, calculate calendar, capacity calendar, work center, machine center, shop calendar, manufacturing</source>
-          <target>dagatal, reikna dagatal, afkastadagatal, vinnustöð, vélastöð, vinnudagatal, framleiðsla</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=dagatal, reikna dagatal, afkastadagatal, vinnustöð, vélastöð, vinnudagatal, framleiðsla</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetKeywords - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1165052699 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Recalculate work or machine center calendar entries for a date range.</source>
-          <target>Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknaðu dagatalsfærslur vinnu- eða vélastöðvar fyrir tímabil.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 1177734987" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The work center has no shop calendar.</source>
-          <target>Vinnustöðin er ekki með vinnudagatal.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Vinnustöðin er ekki með vinnudagatal.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NoCalendarLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 3830473978" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set a shop calendar on the work center with Data.Records.Set, then calculate again.</source>
-          <target>Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType NoCalendarNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 4225912309" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Center %1 or its work center is blocked. Nothing was calculated.</source>
-          <target>Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 2580922016" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Narrow noFilter to leave the blocked center out, or ask an administrator to review it.</source>
-          <target>Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedNextLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 617711883" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Work center %1 has no shop calendar. Nothing was calculated.</source>
-          <target>Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = work center number, is-IS=Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredCalendarLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 1580876161" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The work center of center %1 was not found. Nothing was calculated.</source>
-          <target>Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = center number, is-IS=Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredParentLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2498164807 - NamedType 2073622443" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No work or machine center matches noFilter.</source>
-          <target>Engin vinnu- eða vélastöð passar við noFilter.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Engin vinnu- eða vélastöð passar við noFilter.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilterNotFoundLbl</note>
         </trans-unit>
       </group>
     </body>
