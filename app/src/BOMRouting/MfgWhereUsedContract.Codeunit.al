@@ -147,7 +147,7 @@ codeunit 10077103 "Mfg WhereUsed Contract ori"
         Chapter.Add(ContractMgt.Parameter('type', 'string', true, 'item or productionBOM. Case sensitive.'));
         Chapter.Add(ContractMgt.Parameter('no', 'string', true, 'Existing item or production BOM number, at most 20 characters.'));
         Chapter.Add(ContractMgt.Parameter('calculationDate', 'date', false, 'Active BOM versions and date-effective lines on this yyyy-mm-dd date. Defaults to today.'));
-        Chapter.Add(ContractMgt.Parameter('multiLevel', 'boolean', false, 'Include indirect assemblies when true. False returns direct owning assemblies only.'));
+        Chapter.Add(ContractMgt.Parameter('multiLevel', 'boolean', false, 'Include indirect assemblies when true. False returns direct owning assemblies only. Defaults to true.'));
     end;
 
     /// <summary>Describes the native usage rows.</summary>
