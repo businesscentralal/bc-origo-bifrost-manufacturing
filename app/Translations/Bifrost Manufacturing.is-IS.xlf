@@ -1863,6 +1863,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Fjarlægðu óþekktu færibreytuna og notaðu skjalfestar færibreytur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Request ori - NamedType UnknownNextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2206880549 - Method 3571782927 - NamedType 1200761522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read access to production orders, their lines and components is required.</source>
+          <target>Lesheimild á framleiðslupantanir, línur þeirra og íhluti er nauðsynleg.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lesheimild á framleiðslupantanir, línur þeirra og íhluti er nauðsynleg.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Ord Fin Check Impl ori - Method ExecuteBifrostTask - NamedType PermissionDeniedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2206880549 - Method 3571782927 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator for read access to production orders, their lines and components.</source>
+          <target>Biddu stjórnanda um lesheimild á framleiðslupantanir, línur þeirra og íhluti.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um lesheimild á framleiðslupantanir, línur þeirra og íhluti.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Ord Fin Check Impl ori - Method ExecuteBifrostTask - NamedType PermissionNextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2206880549 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shows what would block or warn when a released production order is finished. Changes nothing.</source>
           <target>Sýnir hvað myndi hindra eða vara við þegar útgefinni framleiðslupöntun er lokið. Breytir engu.</target>
