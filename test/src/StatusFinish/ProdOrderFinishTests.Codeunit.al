@@ -91,6 +91,35 @@ codeunit 97621 "Prod Order Finish Tests ori"
     end;
 
     [Test]
+    procedure Scenario79_FirmPlanned_ReleaseFirstNextStep_BothLanguages()
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+    begin
+        Lib.PrepareOrder(Item, Order, Order.Status::"Firm Planned");
+        Commit();
+        AssertFirmPlannedRefusal(Order, 1033, 'Production order %1 is FirmPlanned. Only a Released order can be finished.', 'Release the order first with Manufacturing.ProductionOrder.ChangeStatus.');
+        AssertFirmPlannedRefusal(Order, 1039, 'Framleiðslupöntun %1 er fastáætluð. Aðeins útgefinni pöntun er hægt að ljúka.', 'Gefðu pöntunina fyrst út með Manufacturing.ProductionOrder.ChangeStatus.');
+        Assert.IsTrue(Order.Get(Order.Status, Order."No."), 'Nothing changed.');
+        Lib.Cleanup(Item."No.");
+    end;
+
+    local procedure AssertFirmPlannedRefusal(Order: Record "Production Order"; LanguageId: Integer; ExpectedMessage: Text; ExpectedNextStep: Text)
+    var
+        Request: JsonObject;
+        Response: JsonObject;
+    begin
+        Request := Lib.IdRequest(Order);
+        Request.Add('expectedCount', 1);
+        Response := Lib.Finish(Request, LanguageId);
+        Data.AssertRefusal(Response, 'PreconditionFailed');
+        Assert.IsTrue(Data.TextValue(Response, 'error').StartsWith(StrSubstNo(ExpectedMessage, Order."No.")), 'Message: ' + Data.TextValue(Response, 'error'));
+        Assert.IsTrue(Data.TextValue(Response, 'nextStep').StartsWith(ExpectedNextStep), 'Next step: ' + Data.TextValue(Response, 'nextStep'));
+        Assert.AreEqual('FirmPlanned', Data.TextValue(Response, 'received'), 'Received.');
+        Assert.AreEqual('Released', Data.TextValue(Response, 'expected'), 'Expected.');
+    end;
+
+    [Test]
     procedure Scenario_AC12_CheckFinish_ChangesNothing()
     var
         Item: Record Item;

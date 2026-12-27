@@ -4,6 +4,7 @@ using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Ledger;
 using Microsoft.Inventory.Location;
 using Microsoft.Inventory.Setup;
+using Microsoft.Manufacturing.Capacity;
 using Microsoft.Manufacturing.Document;
 using Microsoft.Purchases.Document;
 using Microsoft.Warehouse.Activity;
@@ -23,6 +24,18 @@ codeunit 97622 "Prod Ord Finish Post Tests ori"
         Manufacturing: Codeunit "Library - Manufacturing";
         Inventory: Codeunit "Library - Inventory";
         Purchase: Codeunit "Library - Purchase";
+
+    [Test]
+    procedure Scenario79_FinishAgain_RefusedWithNextStep_English()
+    begin
+        RepeatFinish('X79EN', 1033, 'Production order %1 is already finished. Nothing was changed.', 'The order is complete. Read the finished order with Data.Records.Get to inspect it.');
+    end;
+
+    [Test]
+    procedure Scenario79_FinishAgain_RefusedWithNextStep_Icelandic()
+    begin
+        RepeatFinish('X79IS', 1039, 'Framleiðslupöntun %1 er þegar lokið. Engu var breytt.', 'Pöntuninni er lokið. Lestu loknu pöntunina með Data.Records.Get til að skoða hana.');
+    end;
 
     [Test]
     procedure Scenario_AC07_OutputAndConsumptionPosted_Finishes()
@@ -306,5 +319,97 @@ codeunit 97622 "Prod Ord Finish Post Tests ori"
         Request.Add('acceptMissingOutput', true);
         Request.Add('acceptMissingConsumption', true);
         Request.Add('finishWithoutOutput', true);
+    end;
+
+    local procedure RepeatFinish(Prefix: Code[10]; LanguageId: Integer; ExpectedMessage: Text; ExpectedNextStep: Text)
+    var
+        Order: Record "Production Order";
+        After: Record "Production Order";
+        Fixture: Codeunit "Mfg Reopen Fixture ori";
+        LowerPermissions: Codeunit "Library - Lower Permissions";
+        Request: JsonObject;
+        Response: JsonObject;
+        Check: JsonObject;
+        Blocker: JsonToken;
+        Before: List of [Decimal];
+    begin
+        // Issue #79: repeating Finish on the finished order is refused with a next step and writes nothing.
+        Fixture.PrepareFinished(Prefix, Order);
+        Commit();
+        Before := LedgerSnapshot(Order."No.");
+        Assert.IsTrue(Before.Get(1) > 0, 'Item ledger entries exist.');
+        Assert.IsTrue(Before.Get(2) > 0, 'Value entries exist.');
+        Assert.IsTrue(Before.Get(3) > 0, 'Capacity ledger entries exist.');
+
+        Request.Add('no', Order."No.");
+        Request.Add('expectedCount', 1);
+        Response := Lib.Finish(Request, LanguageId);
+        AssertFinishedRefusal(Response, Order."No.", ExpectedMessage, ExpectedNextStep);
+        Request := Lib.IdRequest(Order);
+        Request.Add('expectedCount', 1);
+        Response := Lib.Finish(Request, LanguageId);
+        AssertFinishedRefusal(Response, Order."No.", ExpectedMessage, ExpectedNextStep);
+
+        LowerPermissions.SetExactPermissionSet('BIFROST Full ori');
+        LowerPermissions.AddPermissionSet('D365 BASIC');
+        LowerPermissions.AddPermissionSet('D365 BUS PREMIUM');
+        LowerPermissions.AddPermissionSet('D365PREM MFG, EDIT');
+        Check := Lib.CheckFinish(Order, LanguageId);
+        LowerPermissions.SetOutsideO365Scope();
+        Assert.AreEqual('Success', Data.TextValue(Check, 'status'), 'CheckFinish runs.');
+        Assert.IsTrue(Lib.ResponseContains(Check, '"canFinish":false'), 'canFinish is false.');
+        Assert.AreEqual('Finished', Data.TextValue(Check, 'productionOrderStatus'), 'The invariant status is kept.');
+        Lib.ArrayValue(Check, 'blockers').Get(0, Blocker);
+        Assert.AreEqual('NotReleased', Data.TextValue(Blocker.AsObject(), 'code'), 'Blocker code.');
+        Assert.AreEqual(StrSubstNo(ExpectedMessage, Order."No."), Data.TextValue(Blocker.AsObject(), 'message'), 'Blocker message.');
+        Assert.AreEqual(ExpectedNextStep, Data.TextValue(Blocker.AsObject(), 'nextStep'), 'Blocker next step.');
+
+        Assert.IsTrue(After.Get(After.Status::Finished, Order."No."), 'The order is still Finished.');
+        Assert.AreEqual(Order.SystemId, After.SystemId, 'Same record.');
+        Assert.AreEqual(Order."Finished Date", After."Finished Date", 'Same Finished Date.');
+        AssertSameSnapshot(Before, LedgerSnapshot(Order."No."));
+        Fixture.Cleanup(Prefix);
+    end;
+
+    local procedure AssertFinishedRefusal(Response: JsonObject; OrderNo: Code[20]; ExpectedMessage: Text; ExpectedNextStep: Text)
+    var
+        NextStep: Text;
+    begin
+        Data.AssertRefusal(Response, 'PreconditionFailed');
+        Assert.IsTrue(Data.TextValue(Response, 'error').StartsWith(StrSubstNo(ExpectedMessage, OrderNo)), 'Message: ' + Data.TextValue(Response, 'error'));
+        NextStep := Data.TextValue(Response, 'nextStep');
+        Assert.IsTrue(NextStep.StartsWith(ExpectedNextStep), 'Next step: ' + NextStep);
+        Assert.IsFalse(NextStep.Contains('Manufacturing.ProductionOrder.Finish'), 'No second Finish is suggested.');
+        Assert.IsFalse(ExpectedMessage.StartsWith('Framleiðslu') and (Data.TextValue(Response, 'error') + NextStep).Contains('Finished'), 'No English status name in Icelandic prose.');
+        Assert.AreEqual('productionOrderStatus', Data.TextValue(Response, 'parameter'), 'Parameter.');
+        Assert.AreEqual('Finished', Data.TextValue(Response, 'received'), 'Received.');
+        Assert.AreEqual('Released', Data.TextValue(Response, 'expected'), 'Expected.');
+    end;
+
+    local procedure LedgerSnapshot(OrderNo: Code[20]) Snapshot: List of [Decimal]
+    var
+        ItemEntry: Record "Item Ledger Entry";
+        ValueEntry: Record "Value Entry";
+        CapacityEntry: Record "Capacity Ledger Entry";
+    begin
+        ItemEntry.SetRange("Order Type", ItemEntry."Order Type"::Production);
+        ItemEntry.SetRange("Order No.", OrderNo);
+        ItemEntry.CalcSums(Quantity);
+        ValueEntry.SetRange("Order Type", ValueEntry."Order Type"::Production);
+        ValueEntry.SetRange("Order No.", OrderNo);
+        CapacityEntry.SetRange("Order Type", CapacityEntry."Order Type"::Production);
+        CapacityEntry.SetRange("Order No.", OrderNo);
+        Snapshot.Add(ItemEntry.Count());
+        Snapshot.Add(ValueEntry.Count());
+        Snapshot.Add(CapacityEntry.Count());
+        Snapshot.Add(ItemEntry.Quantity);
+    end;
+
+    local procedure AssertSameSnapshot(Before: List of [Decimal]; After: List of [Decimal])
+    var
+        Index: Integer;
+    begin
+        for Index := 1 to Before.Count() do
+            Assert.AreEqual(Before.Get(Index), After.Get(Index), StrSubstNo('Ledger value %1 is unchanged.', Index));
     end;
 }

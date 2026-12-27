@@ -23,7 +23,12 @@ codeunit 10077060 "Prod Order Finish Check ori"
         ConflictNextLbl: Label 'Send identifiers belonging to the same production order and status.', Comment = 'is-IS=Sendu auðkenni sem tilheyra sömu framleiðslupöntun og stöðu.';
         StatusLbl: Label 'productionOrderStatus must be Simulated, Planned, FirmPlanned, Released or Finished.', Comment = 'is-IS=productionOrderStatus verður að vera Simulated, Planned, FirmPlanned, Released eða Finished.';
         StatusNextLbl: Label 'Send a status name from the contract or omit productionOrderStatus.', Comment = 'is-IS=Sendu stöðuheiti úr samningnum eða slepptu productionOrderStatus.';
-        NotReleasedLbl: Label 'Production order %1 is %2. Only a Released order can be finished.', Comment = '%1 = order number, %2 = status, is-IS=Framleiðslupöntun %1 er %2. Aðeins útgefinni pöntun er hægt að ljúka.';
+        SimulatedLbl: Label 'Production order %1 is Simulated. Only a Released order can be finished.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 er hermd. Aðeins útgefinni pöntun er hægt að ljúka.';
+        PlannedLbl: Label 'Production order %1 is Planned. Only a Released order can be finished.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 er áætluð. Aðeins útgefinni pöntun er hægt að ljúka.';
+        FirmPlannedLbl: Label 'Production order %1 is FirmPlanned. Only a Released order can be finished.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 er fastáætluð. Aðeins útgefinni pöntun er hægt að ljúka.';
+        ReleaseFirstNextLbl: Label 'Release the order first with Manufacturing.ProductionOrder.ChangeStatus.', Comment = 'is-IS=Gefðu pöntunina fyrst út með Manufacturing.ProductionOrder.ChangeStatus.';
+        FinishedLbl: Label 'Production order %1 is already finished. Nothing was changed.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 er þegar lokið. Engu var breytt.';
+        FinishedNextLbl: Label 'The order is complete. Read the finished order with Data.Records.Get to inspect it.', Comment = 'is-IS=Pöntuninni er lokið. Lestu loknu pöntunina með Data.Records.Get til að skoða hana.';
         MissingOutputLbl: Label 'Production order %1 still has output missing. Nothing was changed.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 vantar enn afköst. Engu var breytt.';
         MissingOutputNextLbl: Label 'Post the output, or send acceptMissingOutput = true to finish anyway.', Comment = 'is-IS=Bókaðu afköstin eða sendu acceptMissingOutput = true til að ljúka samt.';
         MissingConsumptionLbl: Label 'Production order %1 still has consumption missing. Nothing was changed.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 vantar enn notkun. Engu var breytt.';
@@ -117,7 +122,6 @@ codeunit 10077060 "Prod Order Finish Check ori"
     var
         ProdOrderLine: Record "Prod. Order Line";
         StatusMgt: Codeunit "Prod. Order Status Management";
-        Lookup: Codeunit "Mfg Prod Order Lookup ori";
         MissingOutput: Boolean;
         MissingConsumption: Boolean;
         NoOutputLineNo: Integer;
@@ -126,7 +130,7 @@ codeunit 10077060 "Prod Order Finish Check ori"
         Clear(Warnings);
         NoOutputLineNo := 0;
         if ProductionOrder.Status <> ProductionOrder.Status::Released then begin
-            Blockers.Add(Finding('NotReleased', StrSubstNo(NotReleasedLbl, ProductionOrder."No.", Lookup.StatusName(ProductionOrder.Status)), '', 0, ''));
+            Blockers.Add(NotReleasedFinding(ProductionOrder));
             exit;
         end;
         if HasOutstandingSubcontract(ProductionOrder) then
@@ -304,6 +308,29 @@ codeunit 10077060 "Prod Order Finish Check ori"
         Component.SetRange("Prod. Order No.", ProductionOrder."No.");
         Component.SetFilter("Pick Qty. (Base)", '<>0');
         exit(not Component.IsEmpty());
+    end;
+
+    local procedure NotReleasedFinding(ProductionOrder: Record "Production Order"): JsonObject
+    var
+        Message: Text;
+        NextStep: Text;
+    begin
+        // One fixed label per status: an enum caption may come back in English on a server without Icelandic.
+        NextStep := ReleaseFirstNextLbl;
+        case ProductionOrder.Status of
+            ProductionOrder.Status::Simulated:
+                Message := SimulatedLbl;
+            ProductionOrder.Status::Planned:
+                Message := PlannedLbl;
+            ProductionOrder.Status::"Firm Planned":
+                Message := FirmPlannedLbl;
+            ProductionOrder.Status::Finished:
+                begin
+                    Message := FinishedLbl;
+                    NextStep := FinishedNextLbl;
+                end;
+        end;
+        exit(Finding('NotReleased', StrSubstNo(Message, ProductionOrder."No."), NextStep, 0, ''));
     end;
 
     local procedure Finding(Code: Text; Message: Text; NextStep: Text; LineNo: Integer; ItemNo: Code[20]): JsonObject
