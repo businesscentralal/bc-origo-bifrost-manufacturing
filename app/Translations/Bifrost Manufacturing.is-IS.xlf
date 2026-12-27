@@ -1767,6 +1767,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu ISO-dagsetningu eða slepptu postingDate til að nota vinnudagsetningu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Request ori - NamedType DateNextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2844917344 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You need permission to read production orders and to edit item journal lines. Nothing was changed.</source>
+          <target>Þú þarft heimild til að lesa framleiðslupantanir og breyta birgðabókarlínum. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þú þarft heimild til að lesa framleiðslupantanir og breyta birgðabókarlínum. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Request ori - NamedType DeniedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2844917344 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator for read access to production orders with their lines, components and routing lines, and for edit access to item journal lines.</source>
+          <target>Biddu kerfisstjóra um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Request ori - NamedType DeniedNextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2844917344 - NamedType 2596287530" size-unit="char" translate="yes" xml:space="preserve">
           <source>include must be an array containing output and/or consumption.</source>
           <target>include verður að vera fylki sem inniheldur output og/eða consumption.</target>

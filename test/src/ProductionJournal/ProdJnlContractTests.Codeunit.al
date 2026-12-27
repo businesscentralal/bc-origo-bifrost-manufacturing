@@ -44,4 +44,42 @@ codeunit 97645 "Prod Jnl Contract Tests ori"
         PostImpl.GetParameters(Parameters);
         Assert.IsTrue(Parameters.Count() > 0, 'Post declares parameters.');
     end;
+
+    [Test]
+    procedure Scenario_Issue86_ReadTypes_DocumentPermissionDenied()
+    var
+        GetImpl: Codeunit "Prod Jnl Get Impl ori";
+        PreviewImpl: Codeunit "Prod Jnl Preview Impl ori";
+        PostImpl: Codeunit "Prod Jnl Post Impl ori";
+        GetErrors: JsonArray;
+        PreviewErrors: JsonArray;
+        PostErrors: JsonArray;
+    begin
+        GetImpl.GetErrors(GetErrors);
+        PreviewImpl.GetErrors(PreviewErrors);
+        PostImpl.GetErrors(PostErrors);
+        Assert.IsTrue(DeniedEntry(GetErrors).Contains('item journal lines'), 'Get documents the native rights.');
+        Assert.IsTrue(DeniedEntry(PreviewErrors).Contains('item journal lines'), 'PreviewPost documents the native rights.');
+        Assert.IsFalse(DeniedEntry(GetErrors).Contains('BIFROST MfgPost ori'), 'Get does not ask for the posting set.');
+        Assert.IsFalse(DeniedEntry(PreviewErrors).Contains('BIFROST MfgPost ori'), 'PreviewPost does not ask for the posting set.');
+        Assert.IsTrue(DeniedEntry(PostErrors).Contains('BIFROST MfgPost ori'), 'Post still documents the posting set.');
+    end;
+
+    local procedure DeniedEntry(Errors: JsonArray): Text
+    var
+        Token: JsonToken;
+        Entry: Text;
+        Found: Text;
+        Matches: Integer;
+    begin
+        foreach Token in Errors do begin
+            Token.WriteTo(Entry);
+            if Entry.Contains('"PermissionDenied"') then begin
+                Found := Entry;
+                Matches += 1;
+            end;
+        end;
+        Assert.AreEqual(1, Matches, 'The errors chapter lists PermissionDenied once.');
+        exit(Found);
+    end;
 }
