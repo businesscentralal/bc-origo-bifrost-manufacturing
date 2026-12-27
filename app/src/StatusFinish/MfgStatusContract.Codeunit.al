@@ -173,6 +173,8 @@ codeunit 10077054 "Mfg Status Contract ori"
     internal procedure GetErrors(Kind: Integer; var Errors: JsonArray)
     var
         Contract: Codeunit "Msg Contract Mgt ori";
+        ReadPermissionLbl: Label 'The caller lacks native read access to production orders, their lines or components.', Locked = true;
+        ReadPermissionNextLbl: Label 'Ask an administrator for read access to production orders, their lines and components.', Locked = true;
     begin
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'A required parameter is absent.', 'Supply the required parameter.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameter, 'A value or status is not allowed.', 'Use the parameter values in this contract.'));
@@ -182,8 +184,10 @@ codeunit 10077054 "Mfg Status Contract ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'Identifiers name different orders or statuses.', 'Send identifiers belonging to the same order.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'An undeclared key was supplied.', 'Remove the unknown key.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MultipleErrors, 'Several request problems were collected; nothing was changed.', 'Correct every error entry before retrying.'));
-        if Kind = 2 then
+        if Kind = 2 then begin
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, ReadPermissionLbl, ReadPermissionNextLbl));
             exit;
+        end;
         if Kind = 1 then begin
             Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationRequired, 'The call cannot be undone and expectedCount was not sent; nothing was changed.', 'Send the same request again with expectedCount from the refusal.'));
             Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationMismatch, 'expectedCount differs from the current count; nothing was changed.', 'Check the preview and send the current count.'));

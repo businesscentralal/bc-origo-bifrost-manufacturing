@@ -20,6 +20,7 @@ permissionset 97627 "Mfg NoPost Tst ori"
                   codeunit "Mfg Demand Test Lib ori" = X,
                   codeunit "Mfg Status Test Lib ori" = X,
                   codeunit "Mfg Posting Gate Tests ori" = X,
+                  codeunit "Mfg Finish Denied Tests ori" = X,
                   codeunit "Prod Jnl Test Lib ori" = X,
                   codeunit "Prod Jnl Gap Tests ori" = X,
                   codeunit "Library Assert" = X;

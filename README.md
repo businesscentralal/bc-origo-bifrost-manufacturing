@@ -280,6 +280,14 @@ Manufacturing write messages require `BIFROST Mfg ori` or `BIFROST Full ori`.
 The read role receives only read access to the empty permission gate; broad native
 Execute grants do not confer Manufacturing write access. Native record permissions remain required.
 
+`Manufacturing.ProductionOrder.CheckFinish` requires native read access to Production Order,
+Prod. Order Line and Prod. Order Component. Missing any of these rights returns
+`PermissionDenied` with a translated explanation and `nextStep`, before the order is read.
+It does not require `BIFROST MfgPost ori`; Finish does. Finish permission tests send
+`expectedCount: 1` because Foundation checks confirmation before the posting token.
+Issue #82 regressions are in test codeunit 97676 (`Mfg Finish Denied Tests ori`), with
+test permission sets 97678–97679 isolating missing line and component read access.
+
 Permission regressions run through Foundation’s public dispatcher. Read-role dispatch tests
 also assign `BIFROST API ori` for the persisted message envelope; that transport role
 does not grant write access to the Manufacturing gate. Test-only helper Execute grants

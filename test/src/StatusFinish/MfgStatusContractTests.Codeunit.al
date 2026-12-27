@@ -134,6 +134,11 @@ codeunit 97626 "Mfg Status Contract Tests ori"
         Assert.AreEqual(ExpectedEffect, Token.AsValue().AsText(), 'effect');
         Errors.WriteTo(ErrorsText);
         Effect.WriteTo(EffectText);
+        if MessageType = "Message Type ori"::"Manufacturing.ProductionOrder.CheckFinish" then begin
+            Assert.IsTrue(ErrorsText.Contains('PermissionDenied'), 'CheckFinish documents its native read refusal.');
+            Assert.IsTrue(ErrorsText.Contains('native read access'), 'CheckFinish names native read access.');
+            Assert.IsFalse(ErrorsText.Contains('BIFROST MfgPost ori'), 'CheckFinish does not require the posting token.');
+        end;
         if Writing then begin
             Assert.IsTrue(EffectText.Contains('commits'), 'The effect text says the call commits.');
             Assert.IsTrue(ErrorsText.Contains('ConfirmationRequired'), 'ConfirmationRequired');
