@@ -140,6 +140,8 @@ codeunit 10077059 "Prod Ord Fin Check Impl ori" implements "Msg Interface ori", 
     procedure ExecuteBifrostTask(var Argument: Record "Message Argument ori")
     var
         ProductionOrder: Record "Production Order";
+        ProdOrderLine: Record "Prod. Order Line";
+        ProdOrderComponent: Record "Prod. Order Component";
         Reader: Codeunit "Mfg Prod Order Request ori";
         FinishCheck: Codeunit "Prod Order Finish Check ori";
         Lookup: Codeunit "Mfg Prod Order Lookup ori";
@@ -147,6 +149,8 @@ codeunit 10077059 "Prod Ord Fin Check Impl ori" implements "Msg Interface ori", 
         Response: JsonObject;
         Blockers: JsonArray;
         Warnings: JsonArray;
+        PermissionDeniedLbl: Label 'Read access to production orders, their lines and components is required.', Comment = 'is-IS=Lesheimild á framleiðslupantanir, línur þeirra og íhluti er nauðsynleg.';
+        PermissionNextLbl: Label 'Ask an administrator for read access to production orders, their lines and components.', Comment = 'is-IS=Biddu stjórnanda um lesheimild á framleiðslupantanir, línur þeirra og íhluti.';
     begin
         Argument.AssertIsLicensed();
         Argument.AssertVersion1();
@@ -154,6 +158,10 @@ codeunit 10077059 "Prod Ord Fin Check Impl ori" implements "Msg Interface ori", 
         Reader.CheckKeys('no|systemId|productionOrderStatus', Request, Argument);
         if Reader.RespondIfErrors(Argument) then
             exit;
+        if not ProductionOrder.ReadPermission() or not ProdOrderLine.ReadPermission() or not ProdOrderComponent.ReadPermission() then begin
+            Argument.RespondWithError("Bifrost Error Code ori"::PermissionDenied, PermissionDeniedLbl, '', '', '', PermissionNextLbl);
+            exit;
+        end;
         if not FinishCheck.FindOrder(Argument, ProductionOrder) then
             exit;
         FinishCheck.CollectFindings(ProductionOrder, false, Blockers, Warnings);

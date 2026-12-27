@@ -19,6 +19,9 @@ Allocated ids (record every new id here):
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 97676 | codeunit (test) | Mfg Finish Denied Tests ori |
+| 97678 | permissionset (test) | Mfg Header Read ori |
+| 97679 | permissionset (test) | Mfg Line Read ori |
 | 10077132 | codeunit | Mfg Capacity Calc Impl ori (enum value 10077132, Manufacturing.CapacityCalendar.Calculate) |
 | 10077133 | codeunit | Mfg Capacity Calc Contract ori |
 | 10077134 | codeunit | Mfg Capacity Calc Proc ori |
