@@ -165,6 +165,33 @@ codeunit 97607 "Mfg Test Data ori"
         exit(Token.AsValue().AsDecimal());
     end;
 
+    /// <summary>Asserts that the help response field list and the keys of a successful answer are the same set.</summary>
+    procedure AssertHelpListsAnswerKeys(MessageTypeName: Text; Answer: JsonObject; LanguageId: Integer)
+    var
+        Request: JsonObject;
+        Names: JsonArray;
+        Help: JsonObject;
+        Token: JsonToken;
+        Field: JsonToken;
+        Documented: List of [Text];
+        AnswerKey: Text;
+    begin
+        Assert.AreEqual('Success', TextValue(Answer, 'status'), 'Only a successful answer is compared.');
+        Names.Add(MessageTypeName);
+        Request.Add('messageTypes', Names);
+        Help := Invoke("Message Type ori"::"Help.Implementation.Get", Request, LanguageId, true);
+        Help.Get('result', Token);
+        Token.AsArray().Get(0, Token);
+        Token.AsObject().Get('response', Token);
+        Token.AsObject().Get('fields', Token);
+        foreach Field in Token.AsArray() do
+            Documented.Add(TextValue(Field.AsObject(), 'name'));
+        foreach AnswerKey in Answer.Keys() do
+            Assert.IsTrue(Documented.Contains(AnswerKey), StrSubstNo('%1 help does not list the answer key %2, language %3.', MessageTypeName, AnswerKey, LanguageId));
+        foreach AnswerKey in Documented do
+            Assert.IsTrue(Answer.Contains(AnswerKey), StrSubstNo('%1 help lists %2, which the answer lacks, language %3.', MessageTypeName, AnswerKey, LanguageId));
+    end;
+
     /// <summary>Asserts a structured refusal with next-step guidance.</summary>
     procedure AssertRefusal(Response: JsonObject; Code: Text)
     begin

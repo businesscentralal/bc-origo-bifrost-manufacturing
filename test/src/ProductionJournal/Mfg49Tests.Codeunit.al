@@ -54,6 +54,29 @@ codeunit 97690 "Mfg 49 Tests ori"
         VerifyRefusals(1039);
     end;
 
+    /// <summary>Issue 90: the help lists every key of a successful preview.</summary>
+    [Test]
+    procedure Issue90_HelpListsEveryAnswerKey()
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+        Extra: JsonObject;
+        Response: JsonObject;
+        LanguageId: Integer;
+        Languages: List of [Integer];
+    begin
+        Lib.PrepareReleased(Item, Order);
+        Commit();
+        Extra.Add('consumptionBasis', 'ExpectedOutput');
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach LanguageId in Languages do begin
+            Response := Lib.Call("Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost", Order, Extra, LanguageId);
+            Data.AssertHelpListsAnswerKeys('Manufacturing.ProductionJournal.PreviewPost', Response, LanguageId);
+        end;
+        Lib.Cleanup(Item."No.");
+    end;
+
     local procedure VerifyMetadata(LanguageId: Integer)
     var
         Request: JsonObject;

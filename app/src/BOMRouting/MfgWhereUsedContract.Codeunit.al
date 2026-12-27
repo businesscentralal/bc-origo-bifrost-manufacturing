@@ -156,6 +156,7 @@ codeunit 10077103 "Mfg WhereUsed Contract ori"
         Fields: JsonArray;
     begin
         Chapter.Add('status', 'Success');
+        Fields.Add(ContractMgt.ResponseField('status', 'string', 'Success.'));
         Fields.Add(ContractMgt.ResponseField('uses', 'array', 'Native assembly results. Each entry contains itemNo, description, productionBomNo, versionCode, level and quantityNeeded. Levels are the native traversal depth, including both item and BOM nodes. Quantities include native unit conversion and scrap. An unused component returns an empty array.'));
         Chapter.Add('fields', Fields);
     end;

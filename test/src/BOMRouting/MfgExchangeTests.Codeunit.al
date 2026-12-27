@@ -88,6 +88,29 @@ codeunit 97646 "Mfg Exchange Tests ori"
         GlobalLanguage(PreviousLanguage);
     end;
 
+    /// <summary>Issue 90: the help lists every key of a successful exchange.</summary>
+    [Test]
+    procedure Issue90_HelpListsEveryAnswerKey()
+    var
+        Request: JsonObject;
+        LanguageId: Integer;
+        Languages: List of [Integer];
+        PreviousLanguage: Integer;
+    begin
+        PreviousLanguage := GlobalLanguage();
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach LanguageId in Languages do begin
+            GlobalLanguage(LanguageId);
+            Seed();
+            Request := ExchangeRequest();
+            Request.Add('expectedCount', 1);
+            Data.AssertHelpListsAnswerKeys('Manufacturing.ProductionBOM.ExchangeItem', Invoke(Request, false), LanguageId);
+            Fixture.Cleanup('X29TEST');
+        end;
+        GlobalLanguage(PreviousLanguage);
+    end;
+
     /// <summary>Checks preview and mismatched confirmation without creating versions.</summary>
     [Test]
     procedure AC03_RequiredAndWrongCountWriteNothing()

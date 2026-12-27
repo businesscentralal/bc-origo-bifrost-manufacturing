@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- #90: the help for `Manufacturing.ProductionJournal.PreviewPost` now lists the response fields `glEntryCount` and `summary`, and the help for `Manufacturing.ProductionBOM.ExchangeItem` and `Manufacturing.WhereUsed.Get` lists `status`. Help text only; answers are unchanged. Codeunits 97646, 97649 and 97690 compare the answer keys with the help field list.
 - #82: CheckFinish returns translated `PermissionDenied` and `nextStep` before reading an order when native read access to production orders, lines or components is missing. Its errors chapter documents that refusal; the posting token is still unnecessary for CheckFinish. New test codeunit 97676 and native-read test permission sets 97678-97679 cover denied Finish/CheckFinish dispatcher calls in both languages, no data disclosure, unchanged owned records, restored-right controls and cleanup. No new app object IDs.
 - #87: the `Manufacturing.WhereUsed.Get` help now states that `multiLevel` defaults to true when omitted. Help text only; behaviour, error codes and translations are unchanged. Codeunit 97649 checks the help text in both languages and that omitting the flag equals sending true. No new object IDs.
 - #79: the `Manufacturing.ProductionOrder.Finish` refusal and the `CheckFinish` blocker `NotReleased` now carry a `nextStep`. A finished order says it is already finished and points to `Data.Records.Get`; other statuses say to release the order first. Icelandic text no longer contains English status names, and the Finish refusal fills `received` and `expected`. No new object IDs.
