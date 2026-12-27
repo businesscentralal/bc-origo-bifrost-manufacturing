@@ -137,10 +137,11 @@ codeunit 97676 "Mfg Finish Denied Tests ori"
             end;
             Control := Data.Invoke(Kind, Request, LanguageId, false);
             LowerPermissions.SetOutsideO365Scope();
-            if Finish then
+            if Finish then begin
                 // Missing-output acknowledgments are deliberately absent: the control cannot post.
-                Data.AssertRefusal(Control, 'PreconditionFailed')
-            else
+                Assert.AreEqual('Error', Data.TextValue(Control, 'status'), 'AC5: the Finish control is refused without posting.');
+                Assert.AreEqual('PreconditionFailed', Data.TextValue(Control, 'code'), 'AC5: the identical Finish request passed the posting gate.');
+            end else
                 Assert.AreEqual('Success', Data.TextValue(Control, 'status'), 'AC5: the identical CheckFinish request succeeds with native read rights.');
             Assert.AreEqual(Before, OrderSnapshot(Order."No."), 'AC5: the nonposting control changes no owned records.');
         end;
@@ -291,8 +292,11 @@ codeunit 97676 "Mfg Finish Denied Tests ori"
             BOMLine.DeleteAll(false);
             BOM.Delete(false);
         end;
-        if Routing.Get(Item."Routing No.") then
+        if Routing.Get(Item."Routing No.") then begin
+            Routing.Validate(Status, Routing.Status::"Under Development");
+            Routing.Modify(true);
             Routing.Delete(true);
+        end;
         ComponentItem.Get(ComponentNo);
         ComponentItem.Delete(true);
         Commit();
