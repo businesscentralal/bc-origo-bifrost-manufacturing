@@ -31,6 +31,8 @@ codeunit 97649 "Mfg WhereUsed Tests ori"
         LanguageId: Integer;
         Languages: List of [Integer];
         PreviousLanguage: Integer;
+        OmittedUses: Text;
+        ExplicitUses: Text;
     begin
         // Assumption: raw owned assemblies with certified BOMs, quantities 3 and 2; no demo data.
         Fixture.Cleanup('X29TEST');
@@ -54,7 +56,14 @@ codeunit 97649 "Mfg WhereUsed Tests ori"
             Assert.AreEqual('X29TESTBOM2', Lib.GetText(Row.AsObject(), 'productionBomNo'), 'Indirect BOM');
             Assert.AreEqual(4, Lib.GetInteger(Row.AsObject(), 'level'), 'Native indirect level');
             Assert.AreEqual(6, Lib.GetInteger(Row.AsObject(), 'quantityNeeded'), 'Multiplied quantity');
-            Request.Add('multiLevel', false);
+            Uses.WriteTo(OmittedUses);
+            Request.Add('multiLevel', true);
+            Response := Invoke(Request);
+            Lib.AssertSuccess(Response);
+            Response.Get('uses', UsesToken);
+            UsesToken.WriteTo(ExplicitUses);
+            Assert.AreEqual(OmittedUses, ExplicitUses, 'Omitting multiLevel equals explicit true.');
+            Request.Replace('multiLevel', false);
             Response := Invoke(Request);
             Lib.AssertSuccess(Response);
             Response.Get('uses', UsesToken);
@@ -62,6 +71,15 @@ codeunit 97649 "Mfg WhereUsed Tests ori"
         end;
         GlobalLanguage(PreviousLanguage);
         Fixture.Cleanup('X29TEST');
+    end;
+
+    /// <summary>Checks that the public help states the multiLevel default, in English for both languages.</summary>
+    [Test]
+    procedure Issue87_HelpStatesMultiLevelDefault()
+    begin
+        // The expected text is a help chapter, which stays English in every session language.
+        AssertMultiLevelHelp(1033);
+        AssertMultiLevelHelp(1039);
     end;
 
     /// <summary>Checks production BOM input and successful empty usage.</summary>
@@ -280,6 +298,36 @@ codeunit 97649 "Mfg WhereUsed Tests ori"
     begin
         Commit();
         exit(Data.Invoke(Enum::"Message Type ori"::"Manufacturing.WhereUsed.Get", Request, GlobalLanguage(), false, LastMessageId));
+    end;
+
+    local procedure AssertMultiLevelHelp(LanguageId: Integer)
+    var
+        Data: Codeunit "Mfg Test Data ori";
+        Request: JsonObject;
+        Response: JsonObject;
+        Parameter: JsonObject;
+        Names: JsonArray;
+        Token: JsonToken;
+        ParameterToken: JsonToken;
+        Found: Boolean;
+    begin
+        Names.Add('Manufacturing.WhereUsed.Get');
+        Request.Add('messageTypes', Names);
+        Response := Data.Invoke("Message Type ori"::"Help.Implementation.Get", Request, LanguageId, true);
+        Response.Get('result', Token);
+        Token.AsArray().Get(0, Token);
+        Token.AsObject().Get('parameters', Token);
+        foreach ParameterToken in Token.AsArray() do
+            if Data.TextValue(ParameterToken.AsObject(), 'name') = 'multiLevel' then begin
+                Parameter := ParameterToken.AsObject();
+                Found := true;
+            end;
+        Assert.IsTrue(Found, 'The help lists multiLevel.');
+        Parameter.Get('required', Token);
+        Assert.IsFalse(Token.AsValue().AsBoolean(), 'multiLevel stays optional.');
+        Assert.AreEqual(
+            'Include indirect assemblies when true. False returns direct owning assemblies only. Defaults to true.',
+            Data.TextValue(Parameter, 'description'), StrSubstNo('The help states the default, language %1.', LanguageId));
     end;
 
     local procedure ItemRequest(ItemNo: Code[20]) Request: JsonObject
