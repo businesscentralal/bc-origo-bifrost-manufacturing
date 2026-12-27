@@ -232,6 +232,8 @@ The version commit suppression uses a locally bound manual subscriber. Its lifet
 | 97618 | codeunit (test fixture) | Mfg MCP Amend Fixture Tst ori |
 | 97619 | codeunit (test) | Mfg MCP Amend Fix Tests ori |
 | 97648 | codeunit (test) | Prod Jnl Gap Tests ori |
+| 97695 | permissionset (test) | Mfg OrdRead Tst ori |
+| 97696 | permissionset (test) | Mfg JnlWrite Tst ori |
 | 97669 | codeunit (test) | Prod Order Amend Tests ori |
 | 10077068 | codeunit | Prod Order Reopen Impl ori (enum value 10077068) |
 | 10077069 | codeunit | Prod Order Reopen Proc ori |

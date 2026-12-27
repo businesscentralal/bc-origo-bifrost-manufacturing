@@ -374,7 +374,7 @@ codeunit 97648 "Prod Jnl Gap Tests ori"
         Assert.AreNotEqual(ErrorTexts.Get(1), ErrorTexts.Get(2), 'The error text is translated.');
         Assert.AreNotEqual(NextSteps.Get(1), NextSteps.Get(2), 'The nextStep is translated.');
         Assert.IsTrue(NextSteps.Get(1).Contains('administrator'), 'The English nextStep names who can help.');
-        Assert.IsTrue(NextSteps.Get(2).Contains('kerfisstjóra'), 'The Icelandic nextStep names who can help.');
+        Assert.IsTrue(NextSteps.Get(2).Contains('stjórnanda'), 'The Icelandic nextStep names who can help.');
         Lib.Cleanup(Item."No.");
         CleanedOrder.SetRange("No.", Order."No.");
         Assert.RecordIsEmpty(CleanedOrder);

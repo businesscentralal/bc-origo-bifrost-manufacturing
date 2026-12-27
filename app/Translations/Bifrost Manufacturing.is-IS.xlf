@@ -1775,8 +1775,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2844917344 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator for read access to production orders with their lines, components and routing lines, and for edit access to item journal lines.</source>
-          <target>Biddu kerfisstjóra um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</note>
+          <target>Biddu stjórnanda um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Request ori - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2844917344 - NamedType 2596287530" size-unit="char" translate="yes" xml:space="preserve">
