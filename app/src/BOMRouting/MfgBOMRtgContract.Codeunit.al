@@ -426,7 +426,7 @@ codeunit 10077086 "Mfg BOMRtg Contract ori"
     /// <param name="RelatedEntries">Receives the chapter.</param>
     internal procedure Related(var RelatedEntries: JsonArray)
     begin
-        RelatedEntries.Add(ContractMgt.RelatedEntry('Data.Records.Set', 'Edit lines while the record is Under Development. Status on these four tables is refused there.'));
+        RelatedEntries.Add(ContractMgt.RelatedEntry('Data.Records.Set', 'Edit lines while the record is Under Development. Status on these four tables is refused there outside setup mode.'));
         RelatedEntries.Add(ContractMgt.RelatedEntry('Data.Records.Get', 'Read the header, the version and the lines before and after the change.'));
     end;
 
@@ -478,7 +478,8 @@ codeunit 10077086 "Mfg BOMRtg Contract ori"
         exit('Closed is not supported. Closing asks a question that cannot be answered without a screen, so Business Central would silently keep the old status. ' +
             'New is not a target status either. The same status again succeeds and writes nothing. ' +
             'The version status commit is suppressed only while this call runs, and the scoped subscription is released on success and on error. ' +
-            'A generic Data.Records.Set of Status on the header and version tables is refused. Foundation answers that refusal with PermissionDenied and a nextStep that names this message type. ' +
+            'Outside setup mode, a generic Data.Records.Set of Status on the header and version tables is refused. Foundation answers that refusal with PermissionDenied and a nextStep that names this message type. ' +
+            'While setup mode is active for the approved session source, Data.Records.Set writes Status on these tables with the same standard checks. Closed is then accepted on a version, but still refused on a header, which can only be closed on its page in Business Central. ' +
             'The answer uses status Success and recordStatus for the record status, because Foundation reserves status for the outcome. ' +
             'lowLevelCode and usedOnItems are returned for the header only.');
     end;

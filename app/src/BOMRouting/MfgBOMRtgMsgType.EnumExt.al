@@ -4,8 +4,8 @@ using Origo.Bifrost;
 
 /// <summary>
 /// Registers the production BOM and routing certification message types.
-/// Generic Data.Records.Set cannot certify these records: Business Central runs the
-/// standard checks on validate, and a version status change commits unless this app
+/// Outside setup mode, generic Data.Records.Set cannot certify these records: Business Central
+/// runs the standard checks on validate, and a version status change commits unless this app
 /// suppresses that commit for the duration of the call.
 /// </summary>
 enumextension 10077085 "Mfg BOMRtg MsgType ori" extends "Message Type ori"

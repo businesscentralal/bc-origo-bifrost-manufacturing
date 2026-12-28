@@ -8,6 +8,7 @@ using Microsoft.Manufacturing.Routing;
 /// routing version changes status, and only while <c>BOM Routing Context ori</c> is active.
 /// Header status validation does not commit. Outside a Bifrost call the flag is clear, so a
 /// page-style validate commits exactly as standard Business Central does.
+/// A generic Data.Records.Set in setup mode is covered by <c>BOM Routing Restrict ori</c>, which is not bound manually.
 /// </summary>
 codeunit 10077092 "BOM Routing Events ori"
 {
