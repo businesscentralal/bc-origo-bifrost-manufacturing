@@ -18,6 +18,7 @@ codeunit 97672 "Routing Copy Tests ori"
     var
         Assert: Codeunit "Library Assert";
         Lib: Codeunit "BOM Routing Test Lib ori";
+        SnapshotTok: Label '%1|%2|%3|%4|%5|%6|%7|%8', Locked = true;
 
     [Test]
     procedure AC02_Copy_CarriesLinesToolsPersonnelMeasuresAndComments_1033()
@@ -70,6 +71,72 @@ codeunit 97672 "Routing Copy Tests ori"
         Response := Lib.Invoke(Enum::"Message Type ori"::"Manufacturing.Routing.CopyVersion", Request, true);
         Lib.AssertRefusal(Response, 'RecordNotFound', Lib.ExpectedText('not found', 'fannst ekki'));
         Assert.AreNotEqual('', Lib.GetText(Response, 'nextStep'), 'nextStep');
+    end;
+
+    [Test]
+    procedure Issue85_MalformedText_NamesTheCorrection_1033()
+    begin
+        RunFormatGuidance(1033);
+    end;
+
+    [Test]
+    procedure Issue85_MalformedText_NamesTheCorrection_1039()
+    begin
+        RunFormatGuidance(1039);
+    end;
+
+    local procedure RunFormatGuidance(LanguageId: Integer)
+    var
+        RoutingNo: Code[20];
+        WorkCenterNo: Code[20];
+        Before: Text;
+        PreviousLanguage: Integer;
+    begin
+        // [GIVEN] A routing with a line on the header and on one version, and one tool, person, quality measure and comment
+        Lib.Sweep();
+        RoutingNo := Lib.NewNo();
+        WorkCenterNo := Lib.NewNo();
+        Lib.CreateWorkCenter(WorkCenterNo);
+        Lib.CreateRoutingHeader(RoutingNo, Enum::"Routing Status"::Certified, true);
+        Lib.CreateRoutingLine(RoutingNo, '', '10', WorkCenterNo, '');
+        InsertChildRows(RoutingNo, '', WorkCenterNo, CopyStr(RoutingNo, 1, 10));
+        Lib.CreateRoutingVersion(RoutingNo, 'VOLD', Enum::"Routing Status"::"Under Development");
+        Lib.CreateRoutingLine(RoutingNo, 'VOLD', '10', WorkCenterNo, '');
+        Commit();
+        Before := Snapshot(RoutingNo);
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+
+        // [WHEN] Malformed requests are sent, each followed by a corrected one
+        Lib.AssertCopyFormatGuidance(Enum::"Message Type ori"::"Manufacturing.Routing.CopyVersion", RoutingNo);
+
+        // [THEN] Nothing was written, and following the guidance with the existing number copies the routing
+        Assert.AreEqual(Before, Snapshot(RoutingNo), 'malformed requests change no record');
+        Lib.AssertSuccess(SendCopy(RoutingNo, '', 'VNEW', '2020-01-01', false));
+        Assert.AreEqual(1, CountOf(RoutingNo, 'VNEW'), 'copied line');
+        GlobalLanguage(PreviousLanguage);
+        Lib.Sweep();
+    end;
+
+    local procedure Snapshot(RoutingNo: Code[20]): Text
+    var
+        Header: Record "Routing Header";
+        Version: Record "Routing Version";
+        Line: Record "Routing Line";
+        Tool: Record "Routing Tool";
+        Personnel: Record "Routing Personnel";
+        Measure: Record "Routing Quality Measure";
+        CommentLine: Record "Routing Comment Line";
+    begin
+        Header.SetRange("No.", RoutingNo);
+        Header.FindFirst();
+        Version.SetRange("Routing No.", RoutingNo);
+        Line.SetRange("Routing No.", RoutingNo);
+        Tool.SetRange("Routing No.", RoutingNo);
+        Personnel.SetRange("Routing No.", RoutingNo);
+        Measure.SetRange("Routing No.", RoutingNo);
+        CommentLine.SetRange("Routing No.", RoutingNo);
+        exit(StrSubstNo(SnapshotTok, Header.Count(), Header.SystemModifiedAt, Version.Count(), Line.Count(), Tool.Count(), Personnel.Count(), Measure.Count(), CommentLine.Count()));
     end;
 
     local procedure RunCopy(LanguageId: Integer)

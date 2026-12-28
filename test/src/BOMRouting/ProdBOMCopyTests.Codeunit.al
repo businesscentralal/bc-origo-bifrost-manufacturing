@@ -22,6 +22,7 @@ codeunit 97671 "Prod BOM Copy Tests ori"
         Assert: Codeunit "Library Assert";
         Data: Codeunit "Mfg Test Data ori";
         Lib: Codeunit "BOM Routing Test Lib ori";
+        SnapshotTok: Label '%1|%2|%3|%4', Locked = true;
 
     [Test]
     procedure AC01_CertifiedBom_CopyThenRefreshUsesVersion()
@@ -282,6 +283,18 @@ codeunit 97671 "Prod BOM Copy Tests ori"
     end;
 
     [Test]
+    procedure Issue85_MalformedText_NamesTheCorrection_1033()
+    begin
+        RunFormatGuidance(1033);
+    end;
+
+    [Test]
+    procedure Issue85_MalformedText_NamesTheCorrection_1039()
+    begin
+        RunFormatGuidance(1039);
+    end;
+
+    [Test]
     procedure C1_NotFoundConflictAndEmptySeries()
     var
         HeaderA: Record "Production BOM Header";
@@ -351,6 +364,8 @@ codeunit 97671 "Prod BOM Copy Tests ori"
         GlobalLanguage(1033);
         Assert.AreEqual('Copies the lines of a production BOM, or of one version, into a new version that is Under Development.', Bom.GetDescription(), 'BOM description 1033');
         GlobalLanguage(1039);
+        AssertContract(Enum::"Message Type ori"::"Manufacturing.ProductionBOM.CopyVersion", 'Manufacturing.ProductionBOM.SetStatus');
+        AssertContract(Enum::"Message Type ori"::"Manufacturing.Routing.CopyVersion", 'Manufacturing.Routing.SetStatus');
         Assert.AreEqual('Afritar línur framleiðsluefnislista, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.', Bom.GetDescription(), 'BOM description 1039');
         Assert.AreEqual('Afritar línur, verkfæri, starfsfólk, gæðamælingar og athugasemdir vinnsluleiðar, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.', Routing.GetDescription(), 'routing description 1039');
         GlobalLanguage(PreviousLanguage);
@@ -365,6 +380,66 @@ codeunit 97671 "Prod BOM Copy Tests ori"
         Assert.IsFalse(ReadBoolean(Effect, 'idempotent'), 'not idempotent');
     end;
 
+    local procedure RunFormatGuidance(LanguageId: Integer)
+    var
+        BomNo: Code[20];
+        ItemNo: Code[20];
+        Before: Text;
+        PreviousLanguage: Integer;
+    begin
+        // [GIVEN] A production BOM with lines on the header and on one version
+        Lib.Sweep();
+        BomNo := Lib.NewNo();
+        ItemNo := Lib.NewNo();
+        Lib.CreateItem(ItemNo, '', '');
+        Lib.CreateBomHeader(BomNo, Enum::"BOM Status"::Certified, true);
+        Lib.CreateBomLine(BomNo, '', 10000, Enum::"Production BOM Line Type"::Item, ItemNo);
+        Lib.CreateBomVersion(BomNo, 'VOLD', Enum::"BOM Status"::"Under Development");
+        Lib.CreateBomLine(BomNo, 'VOLD', 10000, Enum::"Production BOM Line Type"::Item, ItemNo);
+        Commit();
+        Before := Snapshot(BomNo);
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+
+        // [WHEN] Malformed requests are sent, each followed by a corrected one
+        Lib.AssertCopyFormatGuidance(Enum::"Message Type ori"::"Manufacturing.ProductionBOM.CopyVersion", BomNo);
+
+        // [THEN] Nothing was written, and following the guidance with the existing number copies the BOM
+        Assert.AreEqual(Before, Snapshot(BomNo), 'malformed requests change no record');
+        Lib.AssertSuccess(SendCopy(BomNo, '', 'VNEW', '2020-01-01', '', '', false));
+        Assert.AreEqual(1, CountLines(BomNo, 'VNEW'), 'copied line');
+        GlobalLanguage(PreviousLanguage);
+        Lib.Sweep();
+    end;
+
+    local procedure Snapshot(BomNo: Code[20]): Text
+    var
+        Header: Record "Production BOM Header";
+        Version: Record "Production BOM Version";
+        Line: Record "Production BOM Line";
+    begin
+        Header.SetRange("No.", BomNo);
+        Header.FindFirst();
+        Version.SetRange("Production BOM No.", BomNo);
+        Line.SetRange("Production BOM No.", BomNo);
+        exit(StrSubstNo(SnapshotTok, Header.Count(), Header.SystemModifiedAt, Version.Count(), Line.Count()));
+    end;
+
+    local procedure AssertFormatHelpRow(Contract: JsonObject)
+    var
+        ErrorsToken: JsonToken;
+        RowToken: JsonToken;
+        Rows: Integer;
+    begin
+        Contract.Get('errors', ErrorsToken);
+        foreach RowToken in ErrorsToken.AsArray() do
+            if ReadText(RowToken.AsObject(), 'code') = 'InvalidParameterFormat' then begin
+                Rows += 1;
+                Assert.AreEqual('Send the parameter in the documented type and format, within its maximum length.', ReadText(RowToken.AsObject(), 'fix'), 'InvalidParameterFormat fix');
+            end;
+        Assert.AreEqual(1, Rows, 'one InvalidParameterFormat row');
+    end;
+
     local procedure AssertContract(MessageType: Enum "Message Type ori"; StatusTypeName: Text)
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
@@ -374,6 +449,7 @@ codeunit 97671 "Prod BOM Copy Tests ori"
         ContractText: Text;
     begin
         Assert.IsTrue(ContractMgt.GetContract(MessageType, Contract), 'contract');
+        AssertFormatHelpRow(Contract);
         Contract.WriteTo(ContractText);
         Assert.IsTrue(Contract.Contains('overview'), 'overview');
         Assert.IsTrue(Contract.Contains('notes'), 'notes');
