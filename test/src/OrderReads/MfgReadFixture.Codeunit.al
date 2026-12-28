@@ -240,12 +240,14 @@ codeunit 97630 "Mfg Read Fixture ori"
         Uom: Record "Unit of Measure";
         CapUom: Record "Capacity Unit of Measure";
         Account: Record "G/L Account";
+        RegisterCleanup: Codeunit "Mfg Test Register Cleanup ori";
         OwnedItems: Text;
     begin
         if not (Prefix in ['X26MCPW', 'X26MCPI', 'X26MCPT']) then
             Error('Only issue 26 MCP fixture prefixes can be cleaned.');
         OwnedItems := Prefix + '-C|' + Prefix + '-P';
-        CleanupRegisters(Prefix, OwnedItems);
+        RegisterCleanup.DeleteOwnedRegisters(Prefix);
+        RegisterCleanup.DeleteOrderCapacityEntries(Prefix);
         ItemEntry.SetFilter("Item No.", OwnedItems);
         if ItemEntry.FindSet() then
             repeat
@@ -313,43 +315,5 @@ codeunit 97630 "Mfg Read Fixture ori"
             CapUom.Delete();
         if Account.Get(Prefix) then
             Account.Delete();
-    end;
-
-    local procedure CleanupRegisters(Prefix: Code[10]; OwnedItems: Text)
-    var
-        ItemEntry: Record "Item Ledger Entry";
-        OtherItemEntry: Record "Item Ledger Entry";
-        ItemRegister: Record "Item Register";
-        GL: Record "G/L Entry";
-        OtherGL: Record "G/L Entry";
-        GLRegister: Record "G/L Register";
-    begin
-        ItemEntry.SetFilter("Item No.", OwnedItems);
-        if ItemEntry.FindFirst() then begin
-            ItemRegister.SetFilter("From Entry No.", '>=%1', ItemEntry."Entry No.");
-            ItemEntry.FindLast();
-            ItemRegister.SetFilter("To Entry No.", '<=%1', ItemEntry."Entry No.");
-            if ItemRegister.FindSet() then
-                repeat
-                    OtherItemEntry.SetRange("Entry No.", ItemRegister."From Entry No.", ItemRegister."To Entry No.");
-                    OtherItemEntry.SetFilter("Item No.", '<>%1&<>%2', Prefix + '-C', Prefix + '-P');
-                    if OtherItemEntry.IsEmpty() then
-                        ItemRegister.Delete();
-                until ItemRegister.Next() = 0;
-        end;
-        GL.SetRange("Document No.", Prefix);
-        GL.SetRange("G/L Account No.", Prefix);
-        if GL.FindFirst() then begin
-            GLRegister.SetFilter("From Entry No.", '>=%1', GL."Entry No.");
-            GL.FindLast();
-            GLRegister.SetFilter("To Entry No.", '<=%1', GL."Entry No.");
-            if GLRegister.FindSet() then
-                repeat
-                    OtherGL.SetRange("Entry No.", GLRegister."From Entry No.", GLRegister."To Entry No.");
-                    OtherGL.SetFilter("Document No.", '<>%1', Prefix);
-                    if OtherGL.IsEmpty() then
-                        GLRegister.Delete();
-                until GLRegister.Next() = 0;
-        end;
     end;
 }

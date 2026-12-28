@@ -148,22 +148,11 @@ codeunit 97659 "Mfg Capacity Test Lib ori"
     local procedure CleanupPostedCapacity(Prefix: Code[10])
     var
         Entry: Record "Capacity Ledger Entry";
-        OtherEntry: Record "Capacity Ledger Entry";
-        Register: Record "Item Register";
+        RegisterCleanup: Codeunit "Mfg Test Register Cleanup ori";
     begin
+        // Before the unlinked entries go: they are the only place their register numbers are held.
+        RegisterCleanup.DeleteOwnedRegisters(Prefix);
         Entry.SetRange("Work Center No.", Prefix);
-        if Entry.FindFirst() then begin
-            Register.SetFilter("From Capacity Entry No.", '>=%1', Entry."Entry No.");
-            Entry.FindLast();
-            Register.SetFilter("To Capacity Entry No.", '<=%1', Entry."Entry No.");
-            if Register.FindSet() then
-                repeat
-                    OtherEntry.SetRange("Entry No.", Register."From Capacity Entry No.", Register."To Capacity Entry No.");
-                    OtherEntry.SetFilter("Work Center No.", '<>%1', Prefix);
-                    if OtherEntry.IsEmpty() and (Register."From Entry No." = 0) and (Register."To Entry No." = 0) then
-                        Register.Delete();
-                until Register.Next() = 0;
-        end;
         Entry.SetRange("Order No.", '');
         Entry.DeleteAll();
     end;
