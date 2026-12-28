@@ -23,6 +23,8 @@ codeunit 10077098 "Mfg Copy Contract ori"
         UnknownNextStepTxt: Label 'Remove %1 from the request.', Comment = '%1 = parameter name, is-IS=Fjarlægðu %1 úr beiðninni.';
         TooLongErr: Label 'Parameter %1 is longer than %2 characters.', Comment = '%1 = parameter name, %2 = maximum length, is-IS=Færibreyta %1 er lengri en %2 stafir.';
         TooLongNextStepTxt: Label 'Send a shorter value.', Comment = 'is-IS=Sendu styttra gildi.';
+        NotTextNextStepTxt: Label 'Send %1 as a text value.', Comment = '%1 = parameter name, is-IS=Sendu %1 sem textagildi.';
+        FormatHelpLbl: Label 'Send the parameter in the documented type and format, within its maximum length.', Locked = true;
         NotACodeErr: Label 'Parameter %1 must be text of at most %2 characters.', Comment = '%1 = parameter name, %2 = maximum length, is-IS=Færibreyta %1 verður að vera texti sem er í mesta lagi %2 stafir.';
         DateFormatErr: Label 'Parameter startingDate must be a date in the form yyyy-mm-dd.', Comment = 'is-IS=Færibreytan startingDate verður að vera dagsetning á forminu yyyy-mm-dd.';
         GuidFormatErr: Label 'Parameter systemId must be a GUID.', Comment = 'is-IS=Færibreytan systemId verður að vera GUID.';
@@ -357,7 +359,7 @@ codeunit 10077098 "Mfg Copy Contract ori"
     internal procedure Errors(var ErrorEntries: JsonArray)
     begin
         ErrorEntries.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'no and systemId are both missing, or startingDate is missing or blank.', MissingNextStepTxt));
-        ErrorEntries.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'no, systemId, a version code, startingDate or description has the wrong type or is too long.', TooLongNextStepTxt));
+        ErrorEntries.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'no, systemId, a version code, startingDate or description has the wrong type or is too long.', FormatHelpLbl));
         ErrorEntries.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request names a key other than no, systemId, sourceVersionCode, targetVersionCode, startingDate or description.', 'Remove the unknown key.'));
         ErrorEntries.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The header or the source version does not exist.', RecordNextStepTxt));
         ErrorEntries.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'no and systemId name different records, or the source version and the target version are the same code.', ConflictNextStepTxt));
@@ -483,7 +485,7 @@ codeunit 10077098 "Mfg Copy Contract ori"
         Raw: Text;
     begin
         if not TryReadText(Token, Raw) then begin
-            Argument.AddError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotACodeErr, ParameterName, MaxStrLen(Value)), ParameterName, '', CodeExpectedTxt, TooLongNextStepTxt);
+            Argument.AddError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotACodeErr, ParameterName, MaxStrLen(Value)), ParameterName, '', CodeExpectedTxt, StrSubstNo(NotTextNextStepTxt, ParameterName));
             exit(false);
         end;
         Raw := Raw.Trim();
@@ -524,7 +526,7 @@ codeunit 10077098 "Mfg Copy Contract ori"
         Raw: Text;
     begin
         if not TryReadText(Token, Raw) then begin
-            Argument.AddError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotACodeErr, 'description', MaxStrLen(Version.Description)), 'description', '', DescriptionExpectedTxt, TooLongNextStepTxt);
+            Argument.AddError("Bifrost Error Code ori"::InvalidParameterFormat, StrSubstNo(NotACodeErr, 'description', MaxStrLen(Version.Description)), 'description', '', DescriptionExpectedTxt, StrSubstNo(NotTextNextStepTxt, 'description'));
             exit(false);
         end;
         Raw := Raw.Trim();

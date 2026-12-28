@@ -747,6 +747,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = parameter name, %2 = maximum length, is-IS=Færibreyta %1 verður að vera texti sem er í mesta lagi %2 stafir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Copy Contract ori - NamedType NotACodeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 576095305 - NamedType 4289283607" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send %1 as a text value.</source>
+          <target>Sendu %1 sem textagildi.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter name, is-IS=Sendu %1 sem textagildi.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Copy Contract ori - NamedType NotTextNextStepTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 576095305 - NamedType 1902290539" size-unit="char" translate="yes" xml:space="preserve">
           <source>You do not have permission to change this %1.</source>
           <target>Þú hefur ekki heimild til að breyta þessu %1.</target>

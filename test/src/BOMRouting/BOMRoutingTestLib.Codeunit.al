@@ -286,6 +286,68 @@ codeunit 97666 "BOM Routing Test Lib ori"
         end;
     end;
 
+    /// <summary>
+    /// Sends malformed copy requests in the current language and checks the guidance of each one. Issue #85.
+    /// A value that is not text gets text guidance, a value that is too long gets length guidance.
+    /// Every case is followed by a corrected request, which must get past the format check.
+    /// </summary>
+    /// <param name="MessageType">The copy operation.</param>
+    /// <param name="DocumentNo">An existing header, so only the malformed parameter can cause a refusal.</param>
+    procedure AssertCopyFormatGuidance(MessageType: Enum "Message Type ori"; DocumentNo: Code[20])
+    var
+        HeaderPart: Text;
+        ParameterName: Text;
+    begin
+        AssertNotText(MessageType, 'no', '{"no":{"invalidShape":true}');
+        AssertNotText(MessageType, 'no', '{"no":["XMFG8"]');
+        AssertNotText(MessageType, 'no', '{"no":null');
+        AssertTooLong(MessageType, 'no', '{"no":"' + PadStr('XMFG8', 21, 'X') + '"');
+
+        HeaderPart := '{"no":"' + DocumentNo + '","';
+        foreach ParameterName in 'sourceVersionCode,targetVersionCode,description'.Split(',') do
+            AssertNotText(MessageType, ParameterName, HeaderPart + ParameterName + '":{"invalidShape":true}');
+        AssertTooLong(MessageType, 'sourceVersionCode', HeaderPart + 'sourceVersionCode":"' + PadStr('', 21, 'X') + '"');
+        AssertTooLong(MessageType, 'targetVersionCode', HeaderPart + 'targetVersionCode":"' + PadStr('', 21, 'X') + '"');
+        AssertTooLong(MessageType, 'description', HeaderPart + 'description":"' + PadStr('', 101, 'X') + '"');
+
+        // Accepted input is unchanged: 20 characters fit, and a JSON number is read as text
+        AssertPassesFormatCheck(MessageType, '"' + PadStr('XMFG8', 20, 'X') + '"');
+        AssertPassesFormatCheck(MessageType, '88888888');
+    end;
+
+    local procedure AssertNotText(MessageType: Enum "Message Type ori"; ParameterName: Text; RequestStart: Text)
+    var
+        ResponseJson: JsonObject;
+    begin
+        ResponseJson := InvokeText(MessageType, RequestStart);
+        AssertRefusal(ResponseJson, 'InvalidParameterFormat', ParameterName);
+        Assert.AreEqual(ExpectedText('Send ' + ParameterName + ' as a text value.', 'Sendu ' + ParameterName + ' sem textagildi.'), GetText(ResponseJson, 'nextStep'), 'nextStep for ' + RequestStart);
+        AssertPassesFormatCheck(MessageType, '"XMFG8MISSING"');
+    end;
+
+    local procedure AssertTooLong(MessageType: Enum "Message Type ori"; ParameterName: Text; RequestStart: Text)
+    var
+        ResponseJson: JsonObject;
+    begin
+        ResponseJson := InvokeText(MessageType, RequestStart);
+        AssertRefusal(ResponseJson, 'InvalidParameterFormat', ParameterName);
+        Assert.AreEqual(ExpectedText('Send a shorter value.', 'Sendu styttra gildi.'), GetText(ResponseJson, 'nextStep'), 'nextStep for ' + RequestStart);
+        AssertPassesFormatCheck(MessageType, '"XMFG8MISSING"');
+    end;
+
+    local procedure AssertPassesFormatCheck(MessageType: Enum "Message Type ori"; NoValue: Text)
+    begin
+        AssertRefusal(InvokeText(MessageType, '{"no":' + NoValue), 'RecordNotFound', ExpectedText('not found', 'fannst ekki'));
+    end;
+
+    local procedure InvokeText(MessageType: Enum "Message Type ori"; RequestStart: Text): JsonObject
+    var
+        RequestJson: JsonObject;
+    begin
+        Assert.IsTrue(RequestJson.ReadFrom(RequestStart + ',"startingDate":"2020-01-01"}'), 'The request must be JSON: ' + RequestStart);
+        exit(Invoke(MessageType, RequestJson, false));
+    end;
+
     /// <summary>Reads a text property. Fails when it is missing.</summary>
     procedure GetText(ResponseJson: JsonObject; PropertyName: Text): Text
     var
