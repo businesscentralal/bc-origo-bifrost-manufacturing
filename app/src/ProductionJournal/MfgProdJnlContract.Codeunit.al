@@ -72,6 +72,8 @@ codeunit 10077071 "Mfg ProdJnl Contract ori"
                     Fields.Add(Contract.ResponseField('linesToPost', 'integer', 'Non-empty journal lines.'));
                     Fields.Add(Contract.ResponseField('rollback', 'boolean', 'Always true: nothing was posted.'));
                     Fields.Add(Contract.ResponseField('preview', 'array', 'Entries per table.'));
+                    Fields.Add(Contract.ResponseField('glEntryCount', 'integer', 'G/L entries that Post would create.'));
+                    Fields.Add(Contract.ResponseField('summary', 'string', 'One sentence with the number of lines, the order and the entries.'));
                 end;
             2:
                 begin
@@ -103,8 +105,10 @@ codeunit 10077071 "Mfg ProdJnl Contract ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'An undeclared key was supplied.', 'Remove the unknown key.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MultipleErrors, 'Several request problems were collected, with the line index; nothing was changed.', 'Correct every error entry before retrying.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the journal or the posting, for example a blocked item or work center; nothing was posted and no journal line remains.', 'Correct the item, work center, quantity or period named in the returned BC text.'));
-        if Kind <> 2 then
+        if Kind <> 2 then begin
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller cannot read production orders with their lines, components and routing lines, or cannot edit item journal lines; nothing was changed.', 'Ask an administrator for read access to production orders with their lines, components and routing lines, and for edit access to item journal lines.'));
             exit;
+        end;
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationRequired, 'The call cannot be undone and expectedCount was not sent; nothing was posted.', 'Send the same request again with expectedCount from the refusal.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationMismatch, 'expectedCount differs from the number of journal lines; nothing was posted.', 'Preview the posting and send the current count.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller does not hold the BIFROST MfgPost ori permission set.', 'Ask an administrator to assign BIFROST MfgPost ori.'));

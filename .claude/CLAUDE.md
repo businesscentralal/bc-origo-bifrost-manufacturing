@@ -144,6 +144,8 @@ Allocated ids (record every new id here):
 | 97682 | codeunit (test) | Prod Order Resched Tests ori |
 | 97683 | codeunit (test library) | Mfg Schedule Test Lib ori |
 | 97690 | codeunit (test) | Mfg 49 Tests ori |
+| 97695 | permissionset (test) | Mfg OrdRead Tst ori |
+| 97696 | permissionset (test) | Mfg JnlWrite Tst ori |
 | 10077039 | enumextension | Mfg ProdOrder MsgType ori |
 | 10077040 | codeunit | Mfg ProdOrder Contract ori |
 | 10077041 | codeunit | Prod Order Create Impl ori |

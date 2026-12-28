@@ -238,6 +238,7 @@ codeunit 10077106 "Mfg Exchange Contract ori"
         Fields: JsonArray;
     begin
         Chapter.Add('status', 'Success');
+        Fields.Add(ContractMgt.ResponseField('status', 'string', 'Success.'));
         Fields.Add(ContractMgt.ResponseField('newVersions', 'array', 'Created versions: productionBomNo, versionCode, status (New or Certified) and startingDate.'));
         Fields.Add(ContractMgt.ResponseField('changedLines', 'array', 'Replacement lines on new versions: productionBomNo, versionCode, lineNo, fromNo, toNo and quantityPer.'));
         Fields.Add(ContractMgt.ResponseField('skipped', 'array', 'Matching lines in closed or inactive sources: productionBomNo, versionCode, lineNo and reason.'));

@@ -29,6 +29,7 @@ codeunit 97648 "Prod Jnl Gap Tests ori"
         StatusLib: Codeunit "Mfg Status Test Lib ori";
         Assert: Codeunit "Library Assert";
         LowerPermissions: Codeunit "Library - Lower Permissions";
+        EntryCountsTok: Label 'item %1, value %2, capacity %3, G/L %4', Locked = true;
         SavedAutomaticCostPosting: Boolean;
         SavedExpectedCostPosting: Boolean;
         InventoryCostPostingSaved: Boolean;
@@ -228,6 +229,84 @@ codeunit 97648 "Prod Jnl Gap Tests ori"
     end;
 
     [Test]
+    procedure Scenario_Issue86_Get_WithoutOrderRead_IsDenied()
+    begin
+        AssertNativeRefusal("Message Type ori"::"Manufacturing.ProductionJournal.Get", true);
+    end;
+
+    [Test]
+    procedure Scenario_Issue86_Get_WithoutJournalWrite_IsDenied()
+    begin
+        AssertNativeRefusal("Message Type ori"::"Manufacturing.ProductionJournal.Get", false);
+    end;
+
+    [Test]
+    procedure Scenario_Issue86_PreviewPost_WithoutOrderRead_IsDenied()
+    begin
+        AssertNativeRefusal("Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost", true);
+    end;
+
+    [Test]
+    procedure Scenario_Issue86_PreviewPost_WithoutJournalWrite_IsDenied()
+    begin
+        AssertNativeRefusal("Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost", false);
+    end;
+
+    [Test]
+    procedure Scenario_Issue86_WithoutNativeRights_UnknownKeyIsAnsweredFirst()
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+        Extra: JsonObject;
+        GetResponse: JsonObject;
+        PreviewResponse: JsonObject;
+    begin
+        Lib.PrepareReleased(Item, Order);
+        Commit();
+        Extra.Add('unknownKey', 1);
+        SetReducedCaller(false, false);
+        GetResponse := Lib.Call("Message Type ori"::"Manufacturing.ProductionJournal.Get", Order, Extra, 1033);
+        PreviewResponse := Lib.Call("Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost", Order, Extra, 1033);
+        LowerPermissions.SetOutsideO365Scope();
+
+        Assert.IsTrue(StatusLib.ResponseContains(GetResponse, 'UnknownParameter'), 'Get answers the unknown key.');
+        Assert.IsFalse(StatusLib.ResponseContains(GetResponse, 'PermissionDenied'), 'Get answers the key before the rights.');
+        Assert.IsTrue(StatusLib.ResponseContains(PreviewResponse, 'UnknownParameter'), 'PreviewPost answers the unknown key.');
+        Assert.IsFalse(StatusLib.ResponseContains(PreviewResponse, 'PermissionDenied'), 'PreviewPost answers the key before the rights.');
+        Lib.Cleanup(Item."No.");
+    end;
+
+    [Test]
+    procedure Scenario_Issue86_Post_WithoutJournalWrite_KeepsBusinessCentralError()
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+        ItemJournalLine: Record "Item Journal Line";
+        Extra: JsonObject;
+        Response: JsonObject;
+        CanWriteJournal: Boolean;
+        ResponseText: Text;
+        Before: Text;
+    begin
+        Lib.PrepareReleased(Item, Order);
+        StatusLib.SetConfirmRequired(false);
+        Commit();
+        Before := OrderSnapshot(Order);
+        SetReducedCaller(true, false);
+        LowerPermissions.AddPermissionSet('BIFROST Full ori');
+        LowerPermissions.AddPermissionSet('BIFROST MfgPost ori');
+        CanWriteJournal := ItemJournalLine.WritePermission();
+        Response := Lib.Call("Message Type ori"::"Manufacturing.ProductionJournal.Post", Order, Extra, 1033);
+        LowerPermissions.SetOutsideO365Scope();
+
+        Assert.IsFalse(CanWriteJournal, 'The caller cannot edit item journal lines.');
+        Response.WriteTo(ResponseText);
+        Assert.AreEqual('BusinessCentralError', Data.TextValue(Response, 'code'), 'Post keeps its answer: ' + ResponseText);
+        Assert.AreEqual(Before, OrderSnapshot(Order), 'The refused Post changed nothing.');
+        Lib.Cleanup(Item."No.");
+    end;
+
+    [Test]
     procedure Scenario_AC18_Refusals_AnswerInIcelandic_PerType()
     var
         Item: Record Item;
@@ -243,6 +322,150 @@ codeunit 97648 "Prod Jnl Gap Tests ori"
         Data.AssertRefusal(Response, 'PreconditionFailed');
         Assert.IsTrue(StatusLib.ResponseContains(Response, 'Framleiðslubók er aðeins til fyrir útgefna pöntun.'), 'Post Icelandic refusal text.');
         Lib.Cleanup(Item."No.");
+    end;
+
+    local procedure AssertNativeRefusal(MessageType: Enum "Message Type ori"; OrderReadMissing: Boolean)
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+        CleanedOrder: Record "Production Order";
+        LogReader: Codeunit "Mfg Reopen Fixture ori";
+        Response: JsonObject;
+        ControlResponse: JsonObject;
+        MessageId: Guid;
+        CanReadOrders: Boolean;
+        CanWriteJournal: Boolean;
+        LanguageId: Integer;
+        Languages: List of [Integer];
+        ErrorTexts: List of [Text];
+        NextSteps: List of [Text];
+        Before: Text;
+    begin
+        Lib.PrepareReleased(Item, Order);
+        Commit();
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach LanguageId in Languages do begin
+            Clear(MessageId);
+            Before := OrderSnapshot(Order);
+            // Only one native right is missing, so the refusal has exactly one possible cause.
+            SetReducedCaller(not OrderReadMissing, OrderReadMissing);
+            ReadNativeRights(CanReadOrders, CanWriteJournal);
+            Response := Data.Invoke(MessageType, StatusLib.IdRequest(Order), LanguageId, false, MessageId);
+            LowerPermissions.SetOutsideO365Scope();
+
+            Assert.AreEqual(not OrderReadMissing, CanReadOrders, 'Read access to production orders before the call.');
+            Assert.AreEqual(OrderReadMissing, CanWriteJournal, 'Edit access to item journal lines before the call.');
+            Data.AssertRefusal(Response, 'PermissionDenied');
+            AssertNoJournalData(Response, Order, Item);
+            LogReader.AssertLoggedError(MessageId, 'PermissionDenied');
+            Assert.AreEqual(Before, OrderSnapshot(Order), 'The refused call changed nothing.');
+            ErrorTexts.Add(Data.TextValue(Response, 'error'));
+            NextSteps.Add(Data.TextValue(Response, 'nextStep'));
+            Assert.IsFalse(StatusLib.ResponseContains(Response, 'BIFROST MfgPost ori'), 'The posting set is not the missing right.');
+
+            SetReducedCaller(true, true);
+            ReadNativeRights(CanReadOrders, CanWriteJournal);
+            ControlResponse := Data.Invoke(MessageType, StatusLib.IdRequest(Order), LanguageId, false);
+            LowerPermissions.SetOutsideO365Scope();
+            Assert.IsTrue(CanReadOrders and CanWriteJournal, 'The control has both native rights.');
+            Assert.IsFalse(StatusLib.ResponseContains(ControlResponse, 'PermissionDenied'), 'The added right ends the refusal.');
+        end;
+        Assert.AreNotEqual(ErrorTexts.Get(1), ErrorTexts.Get(2), 'The error text is translated.');
+        Assert.AreNotEqual(NextSteps.Get(1), NextSteps.Get(2), 'The nextStep is translated.');
+        Assert.IsTrue(NextSteps.Get(1).Contains('administrator'), 'The English nextStep names who can help.');
+        Assert.IsTrue(NextSteps.Get(2).Contains('stjórnanda'), 'The Icelandic nextStep names who can help.');
+        Lib.Cleanup(Item."No.");
+        CleanedOrder.SetRange("No.", Order."No.");
+        Assert.RecordIsEmpty(CleanedOrder);
+    end;
+
+    local procedure SetReducedCaller(WithOrderRead: Boolean; WithJournalWrite: Boolean)
+    begin
+        LowerPermissions.SetExactPermissionSet('BIFROST Read ori');
+        LowerPermissions.AddPermissionSet('Mfg NoPost Tst ori');
+        if WithOrderRead then
+            LowerPermissions.AddPermissionSet('Mfg OrdRead Tst ori');
+        if WithJournalWrite then
+            LowerPermissions.AddPermissionSet('Mfg JnlWrite Tst ori');
+    end;
+
+    local procedure ReadNativeRights(var CanReadOrders: Boolean; var CanWriteJournal: Boolean)
+    var
+        Order: Record "Production Order";
+        OrderLine: Record "Prod. Order Line";
+        Component: Record "Prod. Order Component";
+        RoutingLine: Record "Prod. Order Routing Line";
+        ItemJournalLine: Record "Item Journal Line";
+    begin
+        CanReadOrders := Order.ReadPermission() and OrderLine.ReadPermission() and Component.ReadPermission() and RoutingLine.ReadPermission();
+        CanWriteJournal := ItemJournalLine.WritePermission();
+    end;
+
+    local procedure AssertNoJournalData(Response: JsonObject; Order: Record "Production Order"; Item: Record Item)
+    var
+        KeyName: Text;
+        KeyNames: List of [Text];
+    begin
+        KeyNames.AddRange('no', 'itemNo', 'outputLines', 'consumptionLines', 'proposedLines', 'preview', 'entryCount', 'glEntryCount');
+        foreach KeyName in KeyNames do
+            Assert.IsFalse(StatusLib.ResponseContains(Response, '"' + KeyName + '"'), 'The refusal must not return ' + KeyName + '.');
+        Assert.IsFalse(StatusLib.ResponseContains(Response, Order."No."), 'The refusal must not return the order number.');
+        Assert.IsFalse(StatusLib.ResponseContains(Response, Item."No."), 'The refusal must not return the item number.');
+    end;
+
+    local procedure OrderSnapshot(Order: Record "Production Order"): Text
+    var
+        OrderHeader: Record "Production Order";
+        OrderLine: Record "Prod. Order Line";
+        Component: Record "Prod. Order Component";
+        RoutingLine: Record "Prod. Order Routing Line";
+        ItemJournalLine: Record "Item Journal Line";
+        ItemEntry: Record "Item Ledger Entry";
+        ValueEntry: Record "Value Entry";
+        CapacityEntry: Record "Capacity Ledger Entry";
+        GLEntry: Record "G/L Entry";
+        Snapshot: TextBuilder;
+    begin
+        OrderHeader.SetRange("No.", Order."No.");
+        AddRows(OrderHeader, Snapshot);
+        OrderLine.SetRange("Prod. Order No.", Order."No.");
+        AddRows(OrderLine, Snapshot);
+        Component.SetRange("Prod. Order No.", Order."No.");
+        AddRows(Component, Snapshot);
+        RoutingLine.SetRange("Prod. Order No.", Order."No.");
+        AddRows(RoutingLine, Snapshot);
+        ItemJournalLine.SetRange("Order Type", ItemJournalLine."Order Type"::Production);
+        ItemJournalLine.SetRange("Order No.", Order."No.");
+        AddRows(ItemJournalLine, Snapshot);
+        ItemEntry.SetRange("Order Type", ItemEntry."Order Type"::Production);
+        ItemEntry.SetRange("Order No.", Order."No.");
+        ValueEntry.SetRange("Order Type", ValueEntry."Order Type"::Production);
+        ValueEntry.SetRange("Order No.", Order."No.");
+        CapacityEntry.SetRange("Order Type", CapacityEntry."Order Type"::Production);
+        CapacityEntry.SetRange("Order No.", Order."No.");
+        GLEntry.SetRange("Document No.", Order."No.");
+        Snapshot.AppendLine(StrSubstNo(EntryCountsTok, ItemEntry.Count(), ValueEntry.Count(), CapacityEntry.Count(), GLEntry.Count()));
+        exit(Snapshot.ToText());
+    end;
+
+    local procedure AddRows(RecordVariant: Variant; var Snapshot: TextBuilder)
+    var
+        Rows: RecordRef;
+        Field: FieldRef;
+        Index: Integer;
+    begin
+        Rows.GetTable(RecordVariant);
+        Snapshot.AppendLine(Rows.Name());
+        if Rows.FindSet() then
+            repeat
+                for Index := 1 to Rows.FieldCount() do begin
+                    Field := Rows.FieldIndex(Index);
+                    if (Field.Class() = FieldClass::Normal) and not (Field.Type() in [FieldType::Blob, FieldType::Media, FieldType::MediaSet]) then
+                        Snapshot.Append(Format(Field.Value(), 0, 9) + '|');
+                end;
+                Snapshot.AppendLine();
+            until Rows.Next() = 0;
     end;
 
     local procedure AssertParity(Order: Record "Production Order"; Method: Enum "Flushing Method"; WithRoutingLink: Boolean)

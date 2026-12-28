@@ -1,5 +1,6 @@
 namespace Origo.Bifrost.Manufacturing;
 
+using Microsoft.Inventory.Journal;
 using Microsoft.Manufacturing.Document;
 using Microsoft.Manufacturing.Setup;
 using Origo.Bifrost;
@@ -35,6 +36,8 @@ codeunit 10077080 "Prod Jnl Request ori"
         MissingLbl: Label '%1 is required.', Comment = '%1 = parameter, is-IS=%1 er áskilið.';
         UnknownLbl: Label 'Unknown parameter %1.', Comment = '%1 = parameter, is-IS=Óþekkt færibreyta %1.';
         UnknownNextLbl: Label 'Remove the unknown parameter and use the documented parameters.', Comment = 'is-IS=Fjarlægðu óþekktu færibreytuna og notaðu skjalfestar færibreytur.';
+        DeniedLbl: Label 'You need permission to read production orders and to edit item journal lines. Nothing was changed.', Comment = 'is-IS=Þú þarft heimild til að lesa framleiðslupantanir og breyta birgðabókarlínum. Engu var breytt.';
+        DeniedNextLbl: Label 'Ask an administrator for read access to production orders with their lines, components and routing lines, and for edit access to item journal lines.', Comment = 'is-IS=Biddu stjórnanda um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.';
 
     /// <summary>Validates the request and stores it for the boundary. Mode: 0 Get, 1 PreviewPost, 2 Post. Returns false after a response.</summary>
     internal procedure Read(var Argument: Record "Message Argument ori"; Mode: Integer; var ProductionOrder: Record "Production Order"): Boolean
@@ -63,6 +66,12 @@ codeunit 10077080 "Prod Jnl Request ori"
         if Mode = 2 then
             Allowed += '|expectedCount';
         Reader.CheckKeys(Allowed, Request, Argument);
+        // Post keeps its own permission rules; only the two read types answer missing native rights here.
+        if (Mode < 2) and not HasNativeAccess() then begin
+            if not Reader.RespondIfErrors(Argument) then
+                Argument.RespondWithError("Bifrost Error Code ori"::PermissionDenied, DeniedLbl, '', '', '', DeniedNextLbl);
+            exit(false);
+        end;
         if not FinishCheck.FindOrder(Argument, ProductionOrder) then
             exit(false);
         if ProductionOrder.Status <> ProductionOrder.Status::Released then begin
@@ -118,6 +127,22 @@ codeunit 10077080 "Prod Jnl Request ori"
         if Request.Contains('lines') then
             Events.SetLines(Checked);
         exit(true);
+    end;
+
+    local procedure HasNativeAccess(): Boolean
+    var
+        ProductionOrder: Record "Production Order";
+        ProdOrderLine: Record "Prod. Order Line";
+        Component: Record "Prod. Order Component";
+        RoutingLine: Record "Prod. Order Routing Line";
+        ItemJournalLine: Record "Item Journal Line";
+    begin
+        exit(
+            ProductionOrder.ReadPermission() and
+            ProdOrderLine.ReadPermission() and
+            Component.ReadPermission() and
+            RoutingLine.ReadPermission() and
+            ItemJournalLine.WritePermission());
     end;
 
     local procedure ReadInclude(Token: JsonToken; var IncludeOutput: Boolean; var IncludeConsumption: Boolean; var Argument: Record "Message Argument ori")
