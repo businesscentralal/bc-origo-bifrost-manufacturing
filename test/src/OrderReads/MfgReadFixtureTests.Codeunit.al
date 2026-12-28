@@ -14,6 +14,26 @@ codeunit 97634 "Mfg Read Fixture Tests ori"
     TestPermissions = Disabled;
 
     [Test]
+    procedure MCPFixture_CleanupKeepsUnrelatedRegisters()
+    var
+        Fixture: Record "Mfg Read MCP Fixture ori";
+        Registers: Codeunit "Mfg Register Test Lib ori";
+    begin
+        // Story #98, AC2 and AC3
+        Registers.EnableAutomaticCostPosting();
+        Fixture.Code := 'X26MCPT';
+        Fixture.Insert(true);
+        Fixture.Stage := 1;
+        Fixture.Modify(true);
+        Fixture.Stage := 2;
+        Fixture.Modify(true);
+        Registers.PlantUnrelatedRegisters('X26MCPT');
+        Registers.AssertOwnsGLRegister();
+        Fixture.Delete(true);
+        Registers.AssertOnlyOwnRegistersRemoved();
+    end;
+
+    [Test]
     procedure MCPFixture_PostsFinishesAndCleans()
     var
         Fixture: Record "Mfg Read MCP Fixture ori";

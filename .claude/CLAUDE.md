@@ -53,6 +53,8 @@ Allocated ids (record every new id here):
 | 97689 | codeunit (test MCP fixture) | Mfg Planning MCP Tests ori |
 | 97691 | codeunit (raw test fixture) | Mfg Planning RawData ori |
 | 97692 | table (raw fixture ownership) | Mfg Planning Owned ori |
+| 97693 | codeunit (test library) | Mfg Test Register Cleanup ori |
+| 97694 | codeunit (test library) | Mfg Register Test Lib ori |
 | 10077107 | enumextension | Mfg Reverse MsgType ori |
 | 10077108 | codeunit | Mfg Output Reverse ori |
 | 10077109 | codeunit | Mfg Consumption Reverse ori |

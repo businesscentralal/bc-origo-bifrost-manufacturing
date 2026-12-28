@@ -27,6 +27,20 @@ codeunit 97674 "Mfg Capacity Post Tests ori"
         RuleTok: Label 'This message type posts only lines linked to a Released production order, stop-time-only lines included.', Locked = true;
 
     [Test]
+    procedure CleanupKeepsUnrelatedRegisters()
+    var
+        Registers: Codeunit "Mfg Register Test Lib ori";
+    begin
+        // Story #98, AC4: the capacity fixture cleanup owns registers by their capacity entries.
+        Fixture.Seed(PrefixTok, false);
+        Registers.EnableAutomaticCostPosting();
+        Success(Invoke(Request(LinkedLine(false)), 1033));
+        Registers.PlantUnrelatedRegisters(PrefixTok);
+        Fixture.Cleanup(PrefixTok);
+        Registers.AssertOnlyOwnRegistersRemoved();
+    end;
+
+    [Test]
     procedure AC02_UnlinkedFallbackBothCentersAndLanguages()
     begin
         // Ruling 7912908731 point 6: native unlinked refusal occurred twice; no third posting attempt.
