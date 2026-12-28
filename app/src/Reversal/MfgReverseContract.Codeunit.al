@@ -51,7 +51,7 @@ codeunit 10077112 "Mfg Reverse Contract ori"
         Fields.Add(Contract.ResponseField('status', 'string', 'Success. Refusals use the standard Error envelope.'));
         Fields.Add(Contract.ResponseField('prodOrderNo', 'string', 'Released production order number.'));
         Fields.Add(Contract.ResponseField('reversed', 'array', 'Each {originalEntryNo, newEntryNo, quantity, itemNo, lotNo, serialNo}. Quantity is the posted correction in the base unit.'));
-        Fields.Add(Contract.ResponseField('capacityEntriesReversed', 'array', 'Each {originalEntryNo, newEntryNo, quantity, operationNo}, including last-operation capacity corrected with output.'));
+        Fields.Add(Contract.ResponseField('capacityEntriesReversed', 'array', 'Each {originalEntryNo, newEntryNo, quantity, operationNo}, including last-operation capacity corrected with output. quantity is the capacity time (capacity ledger entry Quantity), not the output quantity, so it is 0 when no time was posted. originalEntryNo is 0 when Business Central could not identify the original capacity entry; the two capacity entries are then not marked Reversed.'));
         Fields.Add(Contract.ResponseField('remainingOutput', 'array', 'Each {lineNo, remainingQuantity} in the order line unit.'));
         Fields.Add(Contract.ResponseField('remainingConsumption', 'array', 'Each {orderLineNo, componentLineNo, itemNo, remainingQuantity} in the component unit.'));
         Response.Add('contentType', 'text/json');
