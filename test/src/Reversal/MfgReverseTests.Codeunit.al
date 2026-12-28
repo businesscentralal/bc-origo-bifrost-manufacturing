@@ -47,6 +47,7 @@ codeunit 97653 "Mfg Reverse Tests ori"
         OriginalQuantity: Decimal;
         OriginalDate: Date;
         OriginalDimensions: Integer;
+        OriginalCapacityNo: Integer;
         Raw: Text;
     begin
         Lib.Seed('X25REV', false, Order);
@@ -57,6 +58,7 @@ codeunit 97653 "Mfg Reverse Tests ori"
         OriginalDate := Entry."Posting Date";
         OriginalDimensions := Entry."Dimension Set ID";
         Assert.AreEqual(10, OriginalQuantity, 'Fixture posted output ten.');
+        OriginalCapacityNo := LastCapacityNo(Order);
         Request := Lib.Request(Order, OriginalNo);
         Response := Data.Invoke("Message Type ori"::"Manufacturing.Output.Reverse", Request, LanguageId, false);
         Response.WriteTo(Raw);
@@ -74,9 +76,96 @@ codeunit 97653 "Mfg Reverse Tests ori"
         Capacity.SetRange("Order No.", Order."No.");
         Capacity.SetRange(Reversed, true);
         Assert.AreEqual(2, Capacity.Count(), 'Original and correcting last-operation capacity are linked as reversed.');
+        AssertLinkedPair(Response, Order, OriginalCapacityNo);
         Refusal("Message Type ori"::"Manufacturing.Output.Reverse", Request, 'PreconditionFailed', LanguageId);
         Lib.Cleanup('X25REV');
         Commit();
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmNative,MessageNative')]
+    procedure Issue89_StaleItemRegisterLeavesCapacityUnlinked_1033()
+    begin
+        StaleRegisterLifecycle(1033);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmNative,MessageNative')]
+    procedure Issue89_StaleItemRegisterLeavesCapacityUnlinked_1039()
+    begin
+        StaleRegisterLifecycle(1039);
+    end;
+
+    local procedure StaleRegisterLifecycle(LanguageId: Integer)
+    var
+        Order: Record "Production Order";
+        Capacity: Record "Capacity Ledger Entry";
+        Register: Record "Item Register";
+        Response: JsonObject;
+        Row: JsonObject;
+        OriginalNo: Integer;
+        OriginalCapacityNo: Integer;
+        Raw: Text;
+    begin
+        Lib.Seed('X25REV', false, Order);
+        Lib.PostOrder(Order);
+        OriginalNo := Lib.Original(Order, "Item Ledger Entry Type"::Output);
+        OriginalCapacityNo := LastCapacityNo(Order);
+        // A register left over deleted entries: it covers the reused entry number, holds no capacity and sorts first.
+        Register."No." := -1;
+        Register."From Entry No." := OriginalNo;
+        Register."To Entry No." := OriginalNo;
+        Register.Insert();
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.Output.Reverse", Lib.Request(Order, OriginalNo), LanguageId, false);
+        Response.WriteTo(Raw);
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), Raw);
+        Row := CapacityRow(Response);
+        Assert.AreEqual(0, Data.NumberValue(Row, 'originalEntryNo'), 'Business Central could not identify the original capacity entry.');
+        Capacity.Get(Data.NumberValue(Row, 'newEntryNo'));
+        Assert.IsFalse(Capacity.Reversed, 'Correcting capacity is not marked Reversed.');
+        Assert.AreEqual(0, Capacity."Reversed Entry No.", 'The app writes no link itself.');
+        Capacity.Get(OriginalCapacityNo);
+        Assert.IsFalse(Capacity.Reversed, 'Original capacity is not marked Reversed.');
+        Register.Delete();
+        Lib.Cleanup('X25REV');
+        Commit();
+    end;
+
+    local procedure LastCapacityNo(Order: Record "Production Order"): Integer
+    var
+        Capacity: Record "Capacity Ledger Entry";
+    begin
+        Capacity.SetRange("Order No.", Order."No.");
+        Capacity.FindLast();
+        exit(Capacity."Entry No.");
+    end;
+
+    local procedure CapacityRow(Response: JsonObject): JsonObject
+    var
+        Token: JsonToken;
+        Row: JsonToken;
+    begin
+        Response.Get('capacityEntriesReversed', Token);
+        Assert.AreEqual(1, Token.AsArray().Count(), 'One last-operation capacity correction.');
+        Token.AsArray().Get(0, Row);
+        exit(Row.AsObject());
+    end;
+
+    local procedure AssertLinkedPair(Response: JsonObject; Order: Record "Production Order"; OriginalCapacityNo: Integer)
+    var
+        Capacity: Record "Capacity Ledger Entry";
+        Row: JsonObject;
+        NewNo: Integer;
+    begin
+        Row := CapacityRow(Response);
+        NewNo := Data.NumberValue(Row, 'newEntryNo');
+        Assert.AreEqual(OriginalCapacityNo, Data.NumberValue(Row, 'originalEntryNo'), 'The answer names the original capacity entry.');
+        Assert.AreEqual(LastCapacityNo(Order), NewNo, 'The answer names the correcting capacity entry.');
+        Assert.AreEqual('10', Data.TextValue(Row, 'operationNo'), 'Last operation.');
+        Capacity.Get(NewNo);
+        Assert.AreEqual(OriginalCapacityNo, Capacity."Reversed Entry No.", 'The correction points to the original.');
+        Capacity.Get(OriginalCapacityNo);
+        Assert.AreEqual(NewNo, Capacity."Reversed by Entry No.", 'The original points to the correction.');
     end;
 
     [Test]
@@ -443,6 +532,8 @@ codeunit 97653 "Mfg Reverse Tests ori"
             Assert.IsTrue(Contracts.GetContract(Type, ContractJson), 'Public Icelandic-session contract validates.');
             ContractJson.WriteTo(Icelandic);
             Assert.AreEqual(English, Icelandic, 'All chapter text stays English.');
+            Assert.IsTrue(English.Contains('quantity is the capacity time'), 'Help states what capacity quantity measures.');
+            Assert.IsTrue(English.Contains('originalEntryNo is 0 when Business Central could not identify the original capacity entry'), 'Help explains an unlinked correction.');
         end;
         GlobalLanguage(SavedLanguage);
     end;
