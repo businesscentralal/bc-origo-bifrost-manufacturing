@@ -82,6 +82,28 @@ codeunit 97649 "Mfg WhereUsed Tests ori"
         AssertMultiLevelHelp(1039);
     end;
 
+    /// <summary>Issue 90: the help lists every key of a successful where-used answer.</summary>
+    [Test]
+    procedure Issue90_HelpListsEveryAnswerKey()
+    var
+        Data: Codeunit "Mfg Test Data ori";
+        LanguageId: Integer;
+        Languages: List of [Integer];
+        PreviousLanguage: Integer;
+    begin
+        Fixture.Cleanup('X29TEST');
+        Fixture.Seed('X29TEST');
+        PreviousLanguage := GlobalLanguage();
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach LanguageId in Languages do begin
+            GlobalLanguage(LanguageId);
+            Data.AssertHelpListsAnswerKeys('Manufacturing.WhereUsed.Get', Invoke(ItemRequest('X29TESTLEAF')), LanguageId);
+        end;
+        GlobalLanguage(PreviousLanguage);
+        Fixture.Cleanup('X29TEST');
+    end;
+
     /// <summary>Checks production BOM input and successful empty usage.</summary>
     [Test]
     procedure AC01_ProductionBomSourceAndUnusedItem()

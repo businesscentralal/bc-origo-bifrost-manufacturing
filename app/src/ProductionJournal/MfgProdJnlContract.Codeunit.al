@@ -72,6 +72,8 @@ codeunit 10077071 "Mfg ProdJnl Contract ori"
                     Fields.Add(Contract.ResponseField('linesToPost', 'integer', 'Non-empty journal lines.'));
                     Fields.Add(Contract.ResponseField('rollback', 'boolean', 'Always true: nothing was posted.'));
                     Fields.Add(Contract.ResponseField('preview', 'array', 'Entries per table.'));
+                    Fields.Add(Contract.ResponseField('glEntryCount', 'integer', 'G/L entries that Post would create.'));
+                    Fields.Add(Contract.ResponseField('summary', 'string', 'One sentence with the number of lines, the order and the entries.'));
                 end;
             2:
                 begin
