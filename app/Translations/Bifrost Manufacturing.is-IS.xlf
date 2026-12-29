@@ -33,11 +33,47 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Manufacturing.ProductionBOM.SetStatus</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType BomHintLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2938288336 - NamedType 1537389573" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the Production BOM page in Business Central and set Status to Closed there.</source>
+          <target>Opnaðu síðu framleiðsluefnislistans í Business Central og lokaðu honum þar í reitnum Staða.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu síðu framleiðsluefnislistans í Business Central og lokaðu honum þar í reitnum Staða.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType CloseBomNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938288336 - NamedType 643905737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A production BOM can only be closed on its page in Business Central. Nothing was changed.</source>
+          <target>Aðeins er hægt að loka framleiðsluefnislista á síðu hans í Business Central. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðeins er hægt að loka framleiðsluefnislista á síðu hans í Business Central. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType ClosedBomErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938288336 - NamedType 3444623621" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A routing can only be closed on its page in Business Central. Nothing was changed.</source>
+          <target>Aðeins er hægt að loka vinnsluleið á síðu hennar í Business Central. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðeins er hægt að loka vinnsluleið á síðu hennar í Business Central. Engu var breytt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType ClosedRoutingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938288336 - NamedType 2562949369" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the Routing page in Business Central and set Status to Closed there.</source>
+          <target>Opnaðu síðu vinnsluleiðarinnar í Business Central og lokaðu henni þar í reitnum Staða.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu síðu vinnsluleiðarinnar í Business Central og lokaðu henni þar í reitnum Staða.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType CloseRoutingNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938288336 - NamedType 778551391" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New, Under Development or Certified</source>
+          <target>New, Under Development eða Certified</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=New, Under Development eða Certified</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType HeaderStatusExpectedTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2938288336 - NamedType 1360124967" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Manufacturing.Routing.SetStatus</source>
           <target>Notaðu Manufacturing.Routing.SetStatus</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Manufacturing.Routing.SetStatus</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType RoutingHintLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938288336 - NamedType 1910414138" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bifrost Manufacturing: Data.Records.Set also writes Status on production BOMs and routings and on their versions, and Business Central runs its certification checks. The header of a production BOM or routing cannot be closed this way; close it on its page in Business Central. Status, Reopened and Finished Date on production orders stay closed.</source>
+          <target>Bifröst - framleiðsla: Data.Records.Set skrifar einnig stöðu framleiðsluefnislista og vinnsluleiða og útgáfna þeirra, og Business Central keyrir staðfestingarathuganir sínar. Ekki er hægt að loka haus framleiðsluefnislista eða vinnsluleiðar með þessum hætti; lokaðu honum á síðu hans í Business Central. Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - framleiðsla: Data.Records.Set skrifar einnig stöðu framleiðsluefnislista og vinnsluleiða og útgáfna þeirra, og Business Central keyrir staðfestingarathuganir sínar. Ekki er hægt að loka haus framleiðsluefnislista eða vinnsluleiðar með þessum hætti; lokaðu honum á síðu hans í Business Central. Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType SetupModeScopeTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2336169679 - NamedType 1783714648" size-unit="char" translate="yes" xml:space="preserve">
           <source>Capacity unit of measure</source>

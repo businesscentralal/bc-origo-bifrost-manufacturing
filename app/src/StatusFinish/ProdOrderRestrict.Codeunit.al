@@ -7,6 +7,7 @@ using Origo.Bifrost;
 /// Refuses a generic Data.Records.Set of Status, Finished Date or Reopened on a production order.
 /// Those fields only change through the standard status management in the dedicated types.
 /// Other production order fields stay writable.
+/// Setup mode does not open the three fields (#97): a status change moves the order between states and posts.
 /// </summary>
 codeunit 10077062 "Prod Order Restrict ori"
 {

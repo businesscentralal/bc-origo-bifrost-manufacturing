@@ -397,7 +397,7 @@ codeunit 10077098 "Mfg Copy Contract ori"
     internal procedure Related(IsProductionBom: Boolean; var RelatedEntries: JsonArray)
     begin
         RelatedEntries.Add(ContractMgt.RelatedEntry('Data.Records.Get', 'Read the header, the versions and the lines before and after the copy.'));
-        RelatedEntries.Add(ContractMgt.RelatedEntry('Data.Records.Set', 'Edit the new version while it is Under Development. Status on these tables is refused there.'));
+        RelatedEntries.Add(ContractMgt.RelatedEntry('Data.Records.Set', 'Edit the new version while it is Under Development. Status on these tables is refused there outside setup mode.'));
         if IsProductionBom then
             RelatedEntries.Add(ContractMgt.RelatedEntry('Manufacturing.ProductionBOM.SetStatus', 'Certify the new version, or return it to Under Development.'))
         else

@@ -118,6 +118,8 @@ Allocated ids (record every new id here):
 | 97666 | codeunit (test) | BOM Routing Test Lib ori |
 | 97667 | page (test only) | BOM Routing Fixtures ori |
 | 97668 | permissionset (test) | BOM Rtg NoGrant ori |
+| 97697 | codeunit (test) | BOM Rtg Setup Mode Tests ori |
+| 97698 | codeunit (test library) | BOM Rtg Setup Mode Lib ori |
 | 97671 | codeunit (test) | Prod BOM Copy Tests ori |
 | 97672 | codeunit (test) | Routing Copy Tests ori |
 | 97641 | codeunit (test) | Prod Order Demand Tests ori |

@@ -85,8 +85,6 @@ codeunit 97666 "BOM Routing Test Lib ori"
         NoSeries.DeleteAll(false);
         PlanningAssignment.SetFilter("Item No.", PrefixTok);
         PlanningAssignment.DeleteAll(false);
-        ChangeLogEntry.SetFilter("Primary Key Field 1 Value", PrefixTok);
-        ChangeLogEntry.DeleteAll(false);
         ItemUnitOfMeasure.SetFilter("Item No.", PrefixTok);
         ItemUnitOfMeasure.DeleteAll(false);
         Item.SetFilter("No.", PrefixTok);
@@ -95,6 +93,9 @@ codeunit 97666 "BOM Routing Test Lib ori"
         WorkCenter.DeleteAll(false);
         if UnitOfMeasure.Get(UomCodeTok) then
             UnitOfMeasure.Delete(false);
+        // Last: with change logging on, the deletes above write new entries for the same records.
+        ChangeLogEntry.SetFilter("Primary Key Field 1 Value", PrefixTok);
+        ChangeLogEntry.DeleteAll(false);
         Commit();
     end;
 

@@ -16,5 +16,6 @@ permissionset 97668 "BOM Rtg NoGrant ori"
                   codeunit "Mfg Exchange Tests ori" = X, codeunit "Mfg WhereUsed Tests ori" = X,
                   codeunit "Mfg Test Data ori" = X, codeunit "BOM Routing Test Lib ori" = X,
                   codeunit "BOM Routing Perm Tests ori" = X,
+                  codeunit "BOM Rtg Setup Mode Lib ori" = X, codeunit "BOM Rtg Setup Mode Tests ori" = X,
                   codeunit "Library Assert" = X;
 }
