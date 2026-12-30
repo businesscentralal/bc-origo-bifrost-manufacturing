@@ -267,6 +267,8 @@ codeunit 10077054 "Mfg Status Contract ori"
             Related.Add(Contract.RelatedEntry('Manufacturing.ProductionOrder.Finish', 'Finish a released order.'));
         if Kind <> 2 then
             Related.Add(Contract.RelatedEntry('Manufacturing.ProductionOrder.CheckFinish', 'See what would block or warn before finishing.'));
+        if Kind = 0 then
+            Related.Add(Contract.RelatedEntry('Manufacturing.ProductionOrder.Print', 'After the release, print the job card, material requisition, shortage list or picking list as PDF.'));
         Related.Add(Contract.RelatedEntry('Manufacturing.ProductionOrder.Refresh', 'Calculate lines, routing and components before release.'));
         Related.Add(Contract.RelatedEntry('Data.Records.Get', 'Read production order records.'));
     end;

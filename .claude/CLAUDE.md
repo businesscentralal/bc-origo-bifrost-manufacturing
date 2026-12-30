@@ -12,13 +12,34 @@ Origo / AppSource
 Origo.Bifrost.Manufacturing (tests: Origo.Bifrost.Manufacturing.Test)
 
 ## Object ID Range
-App:   10077035-10077134
-Tests: 97600-97699
+App:   10077035-10077134 and 10077455-10077484 (free from 10077461)
+Tests: 97600-97699 (numbers are counted per object type)
 
 Allocated ids (record every new id here):
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077455 | codeunit | Prod Order Print Impl ori (enum value 10077455, Manufacturing.ProductionOrder.Print) |
+| 10077455 | enum | Prod Order Print Outcome ori |
+| 10077456 | enumextension | Mfg Print MsgType ori |
+| 10077457 | codeunit | Prod Order Print Request ori |
+| 10077458 | codeunit | Prod Order Print Render ori |
+| 10077459 | codeunit | Prod Order Print Contract ori |
+| 10077460 | codeunit | Prod Order Print Layout ori |
+| 97699 | codeunit (test) | Mfg Print Tests ori |
+| 97612 | codeunit (test) | Mfg Print Perm Tests ori |
+| 97603 | codeunit (test fixture) | Mfg Print Fixture ori |
+| 97609 | codeunit (test subscriber) | Mfg Print Capture ori |
+| 97600 | table (test MCP fixture) | Mfg Print MCP Fixture ori |
+| 97600 | permissionset (test) | Mfg PrtRun Tst ori |
+| 97601 | permissionset (test) | Mfg PrtOrd Tst ori |
+| 97600 | report (test) | Mfg Print Commit Tst ori |
+| 97601 | report (test) | Mfg Print Fail Tst ori |
+| 97602 | report (test) | Mfg Print Excel Tst ori |
+| 97603 | report (test) | Mfg Print Item Tst ori |
+| 97604 | report (test) | Mfg Print Language Tst ori |
+| 97605 | report (test) | Mfg Print Dialog Tst ori |
+| 97606 | report (test) | Mfg Print Empty Tst ori |
 | 97676 | codeunit (test) | Mfg Finish Denied Tests ori |
 | 97678 | permissionset (test) | Mfg Header Read ori |
 | 97679 | permissionset (test) | Mfg Line Read ori |
@@ -302,3 +323,8 @@ Owned production-order MCP fixtures record their company name and SystemId in th
 Manufacturing write messages require `BIFROST Mfg ori` or `BIFROST Full ori`.
 The read role receives only read access to the empty permission gate; broad native
 Execute grants do not confer Manufacturing write access. Native record permissions remain required.
+
+`Manufacturing.ProductionOrder.Print` runs reports without granting them: the execute right on the report and the read
+rights on the data come from the user's own Business Central role. The render codeunit `10077458` ignores every commit
+and always ends with an error, so nothing a report does is kept. The PDF shows the user ID and company name; do not
+publish pictures of it.
