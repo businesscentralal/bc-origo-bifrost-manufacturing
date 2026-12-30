@@ -14,6 +14,11 @@ permissionset 10077036 "BIFROST Mfg ori"
     Access = Public;
 
     Permissions =
+        codeunit "Prod Order Print Impl ori" = X,
+        codeunit "Prod Order Print Request ori" = X,
+        codeunit "Prod Order Print Render ori" = X,
+        codeunit "Prod Order Print Contract ori" = X,
+        codeunit "Prod Order Print Layout ori" = X,
         codeunit "Mfg Capacity Post Impl ori" = X,
         codeunit "Mfg Capacity Post Request ori" = X,
         codeunit "Mfg Capacity Post Proc ori" = X,

@@ -3,7 +3,7 @@
 **App name:** Bifrost Manufacturing
 **Publisher:** Origo — **Version:** 28.0.0.0 — **Target:** Cloud (BC 28.2, runtime 17.0)
 **App ID:** `bd08a710-8845-4316-a53b-afd28f21f75a` — **Test app ID:** `564eea9a-e27b-4358-bbae-28d380268382`
-**Object ID range:** 10077035–10077134 (tests 97600–97699) — **Namespace:** `Origo.Bifrost.Manufacturing`
+**Object ID range:** 10077035–10077134 and 10077455–10077484 (tests 97600–97699) — **Namespace:** `Origo.Bifrost.Manufacturing`
 
 Bifrost Manufacturing will make the manufacturing area of Business Central callable from outside Business Central
 through Bifröst message types: production orders, production BOMs, routings, work and machine centers, and output and
@@ -28,6 +28,8 @@ consumption, so an agent can operate it end to end. It is built on the same basi
 
 `Manufacturing.ProductionJournal.PreviewPost` is an **Outbound** operation with effect `read`. Call it through the outbound read path. It simulates posting and rolls back all journal lines and ledger entries. This changes the caller contract from the first release: callers using the inbound path must switch to outbound. It remains chargeable.
 
+`Manufacturing.ProductionOrder.Print` returns one shop-floor document of a production order as a PDF: `jobCard`, `materialRequisition`, `shortageList` or `pickingList`. The effect is `read`; the call goes through the outbound read path and every change a report makes is rolled back. The first three use the first report on the page Report Selection - Production, with its layout; the picking list always uses the standard report. Send `no`, `document` and optionally `status`, `languageCode` and `output` (`inline` or `staged`). The caller needs a Bifröst read role and a Business Central role that can read production orders and run the report; without it the answer is `PermissionDenied`.
+
 Use `describe_message_type` for parameter, response, error and workflow chapters. Ordinary field reads and edits remain with `Data.Records.Get` and `Data.Records.Set`.
 
 ---
@@ -36,7 +38,7 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 
 | Object | Range |
 | --- | --- |
-| App (`app/`) | 10077035-10077134 |
+| App (`app/`) | 10077035-10077134, 10077455-10077484 |
 | Test app (`test/`) | 97600-97699 |
 
 ---
@@ -45,6 +47,27 @@ Use `describe_message_type` for parameter, response, error and workflow chapters
 
 | Id | Object | Name |
 | --- | --- | --- |
+| 10077455 | codeunit | Prod Order Print Impl ori (enum value 10077455, Manufacturing.ProductionOrder.Print) |
+| 10077455 | enum | Prod Order Print Outcome ori |
+| 10077456 | enumextension | Mfg Print MsgType ori |
+| 10077457 | codeunit | Prod Order Print Request ori |
+| 10077458 | codeunit | Prod Order Print Render ori |
+| 10077459 | codeunit | Prod Order Print Contract ori |
+| 10077460 | codeunit | Prod Order Print Layout ori |
+| 97699 | codeunit (test) | Mfg Print Tests ori |
+| 97612 | codeunit (test) | Mfg Print Perm Tests ori |
+| 97603 | codeunit (test fixture) | Mfg Print Fixture ori |
+| 97609 | codeunit (test subscriber) | Mfg Print Capture ori |
+| 97600 | table (test MCP fixture) | Mfg Print MCP Fixture ori |
+| 97600 | permissionset (test) | Mfg PrtRun Tst ori |
+| 97601 | permissionset (test) | Mfg PrtOrd Tst ori |
+| 97600 | report (test) | Mfg Print Commit Tst ori |
+| 97601 | report (test) | Mfg Print Fail Tst ori |
+| 97602 | report (test) | Mfg Print Excel Tst ori |
+| 97603 | report (test) | Mfg Print Item Tst ori |
+| 97604 | report (test) | Mfg Print Language Tst ori |
+| 97605 | report (test) | Mfg Print Dialog Tst ori |
+| 97606 | report (test) | Mfg Print Empty Tst ori |
 | 10077132 | codeunit | Mfg Capacity Calc Impl ori (enum value 10077132, Manufacturing.CapacityCalendar.Calculate) |
 | 10077133 | codeunit | Mfg Capacity Calc Contract ori |
 | 10077134 | codeunit | Mfg Capacity Calc Proc ori |

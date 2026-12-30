@@ -2451,6 +2451,228 @@
           <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 breyttist á meðan henni var lokið. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Proc ori - Method OnRun - NamedType ChangedLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2786481186 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask an administrator for the Bifrost Read or Full role and for a Business Central role that can read production orders and run the report.</source>
+          <target>Biddu stjórnanda um Bifrost Read eða Full hlutverkið og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um Bifrost Read eða Full hlutverkið og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method Deny - NamedType DeniedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3571782927 - NamedType 1902837738" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Manufacturing read role is required.</source>
+          <target>Leshlutverk framleiðslu er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leshlutverk framleiðslu er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method ExecuteBifrostTask - NamedType RoleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3571782927 - NamedType 1313893332" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You do not have permission to read production orders and report selections in Business Central.</source>
+          <target>Þú hefur ekki heimild til að lesa framleiðslupantanir og skýrsluval í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þú hefur ekki heimild til að lesa framleiðslupantanir og skýrsluval í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method ExecuteBifrostTask - NamedType ReadLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 765898597 - NamedType 2067516527" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No report is selected for %1.</source>
+          <target>Engin skýrsla er valin fyrir %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = document, is-IS=Engin skýrsla er valin fyrir %1.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method FindReport - NamedType NoReportLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 765898597 - NamedType 3497288614" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose a report for this document on the page Report Selection - Production in Business Central, then send the request again.</source>
+          <target>Veldu skýrslu fyrir þetta skjal á síðunni Skýrsluval – Framleiðsla í Business Central og sendu beiðnina aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu skýrslu fyrir þetta skjal á síðunni Skýrsluval – Framleiðsla í Business Central og sendu beiðnina aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method FindReport - NamedType NoReportNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Prints the job card, material requisition, shortage list or picking list of a production order as PDF.</source>
+          <target>Prentar verkspjald, efniskaupatillögu, vöntunarlista eða tínslulista framleiðslupöntunar sem PDF.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Prentar verkspjald, efniskaupatillögu, vöntunarlista eða tínslulista framleiðslupöntunar sem PDF.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetDescription - NamedType DescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
+          <source>print production order, pdf, job card, material requisition, shortage list, picking list, shop floor documents</source>
+          <target>prenta framleiðslupöntun, pdf, verkspjald, efniskaupatillaga, vöntunarlisti, tínslulisti, skjöl fyrir framleiðslugólf</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=prenta framleiðslupöntun, pdf, verkspjald, efniskaupatillaga, vöntunarlisti, tínslulisti, skjöl fyrir framleiðslugólf</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 4106943577" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 has no routing lines, so there is no job card to print.</source>
+          <target>Framleiðslupöntun %1 hefur engar leiðarlínur og því er ekkert verkspjald til að prenta.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 hefur engar leiðarlínur og því er ekkert verkspjald til að prenta.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoRoutingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 1717600588" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add routing lines to the production order in Business Central, or print another document.</source>
+          <target>Bættu leiðarlínum við framleiðslupöntunina í Business Central, eða prentaðu annað skjal.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bættu leiðarlínum við framleiðslupöntunina í Business Central, eða prentaðu annað skjal.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoRoutingNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 2235039588" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 has no components left to requisition.</source>
+          <target>Framleiðslupöntun %1 hefur enga íhluti sem á eftir að biðja um.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 hefur enga íhluti sem á eftir að biðja um.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoMaterialLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 41165430" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 has no component shortage, so there is no shortage list to print.</source>
+          <target>Enga íhluti skortir í framleiðslupöntun %1 og því er enginn vöntunarlisti til að prenta.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Enga íhluti skortir í framleiðslupöntun %1 og því er enginn vöntunarlisti til að prenta.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoShortageLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 2781680607" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Nothing needs to be printed. Read the component figures with Manufacturing.ComponentAvailability.Get.</source>
+          <target>Ekkert þarf að prenta. Lestu tölur um íhluti með Manufacturing.ComponentAvailability.Get.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ekkert þarf að prenta. Lestu tölur um íhluti með Manufacturing.ComponentAvailability.Get.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoShortageNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 2688787206" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order %1 has no components left to pick.</source>
+          <target>Framleiðslupöntun %1 hefur enga íhluti sem á eftir að tína.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, is-IS=Framleiðslupöntun %1 hefur enga íhluti sem á eftir að tína.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoPickLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 2369506067" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the status and the remaining quantity of the components of the production order, or print another document.</source>
+          <target>Athugaðu stöðu framleiðslupöntunarinnar og eftirstöðvar íhluta hennar, eða prentaðu annað skjal.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu stöðu framleiðslupöntunarinnar og eftirstöðvar íhluta hennar, eða prentaðu annað skjal.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType ComponentsNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 461119518" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The report %1 has nothing to print for production order %2.</source>
+          <target>Skýrslan %1 hefur ekkert til að prenta fyrir framleiðslupöntun %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = report ID, %2 = order number, is-IS=Skýrslan %1 hefur ekkert til að prenta fyrir framleiðslupöntun %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoRowsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 2203912691 - NamedType 3787259559" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the lines of the production order, or choose another report on the page Report Selection - Production.</source>
+          <target>Athugaðu línur framleiðslupöntunarinnar, eða veldu aðra skýrslu á síðunni Skýrsluval – Framleiðsla.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu línur framleiðslupöntunarinnar, eða veldu aðra skýrslu á síðunni Skýrsluval – Framleiðsla.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetNothingToPrint - NamedType NoRowsNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read-only. Gives one document of a production order as PDF, as base64 or as a staged file. Nothing else is saved.</source>
+          <target>Eingöngu lestur. Skilar einu skjali framleiðslupöntunar sem PDF, sem base64 eða sem biðskrá (staged). Ekkert annað er vistað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Eingöngu lestur. Skilar einu skjali framleiðslupöntunar sem PDF, sem base64 eða sem biðskrá (staged). Ekkert annað er vistað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3853934365 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You do not have permission to print this document: %1</source>
+          <target>Þú hefur ekki heimild til að prenta þetta skjal: %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Business Central error text, is-IS=Þú hefur ekki heimild til að prenta þetta skjal: %1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method RefusePrint - NamedType DeniedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3853934365 - NamedType 751038299" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The report %1 could not be printed: %2</source>
+          <target>Ekki tókst að prenta skýrsluna %1: %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = report ID, %2 = Business Central error text, is-IS=Ekki tókst að prenta skýrsluna %1: %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method RefusePrint - NamedType FailedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3853934365 - NamedType 2572614026" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the cause named in the text, or choose another report on the page Report Selection - Production, then send the request again.</source>
+          <target>Lagfærðu orsökina sem textinn nefnir, eða veldu aðra skýrslu á síðunni Skýrsluval – Framleiðsla, og sendu beiðnina aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lagfærðu orsökina sem textinn nefnir, eða veldu aðra skýrslu á síðunni Skýrsluval – Framleiðsla, og sendu beiðnina aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method RefusePrint - NamedType FailedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3853934365 - NamedType 3450847399" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The report %1 is not built on production orders, so it cannot be limited to one order.</source>
+          <target>Skýrslan %1 byggir ekki á framleiðslupöntunum og því er ekki hægt að afmarka hana við eina pöntun.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = report ID, is-IS=Skýrslan %1 byggir ekki á framleiðslupöntunum og því er ekki hægt að afmarka hana við eina pöntun.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method RefusePrint - NamedType NoOrderLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3853934365 - NamedType 1665741982" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose a report that starts from production orders on the page Report Selection - Production, then send the request again.</source>
+          <target>Veldu skýrslu sem byggir á framleiðslupöntunum á síðunni Skýrsluval – Framleiðsla og sendu beiðnina aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu skýrslu sem byggir á framleiðslupöntunum á síðunni Skýrsluval – Framleiðsla og sendu beiðnina aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method RefusePrint - NamedType NoOrderNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3853934365 - NamedType 2849355715" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The report %1 has no layout that can be saved as PDF.</source>
+          <target>Skýrslan %1 hefur ekkert útlit sem hægt er að vista sem PDF.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = report ID, is-IS=Skýrslan %1 hefur ekkert útlit sem hægt er að vista sem PDF.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method RefusePrint - NamedType NoLayoutLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2653135966 - Method 3853934365 - NamedType 1631975026" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add a Word or RDLC layout to the report on the page Report Layouts, or choose another report, then send the request again.</source>
+          <target>Bættu Word- eða RDLC-útliti við skýrsluna á síðunni Skýrsluútlit, eða veldu aðra skýrslu, og sendu beiðnina aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bættu Word- eða RDLC-útliti við skýrsluna á síðunni Skýrsluútlit, eða veldu aðra skýrslu, og sendu beiðnina aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method RefusePrint - NamedType NoLayoutNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 229822589 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The production order was not found.</source>
+          <target>Framleiðslupöntunin fannst ekki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupöntunin fannst ekki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method FindOrder - NamedType NotFoundLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 229822589 - NamedType 2824518802" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read production orders with Data.Records.Get and check no, systemId and status.</source>
+          <target>Lestu framleiðslupantanir með Data.Records.Get og athugaðu no, systemId og status.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu framleiðslupantanir með Data.Records.Get og athugaðu no, systemId og status.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method FindOrder - NamedType NotFoundNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 229822589 - NamedType 650235816" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The identifiers do not name the same production order.</source>
+          <target>Auðkennin vísa ekki á sömu framleiðslupöntun.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Auðkennin vísa ekki á sömu framleiðslupöntun.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method FindOrder - NamedType ConflictLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 229822589 - NamedType 3299433917" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send no, systemId and status that belong to the same production order, or send only systemId.</source>
+          <target>Sendu no, systemId og status sem tilheyra sömu framleiðslupöntun, eða sendu aðeins systemId.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu no, systemId og status sem tilheyra sömu framleiðslupöntun, eða sendu aðeins systemId.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method FindOrder - NamedType ConflictNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 229822589 - NamedType 644283978" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Production order number %1 exists with more than one status: %2.</source>
+          <target>Framleiðslupöntunarnúmerið %1 er til með fleiri en einni stöðu: %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = order number, %2 = list of statuses, is-IS=Framleiðslupöntunarnúmerið %1 er til með fleiri en einni stöðu: %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method FindOrder - NamedType AmbiguousLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 229822589 - NamedType 375601627" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send status with one of these values, or send systemId.</source>
+          <target>Sendu status með einu af þessum gildum, eða sendu systemId.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu status með einu af þessum gildum, eða sendu systemId.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method FindOrder - NamedType AmbiguousNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 2119658478 - NamedType 4264074168" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send no or systemId to identify the production order.</source>
+          <target>Sendu no eða systemId til að auðkenna framleiðslupöntunina.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu no eða systemId til að auðkenna framleiðslupöntunina.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method Read - NamedType IdentityLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 2119658478 - NamedType 733790925" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read production orders with Data.Records.Get and send no or systemId.</source>
+          <target>Lestu framleiðslupantanir með Data.Records.Get og sendu no eða systemId.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lestu framleiðslupantanir með Data.Records.Get og sendu no eða systemId.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method Read - NamedType IdentityNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 2090066151 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>document is required.</source>
+          <target>document er áskilið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=document er áskilið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method ReadDocument - NamedType MissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 1873549276 - NamedType 4120398360" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A code from the Languages page</source>
+          <target>Kóði af síðunni Tungumál</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Kóði af síðunni Tungumál</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method ReadLanguage - NamedType ExpectedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 1873549276 - NamedType 3679016681" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send a code from the Languages page in Business Central, or leave languageCode out.</source>
+          <target>Sendu kóða af síðunni Tungumál í Business Central, eða slepptu languageCode.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu kóða af síðunni Tungumál í Business Central, eða slepptu languageCode.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method ReadLanguage - NamedType LanguageNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 4174495719 - NamedType 2757913175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Send %1 with one of these values: %2.</source>
+          <target>Sendu %1 með einu af þessum gildum: %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, %2 = list of values, is-IS=Sendu %1 með einu af þessum gildum: %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method ValuesNextStep - NamedType ValuesNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 786639365 - Method 2985066570 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 does not accept the value %2.</source>
+          <target>%1 tekur ekki við gildinu %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, %2 = value, is-IS=%1 tekur ekki við gildinu %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Request ori - Method ValueText - NamedType ValueLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2804456418 - Method 3571782927 - NamedType 4059303513" size-unit="char" translate="yes" xml:space="preserve">
           <source>direction must be Forward or Backward.</source>
           <target>direction verður að vera Forward eða Backward.</target>

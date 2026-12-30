@@ -8,10 +8,17 @@ using Origo.Bifrost;
 /// purpose: a read-only Bifrost user is not meant to invoke them. Invoking one requires
 /// "BIFROST Mfg ori" or "BIFROST MfgFull ori". The write gate remains read-only
 /// even when native D365 roles grant Execute on all codeunits.
+/// Manufacturing.ProductionOrder.Print is a read. No Microsoft report and no Microsoft table data is granted here: a
+/// permission set extension may not hold objects of another app (AS0110), and the user's own Business Central role covers both.
 /// </summary>
 permissionsetextension 10077038 "BIFROST MfgRead ori" extends "BIFROST Read ori"
 {
     Permissions =
+        codeunit "Prod Order Print Impl ori" = X,
+        codeunit "Prod Order Print Request ori" = X,
+        codeunit "Prod Order Print Render ori" = X,
+        codeunit "Prod Order Print Contract ori" = X,
+        codeunit "Prod Order Print Layout ori" = X,
         codeunit "Mfg Capacity Load Impl ori" = X,
         codeunit "Mfg Capacity Request ori" = X,
         codeunit "Mfg Capacity Load Calc ori" = X,
