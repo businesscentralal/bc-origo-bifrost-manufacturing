@@ -36,7 +36,7 @@ codeunit 10077110 "Mfg Reverse Plan ori"
         Id: Guid;
         IsOutput: Boolean;
         DeniedLbl: Label 'Manufacturing write permission is required.', Comment = 'is-IS=Skrifheimild fyrir framleiðslu er áskilin.';
-        DeniedNextLbl: Label 'Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.', Comment = 'is-IS=Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.';
+        DeniedNextLbl: Label 'Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.', Comment = 'is-IS=Biddu kerfisstjóra um BIFROST Mfg ori og BIFROST MfgPost ori.';
     begin
         Clear(Items);
         Clear(Capacity);

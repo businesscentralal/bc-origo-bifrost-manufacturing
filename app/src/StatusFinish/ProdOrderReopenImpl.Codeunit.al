@@ -170,7 +170,7 @@ codeunit 10077068 "Prod Order Reopen Impl ori" implements "Msg Interface ori", "
         Gate: Record "Mfg Write Gate ori";
         PostingGate: Codeunit "Mfg Posting Gate ori";
         DeniedLbl: Label 'Manufacturing write permission is required to reopen a production order.', Comment = 'is-IS=Skrifheimild framleiðslu er áskilin til að opna framleiðslupöntun aftur.';
-        NextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori together with BIFROST MfgPost ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori ásamt BIFROST MfgPost ori.';
+        NextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori together with BIFROST MfgPost ori.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori ásamt BIFROST MfgPost ori.';
     begin
         if not Gate.WritePermission() then begin
             Argument.RespondWithError("Bifrost Error Code ori"::PermissionDenied, DeniedLbl, '', '', '', NextLbl);

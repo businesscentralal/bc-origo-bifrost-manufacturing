@@ -20,16 +20,16 @@ codeunit 10077124 "Mfg Capacity Request ori"
         LookupNextLbl: Label 'Read the centers with Data.Records.Get and send matching identifiers.', Comment = 'is-IS=Lestu stöðvarnar með Data.Records.Get og sendu samsvarandi auðkenni.';
         ConflictLbl: Label 'The identifiers refer to different centers.', Comment = 'is-IS=Auðkennin vísa á mismunandi stöðvar.';
         BlockedLbl: Label 'The selected center or its work center is blocked.', Comment = 'is-IS=Valin stöð eða vinnustöð hennar er læst.';
-        BlockedNextLbl: Label 'Ask an administrator to review the blocked center before retrying.', Comment = 'is-IS=Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.';
+        BlockedNextLbl: Label 'Ask an administrator to review the blocked center before retrying.', Comment = 'is-IS=Biddu kerfisstjóra um að yfirfara læstu stöðina áður en þú reynir aftur.';
         NoCalendarLbl: Label 'The work center has no shop calendar.', Comment = 'is-IS=Vinnustöðin er ekki með vinnudagatal.';
         NoCalendarNextLbl: Label 'Set a shop calendar on the work center with Data.Records.Set, then calculate again.', Comment = 'is-IS=Settu vinnudagatal á vinnustöðina með Data.Records.Set og reiknaðu aftur.';
         FilterNotFoundLbl: Label 'No work or machine center matches noFilter.', Comment = 'is-IS=Engin vinnu- eða vélastöð passar við noFilter.';
         FilteredParentLbl: Label 'The work center of center %1 was not found. Nothing was calculated.', Comment = '%1 = center number, is-IS=Vinnustöð stöðvarinnar %1 fannst ekki. Ekkert var reiknað.';
         FilteredBlockedLbl: Label 'Center %1 or its work center is blocked. Nothing was calculated.', Comment = '%1 = center number, is-IS=Stöð %1 eða vinnustöð hennar er læst. Ekkert var reiknað.';
-        FilteredBlockedNextLbl: Label 'Narrow noFilter to leave the blocked center out, or ask an administrator to review it.', Comment = 'is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.';
+        FilteredBlockedNextLbl: Label 'Narrow noFilter to leave the blocked center out, or ask an administrator to review it.', Comment = 'is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu kerfisstjóra um að yfirfara hana.';
         FilteredCalendarLbl: Label 'Work center %1 has no shop calendar. Nothing was calculated.', Comment = '%1 = work center number, is-IS=Vinnustöð %1 er ekki með vinnudagatal. Ekkert var reiknað.';
         PermissionLbl: Label 'The Manufacturing read role is required.', Comment = 'is-IS=Leshlutverk framleiðslu er áskilið.';
-        PermissionNextLbl: Label 'Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.', Comment = 'is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.';
+        PermissionNextLbl: Label 'Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.';
 
     /// <summary>Validates strict parameters and resolves the center before calculating any period.</summary>
     internal procedure ReadLoad(var Argument: Record "Message Argument ori"; var Center: Record "Work Center"; var MachineNo: Code[20]; var StartingDate: Date; var EndingDate: Date; var PeriodType: Text): Boolean

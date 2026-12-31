@@ -329,8 +329,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Calc Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1165052699 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
@@ -491,8 +491,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.</source>
-          <target>Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</note>
+          <target>Biddu kerfisstjóra um BIFROST Mfg ori og BIFROST MfgPost ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um BIFROST Mfg ori og BIFROST MfgPost ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Post Request ori - NamedType PermissionNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 917738239 - NamedType 1545111994" size-unit="char" translate="yes" xml:space="preserve">
@@ -533,8 +533,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2498164807 - NamedType 3928552519" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to review the blocked center before retrying.</source>
-          <target>Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að yfirfara læstu stöðina áður en þú reynir aftur.</note>
+          <target>Biddu kerfisstjóra um að yfirfara læstu stöðina áður en þú reynir aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að yfirfara læstu stöðina áður en þú reynir aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType BlockedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2498164807 - NamedType 650235816" size-unit="char" translate="yes" xml:space="preserve">
@@ -551,8 +551,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2498164807 - NamedType 2580922016" size-unit="char" translate="yes" xml:space="preserve">
           <source>Narrow noFilter to leave the blocked center out, or ask an administrator to review it.</source>
-          <target>Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu stjórnanda um að yfirfara hana.</note>
+          <target>Þrengdu noFilter til að sleppa læstu stöðinni eða biddu kerfisstjóra um að yfirfara hana.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þrengdu noFilter til að sleppa læstu stöðinni eða biddu kerfisstjóra um að yfirfara hana.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType FilteredBlockedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2498164807 - NamedType 617711883" size-unit="char" translate="yes" xml:space="preserve">
@@ -629,8 +629,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2498164807 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.</source>
-          <target>Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</note>
+          <target>Biddu kerfisstjóra um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Capacity Request ori - NamedType PermissionNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2498164807 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
@@ -1073,8 +1073,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 119456959 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.</source>
-          <target>Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</note>
+          <target>Biddu kerfisstjóra um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Order Read Request ori - NamedType PermissionNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 119456959 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
@@ -1109,8 +1109,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
@@ -1151,8 +1151,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3166404639 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Carries out accepted production planning suggestions for Planned and Firm Planned orders. Requires expectedCount confirmation. Commits and cannot be undone.</source>
-          <target>Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastákveðnar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastákveðnar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</note>
+          <target>Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastáætlaðar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastáætlaðar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3166404639 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
@@ -1205,8 +1205,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 2127878785" size-unit="char" translate="yes" xml:space="preserve">
           <source>A selected suggestion targets an order outside Planned and Firm Planned. Nothing was changed.</source>
-          <target>Valin tillaga vísar í pöntun sem er hvorki áætluð né fastákveðin. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Valin tillaga vísar í pöntun sem er hvorki áætluð né fastákveðin. Engu var breytt.</note>
+          <target>Valin tillaga vísar í pöntun sem er hvorki áætluð né fastáætluð. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valin tillaga vísar í pöntun sem er hvorki áætluð né fastáætluð. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method Classify - NamedType ReleasedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1361049666 - Method 1706753956 - NamedType 3324832180" size-unit="char" translate="yes" xml:space="preserve">
@@ -1241,8 +1241,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 354085475" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send Planned or FirmPlanned, or omit prodOrderStatus to create Firm Planned orders. Existing order status stays unchanged.</source>
-          <target>Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastákveðnar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastákveðnar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</note>
+          <target>Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastáætlaðar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastáætlaðar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType StatusNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 436939961" size-unit="char" translate="yes" xml:space="preserve">
@@ -1301,8 +1301,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 193237593 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign the BIFROST MfgPost ori permission set.</source>
-          <target>Biddu stjórnanda um að úthluta heimildasettinu BIFROST MfgPost ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta heimildasettinu BIFROST MfgPost ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta heimildasettinu BIFROST MfgPost ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta heimildasettinu BIFROST MfgPost ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Posting Gate ori - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 678932623 - NamedType 644283978" size-unit="char" translate="yes" xml:space="preserve">
@@ -1511,8 +1511,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - Method 3898955523 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.</source>
-          <target>Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.</note>
+          <target>Biddu kerfisstjóra um BIFROST Mfg ori og BIFROST MfgPost ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um BIFROST Mfg ori og BIFROST MfgPost ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Reverse Plan ori - Method Prepare - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - Method 166003168 - NamedType 621379751" size-unit="char" translate="yes" xml:space="preserve">
@@ -1817,8 +1817,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2844917344 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator for read access to production orders with their lines, components and routing lines, and for edit access to item journal lines.</source>
-          <target>Biddu stjórnanda um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</note>
+          <target>Biddu kerfisstjóra um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Request ori - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2844917344 - NamedType 2596287530" size-unit="char" translate="yes" xml:space="preserve">
@@ -1925,8 +1925,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2206880549 - Method 3571782927 - NamedType 3932376842" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator for read access to production orders, their lines and components.</source>
-          <target>Biddu stjórnanda um lesheimild á framleiðslupantanir, línur þeirra og íhluti.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um lesheimild á framleiðslupantanir, línur þeirra og íhluti.</note>
+          <target>Biddu kerfisstjóra um lesheimild á framleiðslupantanir, línur þeirra og íhluti.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um lesheimild á framleiðslupantanir, línur þeirra og íhluti.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Ord Fin Check Impl ori - Method ExecuteBifrostTask - NamedType PermissionNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2206880549 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
@@ -1973,8 +1973,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 521425833 - Method 3571782927 - NamedType 3193096050" size-unit="char" translate="yes" xml:space="preserve">
           <source>Production orders are created as Planned or Firm Planned. Create the order, refresh it, then change its status to Released.</source>
-          <target>Framleiðslupantanir eru stofnaðar sem áætlaðar eða fastákveðnar. Stofnaðu pöntunina, endurnýjaðu hana og breyttu síðan stöðu hennar í útgefin.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupantanir eru stofnaðar sem áætlaðar eða fastákveðnar. Stofnaðu pöntunina, endurnýjaðu hana og breyttu síðan stöðu hennar í útgefin.</note>
+          <target>Framleiðslupantanir eru stofnaðar sem áætlaðar eða fastáætlaðar. Stofnaðu pöntunina, endurnýjaðu hana og breyttu síðan stöðu hennar í útgefin.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðslupantanir eru stofnaðar sem áætlaðar eða fastáætlaðar. Stofnaðu pöntunina, endurnýjaðu hana og breyttu síðan stöðu hennar í útgefin.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Create Impl ori - Method ExecuteBifrostTask - NamedType StatusLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 521425833 - Method 3571782927 - NamedType 354085475" size-unit="char" translate="yes" xml:space="preserve">
@@ -2003,8 +2003,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 521425833 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creates a planned or firm planned production order for an item, with the standard Business Central numbering. Use Refresh to calculate its lines.</source>
-          <target>Stofnar áætlaða eða fastákveðna framleiðslupöntun fyrir vöru með venjulegri númeraröðun Business Central. Notaðu Refresh til að reikna línur hennar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Stofnar áætlaða eða fastákveðna framleiðslupöntun fyrir vöru með venjulegri númeraröðun Business Central. Notaðu Refresh til að reikna línur hennar.</note>
+          <target>Stofnar áætlaða eða fastáætlaða framleiðslupöntun fyrir vöru með venjulegri númeraröðun Business Central. Notaðu Refresh til að reikna línur hennar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Stofnar áætlaða eða fastáætlaða framleiðslupöntun fyrir vöru með venjulegri númeraröðun Business Central. Notaðu Refresh til að reikna línur hennar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Create Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 521425833 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
@@ -2015,8 +2015,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 521425833 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a Planned or FirmPlanned header; then use Manufacturing.ProductionOrder.Refresh.</source>
-          <target>Stofnaðu áætlaða eða fastákveðna pöntun; notaðu síðan Manufacturing.ProductionOrder.Refresh.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Stofnaðu áætlaða eða fastákveðna pöntun; notaðu síðan Manufacturing.ProductionOrder.Refresh.</note>
+          <target>Stofnaðu áætlaða eða fastáætlaða pöntun; notaðu síðan Manufacturing.ProductionOrder.Refresh.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Stofnaðu áætlaða eða fastáætlaða pöntun; notaðu síðan Manufacturing.ProductionOrder.Refresh.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Create Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 521425833 - Method 3482162415 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
@@ -2213,8 +2213,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1918624465 - Method 3898955523 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Demand Plan ori - Method Prepare - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1918624465 - Method 3026627298 - NamedType 341724697" size-unit="char" translate="yes" xml:space="preserve">
@@ -2452,9 +2452,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Finish Proc ori - Method OnRun - NamedType ChangedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2653135966 - Method 2786481186 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ask an administrator for the Bifrost Read or Full role and for a Business Central role that can read production orders and run the report.</source>
-          <target>Biddu stjórnanda um Bifrost Read eða Full hlutverkið og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um Bifrost Read eða Full hlutverkið og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</note>
+          <source>Ask an administrator for one of the permission sets BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori, and for a Business Central role that can read production orders and run the report.</source>
+          <target>Biddu kerfisstjóra um eitt af heimildasettunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um eitt af heimildasettunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method Deny - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2653135966 - Method 3571782927 - NamedType 1902837738" size-unit="char" translate="yes" xml:space="preserve">
@@ -2711,8 +2711,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2804456418 - Method 3571782927 - NamedType 354085475" size-unit="char" translate="yes" xml:space="preserve">
           <source>Refresh a Planned or FirmPlanned order before releasing it. Released orders are not refreshed by this type.</source>
-          <target>Endurnýjaðu áætlaða eða fastákveðna pöntun áður en hún er gefin út. Þessi gerð endurnýjar ekki útgefnar pantanir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Endurnýjaðu áætlaða eða fastákveðna pöntun áður en hún er gefin út. Þessi gerð endurnýjar ekki útgefnar pantanir.</note>
+          <target>Endurnýjaðu áætlaða eða fastáætlaða pöntun áður en hún er gefin út. Þessi gerð endurnýjar ekki útgefnar pantanir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurnýjaðu áætlaða eða fastáætlaða pöntun áður en hún er gefin út. Þessi gerð endurnýjar ekki útgefnar pantanir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Refresh Impl ori - Method ExecuteBifrostTask - NamedType StatusNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2804456418 - Method 3571782927 - NamedType 4064548664" size-unit="char" translate="yes" xml:space="preserve">
@@ -2735,8 +2735,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2804456418 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recalculates the lines, routing and components of a planned or firm planned production order with the standard Business Central refresh.</source>
-          <target>Endurreiknar línur, vinnsluleið og efnisþörf áætlaðrar eða fastákveðinnar framleiðslupöntunar með venjulegri endurnýjun Business Central.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknar línur, vinnsluleið og efnisþörf áætlaðrar eða fastákveðinnar framleiðslupöntunar með venjulegri endurnýjun Business Central.</note>
+          <target>Endurreiknar línur, vinnsluleið og efnisþörf áætlaðrar eða fastáætlaðrar framleiðslupöntunar með venjulegri endurnýjun Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknar línur, vinnsluleið og efnisþörf áætlaðrar eða fastáætlaðrar framleiðslupöntunar með venjulegri endurnýjun Business Central.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Refresh Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2804456418 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
@@ -2765,8 +2765,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2612609244 - Method 53381489 - NamedType 2029447175" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori together with BIFROST MfgPost ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori ásamt BIFROST MfgPost ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori ásamt BIFROST MfgPost ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori ásamt BIFROST MfgPost ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori ásamt BIFROST MfgPost ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Reopen Impl ori - Method CanReopen - NamedType NextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2612609244 - Method 856371883 - NamedType 1423078871" size-unit="char" translate="yes" xml:space="preserve">
@@ -2849,8 +2849,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Replan Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
@@ -2969,8 +2969,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Recalculates routing, capacity and component dates for one firm planned or released production order. Refuses one level and all levels. Commits and cannot be undone.</source>
-          <target>Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</note>
+          <target>Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastáætlaðrar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastáætlaðrar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Replan Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
@@ -2981,8 +2981,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replan one firm planned or released order at no levels. Commits.</source>
-          <target>Endurskipuleggðu eina fastákveðna eða útgefna pöntun án undirstiga. Vistar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Endurskipuleggðu eina fastákveðna eða útgefna pöntun án undirstiga. Vistar.</note>
+          <target>Endurskipuleggðu eina fastáætlaða eða útgefna pöntun án undirstiga. Vistar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Endurskipuleggðu eina fastáætlaða eða útgefna pöntun án undirstiga. Vistar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Replan Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3626663667 - Method 3222207479 - NamedType 1652062984" size-unit="char" translate="yes" xml:space="preserve">
@@ -3023,8 +3023,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 3571782927 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.</source>
-          <target>Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Reschedule Impl ori - Method ExecuteBifrostTask - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 3571782927 - NamedType 2125995071" size-unit="char" translate="yes" xml:space="preserve">
@@ -3155,8 +3155,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Moves the due date or starting date-time of one firm planned or released production order or one of its lines, then recalculates routing, capacity and component dates. Commits.</source>
-          <target>Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</note>
+          <target>Færir gjalddaga eða upphafsdagsetningu einnar fastáætlaðrar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastáætlaðrar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Reschedule Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
@@ -3167,8 +3167,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Move the dates of one firm planned or released order or line. Commits.</source>
-          <target>Færðu dagsetningar einnar fastákveðinnar eða útgefinnar pöntunar eða línu. Vistar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Færðu dagsetningar einnar fastákveðinnar eða útgefinnar pöntunar eða línu. Vistar.</note>
+          <target>Færðu dagsetningar einnar fastáætlaðrar eða útgefinnar pöntunar eða línu. Vistar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færðu dagsetningar einnar fastáætlaðrar eða útgefinnar pöntunar eða línu. Vistar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Reschedule Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2736619585 - NamedType 232473427" size-unit="char" translate="yes" xml:space="preserve">
@@ -3215,20 +3215,20 @@
         </trans-unit>
         <trans-unit id="Codeunit 3864620673 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Changes the status of a production order to Firm Planned or Released with the standard Business Central status change. Commits.</source>
-          <target>Breytir stöðu framleiðslupöntunar í fastákveðna eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Breytir stöðu framleiðslupöntunar í fastákveðna eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.</note>
+          <target>Breytir stöðu framleiðslupöntunar í fastáætlaða eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Breytir stöðu framleiðslupöntunar í fastáætlaða eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Status Impl ori - Method GetDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3864620673 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>production order, manufacturing, status, firm planned, release, flushing</source>
-          <target>framleiðslupöntun, framleiðsla, staða, fastákveðin, útgefa, afturvirk og framvirk notkun</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=framleiðslupöntun, framleiðsla, staða, fastákveðin, útgefa, afturvirk og framvirk notkun</note>
+          <target>framleiðslupöntun, framleiðsla, staða, fastáætluð, útgefa, afturvirk og framvirk notkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðslupöntun, framleiðsla, staða, fastáætluð, útgefa, afturvirk og framvirk notkun</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Status Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3864620673 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
           <source>Move a production order to Firm Planned or Released. Commits.</source>
-          <target>Færðu framleiðslupöntun í fastákveðna eða útgefna. Framkvæmir Commit.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Færðu framleiðslupöntun í fastákveðna eða útgefna. Framkvæmir Commit.</note>
+          <target>Færðu framleiðslupöntun í fastáætlaða eða útgefna. Framkvæmir Commit.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færðu framleiðslupöntun í fastáætlaða eða útgefna. Framkvæmir Commit.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Status Impl ori - Method GetSelectionDescription - NamedType ValueLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1770722463 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">

@@ -39,7 +39,7 @@ codeunit 10077113 "Prod Order Replan Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Recalculates routing, capacity and component dates for one firm planned or released production order. Refuses one level and all levels. Commits and cannot be undone.', Comment = 'is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastákveðinnar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.';
+        ValueLbl: Label 'Recalculates routing, capacity and component dates for one firm planned or released production order. Refuses one level and all levels. Commits and cannot be undone.', Comment = 'is-IS=Endurreiknar vinnsluleið, afköst og efnisdagsetningar einnar fastáætlaðrar eða útgefinnar framleiðslupöntunar. Hafnar einu stigi og öllum stigum. Vistar og ekki er hægt að afturkalla.';
     begin
         exit(ValueLbl);
     end;
@@ -55,7 +55,7 @@ codeunit 10077113 "Prod Order Replan Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized selection text.</summary>
     procedure GetSelectionDescription(): Text
     var
-        ValueLbl: Label 'Replan one firm planned or released order at no levels. Commits.', Comment = 'is-IS=Endurskipuleggðu eina fastákveðna eða útgefna pöntun án undirstiga. Vistar.';
+        ValueLbl: Label 'Replan one firm planned or released order at no levels. Commits.', Comment = 'is-IS=Endurskipuleggðu eina fastáætlaða eða útgefna pöntun án undirstiga. Vistar.';
     begin
         exit(ValueLbl);
     end;
@@ -181,7 +181,7 @@ codeunit 10077113 "Prod Order Replan Impl ori" implements "Msg Interface ori", "
         PreviousTransactionType: TransactionType;
         Succeeded: Boolean;
         DeniedLbl: Label 'Manufacturing write permission is required to replan a production order.', Comment = 'is-IS=Skrifheimild framleiðslu er áskilin til að endurskipuleggja framleiðslupöntun.';
-        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
+        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
         OmitLbl: Label 'Replan always commits and cannot run with Omit Commit. Nothing was changed.', Comment = 'is-IS=Endurskipulagning vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.';
         OmitNextLbl: Label 'Run the replan as a separate committing operation without Omit Commit.', Comment = 'is-IS=Keyrðu endurskipulagninguna sem aðskilda aðgerð sem vistar, án Omit Commit.';
         DirectionLbl: Label 'direction must be forward or backward.', Comment = 'is-IS=direction verður að vera forward eða backward.';

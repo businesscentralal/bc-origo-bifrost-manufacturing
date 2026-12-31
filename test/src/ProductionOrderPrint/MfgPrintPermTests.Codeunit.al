@@ -43,7 +43,7 @@ codeunit 97612 "Mfg Print Perm Tests ori"
     procedure I27_AC1_WithoutBusinessCentralRoleDenied()
     begin
         Seed();
-        AssertDenied('', true);
+        AssertDenied('', true, 'You do not have permission to read production orders and report selections in Business Central.', 'Þú hefur ekki heimild til að lesa framleiðslupantanir og skýrsluval í Business Central.');
         Fixture.Cleanup(Prefix);
     end;
 
@@ -52,17 +52,38 @@ codeunit 97612 "Mfg Print Perm Tests ori"
     procedure I27_AC6_MissingRightInsideReportDenied()
     begin
         Seed();
-        AssertDenied('Mfg PrtOrd Tst ori', true);
+        // Business Central's own text follows the colon.
+        AssertDenied('Mfg PrtOrd Tst ori', true, 'You do not have permission to print this document: ', 'Þú hefur ekki heimild til að prenta þetta skjal: ');
         Fixture.Cleanup(Prefix);
     end;
 
-    /// <summary>AC6: a Business Central role without the Bifrost Manufacturing read role is refused.</summary>
+    /// <summary>AC6: a Business Central role without the Bifrost Manufacturing read role is refused. Issue 103, AC1 and AC4: the refusal names every permission set that opens printing.</summary>
     [Test]
     procedure I27_AC6_WithoutBifrostReadRoleDenied()
     begin
         Seed();
-        AssertDenied('D365 READ', false);
+        AssertDenied('D365 READ', false, 'The Manufacturing read role is required.', 'Leshlutverk framleiðslu er áskilið.');
         Fixture.Cleanup(Prefix);
+    end;
+
+    /// <summary>Issue 103, AC3: the errors chapter gives the same next step as the refusal, in English in both languages.</summary>
+    [Test]
+    procedure I103_AC3_HelpGivesTheNextStepOfTheRefusal()
+    var
+        Names: JsonArray;
+        Request: JsonObject;
+        LanguageId: Integer;
+        Languages: List of [Integer];
+        Raw: Text;
+    begin
+        Names.Add('Manufacturing.ProductionOrder.Print');
+        Request.Add('messageTypes', Names);
+        Languages.Add(1033);
+        Languages.Add(1039);
+        foreach LanguageId in Languages do begin
+            Data.Invoke("Message Type ori"::"Help.Implementation.Get", Request, LanguageId, true).WriteTo(Raw);
+            Assert.IsTrue(Raw.Contains(DeniedNextStep(1033)), StrSubstNo('The help in language %1 gives the next step of the refusal.', LanguageId));
+        end;
     end;
 
     local procedure Seed()
@@ -101,8 +122,9 @@ codeunit 97612 "Mfg Print Perm Tests ori"
             LowerPermissions.AddPermissionSet('BIFROST Read ori');
     end;
 
-    local procedure AssertDenied(BusinessCentralRole: Code[20]; WithReadRole: Boolean)
+    local procedure AssertDenied(BusinessCentralRole: Code[20]; WithReadRole: Boolean; EnglishError: Text; IcelandicError: Text)
     var
+        ExpectedError: Text;
         Response: JsonObject;
         LanguageId: Integer;
         Languages: List of [Integer];
@@ -114,8 +136,23 @@ codeunit 97612 "Mfg Print Perm Tests ori"
             Response := Print('jobCard', LanguageId);
             LowerPermissions.SetOutsideO365Scope();
             Data.AssertRefusal(Response, 'PermissionDenied');
+            ExpectedError := EnglishError;
+            if LanguageId = 1039 then
+                ExpectedError := IcelandicError;
+            if ExpectedError.EndsWith(': ') then
+                Assert.IsTrue(Data.TextValue(Response, 'error').StartsWith(ExpectedError), Data.TextValue(Response, 'error'))
+            else
+                Assert.AreEqual(ExpectedError, Data.TextValue(Response, 'error'), StrSubstNo('Error text in language %1.', LanguageId));
+            Assert.AreEqual(DeniedNextStep(LanguageId), Data.TextValue(Response, 'nextStep'), StrSubstNo('Next step in language %1.', LanguageId));
             Assert.IsFalse(Response.Contains('contentBase64'), 'A refusal carries no PDF.');
         end;
+    end;
+
+    local procedure DeniedNextStep(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Biddu kerfisstjóra um eitt af heimildasettunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.');
+        exit('Ask an administrator for one of the permission sets BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori, and for a Business Central role that can read production orders and run the report.');
     end;
 
     local procedure Print(DocumentName: Text; LanguageId: Integer): JsonObject

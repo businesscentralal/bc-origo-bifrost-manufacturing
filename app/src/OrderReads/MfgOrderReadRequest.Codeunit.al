@@ -22,7 +22,7 @@ codeunit 10077065 "Mfg Order Read Request ori"
         FinishedLbl: Label 'Component availability is not available for a finished production order.', Comment = 'is-IS=Framboð íhluta er ekki tiltækt fyrir lokið framleiðslupöntun.';
         FinishedNextLbl: Label 'Use a Planned, FirmPlanned or Released order for component availability.', Comment = 'is-IS=Notaðu pöntun í stöðunni Planned, FirmPlanned eða Released fyrir framboð íhluta.';
         PermissionLbl: Label 'The Manufacturing read role is required.', Comment = 'is-IS=Leshlutverk framleiðslu er áskilið.';
-        PermissionNextLbl: Label 'Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.', Comment = 'is-IS=Biddu stjórnanda um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.';
+        PermissionNextLbl: Label 'Ask an administrator to assign the Bifrost Read or Full role with Manufacturing access.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta Bifrost Read eða Full hlutverki með aðgangi að framleiðslu.';
 
     /// <summary>Checks a strict request before reading business data. Refusals never mutate business records.</summary>
     internal procedure Read(var Argument: Record "Message Argument ori"; Availability: Boolean; var Order: Record "Production Order"; var LineNo: Integer; var LocationCode: Code[10]): Boolean

@@ -38,7 +38,7 @@ codeunit 10077118 "Mfg Planning Impl ori" implements "Msg Interface ori", "Msg D
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Carries out accepted production planning suggestions for Planned and Firm Planned orders. Requires expectedCount confirmation. Commits and cannot be undone.', Comment = 'is-IS=Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastákveðnar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.';
+        ValueLbl: Label 'Carries out accepted production planning suggestions for Planned and Firm Planned orders. Requires expectedCount confirmation. Commits and cannot be undone.', Comment = 'is-IS=Framfylgir samþykktum framleiðslutillögum fyrir áætlaðar og fastáætlaðar pantanir. Krefst expectedCount staðfestingar. Vistar og ekki er hægt að afturkalla.';
     begin
         exit(ValueLbl);
     end;
@@ -180,7 +180,7 @@ codeunit 10077118 "Mfg Planning Impl ori" implements "Msg Interface ori", "Msg D
         PreviousTransactionType: TransactionType;
         Succeeded: Boolean;
         DeniedLbl: Label 'Manufacturing write permission is required to carry out production suggestions.', Comment = 'is-IS=Skrifheimild framleiðslu er áskilin til að framfylgja framleiðslutillögum.';
-        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
+        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
         OmitLbl: Label 'Carry out commits and cannot run with Omit Commit. Nothing was changed.', Comment = 'is-IS=Framfylgd vistar og getur ekki keyrt með Omit Commit. Engu var breytt.';
         OmitNextLbl: Label 'Run carry out as a separate operation without Omit Commit.', Comment = 'is-IS=Keyrðu framfylgd sem aðskilda aðgerð án Omit Commit.';
         ConfirmLbl: Label 'Confirm expectedCount %1 before carrying out these production suggestions. Nothing was changed.', Comment = '%1 = unique eligible line count, is-IS=Staðfestu expectedCount %1 áður en þessum framleiðslutillögum er framfylgt. Engu var breytt.';

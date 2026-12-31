@@ -37,7 +37,7 @@ codeunit 10077080 "Prod Jnl Request ori"
         UnknownLbl: Label 'Unknown parameter %1.', Comment = '%1 = parameter, is-IS=Óþekkt færibreyta %1.';
         UnknownNextLbl: Label 'Remove the unknown parameter and use the documented parameters.', Comment = 'is-IS=Fjarlægðu óþekktu færibreytuna og notaðu skjalfestar færibreytur.';
         DeniedLbl: Label 'You need permission to read production orders and to edit item journal lines. Nothing was changed.', Comment = 'is-IS=Þú þarft heimild til að lesa framleiðslupantanir og breyta birgðabókarlínum. Engu var breytt.';
-        DeniedNextLbl: Label 'Ask an administrator for read access to production orders with their lines, components and routing lines, and for edit access to item journal lines.', Comment = 'is-IS=Biddu stjórnanda um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.';
+        DeniedNextLbl: Label 'Ask an administrator for read access to production orders with their lines, components and routing lines, and for edit access to item journal lines.', Comment = 'is-IS=Biddu kerfisstjóra um lesaðgang að framleiðslupöntunum ásamt línum þeirra, íhlutum og leiðarlínum, og um breytingaaðgang að birgðabókarlínum.';
 
     /// <summary>Validates the request and stores it for the boundary. Mode: 0 Get, 1 PreviewPost, 2 Post. Returns false after a response.</summary>
     internal procedure Read(var Argument: Record "Message Argument ori"; Mode: Integer; var ProductionOrder: Record "Production Order"): Boolean

@@ -28,7 +28,7 @@ codeunit 10077129 "Mfg Capacity Post Request ori"
         AmbiguousLbl: Label 'The operation matches more than one routing reference.', Comment = 'is-IS=Aðgerðin samsvarar fleiri en einni leiðartilvísun.';
         ReferenceNextLbl: Label 'Read the order routing and supply routingReferenceNo to select one operation at this center.', Comment = 'is-IS=Lestu leið pöntunarinnar og sendu routingReferenceNo til að velja eina aðgerð á þessari stöð.';
         PermissionLbl: Label 'Manufacturing write and posting permissions are required.', Comment = 'is-IS=Skrif- og bókunarheimildir framleiðslu eru áskildar.';
-        PermissionNextLbl: Label 'Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.', Comment = 'is-IS=Biddu stjórnanda um BIFROST Mfg ori og BIFROST MfgPost ori.';
+        PermissionNextLbl: Label 'Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.', Comment = 'is-IS=Biddu kerfisstjóra um BIFROST Mfg ori og BIFROST MfgPost ori.';
         CountLbl: Label 'Confirm %1 capacity journal lines with expectedCount.', Comment = '%1 = line count, is-IS=Staðfestu %1 afkastabókarlínur með expectedCount.';
         CountNextLbl: Label 'Send the same request with expectedCount equal to %1.', Comment = '%1 = count, is-IS=Sendu sömu beiðni með expectedCount jafnt og %1.';
 

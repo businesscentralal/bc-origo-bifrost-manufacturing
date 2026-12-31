@@ -152,7 +152,7 @@ codeunit 10077132 "Mfg Capacity Calc Impl ori" implements "Msg Interface ori", "
         EndingDate: Date;
         PreviousTransactionType: TransactionType;
         DeniedLbl: Label 'Manufacturing write permission is required to calculate a center calendar.', Comment = 'is-IS=Skrifheimild framleiðslu er áskilin til að reikna dagatal stöðvar.';
-        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
+        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
         OmitLbl: Label 'Calendar calculation always commits and cannot run with Omit Commit. Nothing was changed.', Comment = 'is-IS=Dagatalsútreikningur vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.';
         OmitNextLbl: Label 'Run the calculation as a separate committing operation without Omit Commit.', Comment = 'is-IS=Keyrðu útreikninginn sem aðskilda aðgerð sem vistar, án Omit Commit.';
         BcNextLbl: Label 'Correct the shop calendar or center named in the Business Central error and retry. Nothing was changed.', Comment = 'is-IS=Leiðréttu vinnudagatalið eða stöðina sem Business Central villan nefnir og reyndu aftur. Engu var breytt.';
