@@ -15,7 +15,7 @@ codeunit 10077094 "Prod BOM Copy Impl ori" implements "Msg Interface ori", "Msg 
 
     var
         Contract: Codeunit "Mfg Copy Contract ori";
-        DescriptionLbl: Label 'Copies the lines of a production BOM, or of one version, into a new version that is Under Development.', MaxLength = 250, Comment = 'is-IS=Afritar línur framleiðsluefnislista, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.';
+        DescriptionLbl: Label 'Copies the lines of a production BOM, or of one version, into a new version that is Under Development.', MaxLength = 250, Comment = 'is-IS=Afritar línur framleiðsluuppskriftar, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.';
 
     /// <summary>The type is always available. It does not read a setup table.</summary>
     /// <returns>True.</returns>
@@ -42,7 +42,7 @@ codeunit 10077094 "Prod BOM Copy Impl ori" implements "Msg Interface ori", "Msg 
     /// <returns>Comma-separated keywords.</returns>
     procedure GetKeywords(): Text
     var
-        KeywordsLbl: Label 'production bom, copy bom, bom version, new version, engineering change, copy production bom, version code, starting date', Comment = 'is-IS=framleiðsluefnislisti, afrita efnislista, útgáfa efnislista, ný útgáfa, verkfræðibreyting, afrita framleiðsluefnislista, útgáfunúmer, upphafsdagur';
+        KeywordsLbl: Label 'production bom, copy bom, bom version, new version, engineering change, copy production bom, version code, starting date', Comment = 'is-IS=framleiðsluuppskrift, afrita uppskrift, útgáfa uppskriftar, ný útgáfa, verkfræðibreyting, afrita framleiðsluuppskrift, útgáfunúmer, upphafsdagur';
     begin
         exit(KeywordsLbl);
     end;
@@ -51,7 +51,7 @@ codeunit 10077094 "Prod BOM Copy Impl ori" implements "Msg Interface ori", "Msg 
     /// <returns>When to choose this call.</returns>
     procedure GetSelectionDescription(): Text
     var
-        SelectionLbl: Label 'Copies a production BOM, or one version of it, into a new version that stays Under Development. Send no or systemId, and startingDate. Omit targetVersionCode to take the next number from Version Nos. A code that already exists is refused, and nothing already present is deleted.', Comment = 'is-IS=Afritar framleiðsluefnislista, eða eina útgáfu hans, yfir í nýja útgáfu sem er í þróun. Sendu no eða systemId, og startingDate. Slepptu targetVersionCode til að taka næsta númer úr Version Nos. Númer sem er þegar til er hafnað og engu sem er þegar til er eytt.';
+        SelectionLbl: Label 'Copies a production BOM, or one version of it, into a new version that stays Under Development. Send no or systemId, and startingDate. Omit targetVersionCode to take the next number from Version Nos. A code that already exists is refused, and nothing already present is deleted.', Comment = 'is-IS=Afritar framleiðsluuppskrift, eða eina útgáfu hennar, yfir í nýja útgáfu sem er í þróun. Sendu no eða systemId, og startingDate. Slepptu targetVersionCode til að taka næsta númer úr Version Nos. Númer sem er þegar til er hafnað og engu sem er þegar til er eytt.';
     begin
         exit(SelectionLbl);
     end;

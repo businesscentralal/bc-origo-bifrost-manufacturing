@@ -325,7 +325,7 @@ codeunit 97697 "BOM Rtg Setup Mode Tests ori"
         Assert.IsTrue(ScopeText.ToText().StartsWith('XMFG8 earlier line'), 'Earlier lines are kept.');
         foreach Expected in Lib.ExpectedText(
             'Bifrost Manufacturing:|Status on production BOMs and routings and on their versions|cannot be closed this way|Status, Reopened and Finished Date on production orders stay closed',
-            'Bifröst - framleiðsla:|stöðu framleiðsluefnislista og vinnsluleiða og útgáfna þeirra|Ekki er hægt að loka haus|Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir').Split('|')
+            'Bifröst - framleiðsla:|stöðu framleiðsluuppskrifta og vinnsluleiða og útgáfna þeirra|Ekki er hægt að loka haus|Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir').Split('|')
         do
             Assert.IsTrue(ScopeText.ToText().Contains(Expected), 'Scope text must contain ''' + Expected + ''': ' + ScopeText.ToText());
     end;

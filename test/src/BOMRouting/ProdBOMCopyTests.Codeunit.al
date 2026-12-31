@@ -366,7 +366,7 @@ codeunit 97671 "Prod BOM Copy Tests ori"
         GlobalLanguage(1039);
         AssertContract(Enum::"Message Type ori"::"Manufacturing.ProductionBOM.CopyVersion", 'Manufacturing.ProductionBOM.SetStatus');
         AssertContract(Enum::"Message Type ori"::"Manufacturing.Routing.CopyVersion", 'Manufacturing.Routing.SetStatus');
-        Assert.AreEqual('Afritar línur framleiðsluefnislista, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.', Bom.GetDescription(), 'BOM description 1039');
+        Assert.AreEqual('Afritar línur framleiðsluuppskriftar, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.', Bom.GetDescription(), 'BOM description 1039');
         Assert.AreEqual('Afritar línur, verkfæri, starfsfólk, gæðamælingar og athugasemdir vinnsluleiðar, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.', Routing.GetDescription(), 'routing description 1039');
         GlobalLanguage(PreviousLanguage);
 

@@ -150,13 +150,13 @@ codeunit 97686 "Mfg Planning Test Lib ori"
     end;
 
     /// <summary>Asserts the worksheet and business counts remain unchanged and the refusal is logged with a next step.</summary>
-    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer)
+    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer): JsonObject
     begin
-        Refusal(Payload, Code, LanguageId, false);
+        exit(Refusal(Payload, Code, LanguageId, false));
     end;
 
     /// <summary>Verifies a refusal with an explicit caller Omit Commit setting.</summary>
-    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer; OmitCommit: Boolean)
+    procedure Refusal(Payload: JsonObject; Code: Text; LanguageId: Integer; OmitCommit: Boolean): JsonObject
     var
         Line: Record "Requisition Line";
         Order: Record "Production Order";
@@ -177,6 +177,7 @@ codeunit 97686 "Mfg Planning Test Lib ori"
         Assert.AreEqual(LineCount, Line.Count(), 'Refusal must preserve worksheet lines.');
         Assert.AreEqual(OrderCount, Order.Count(), 'Refusal must preserve production orders.');
         Assert.AreEqual(OrderLineCount, OrderLine.Count(), 'Refusal must preserve production lines.');
+        exit(Response);
     end;
 
     /// <summary>Removes only the owned worksheet and its derived working records.</summary>

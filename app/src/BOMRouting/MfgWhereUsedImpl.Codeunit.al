@@ -11,7 +11,7 @@ codeunit 10077102 "Mfg WhereUsed Impl ori" implements "Msg Interface ori", "Msg 
 
     var
         Contract: Codeunit "Mfg WhereUsed Contract ori";
-        DescriptionLbl: Label 'Finds the assemblies that use an item or production BOM, with levels and required quantities.', MaxLength = 250, Comment = 'is-IS=Finnur samsetningar sem nota vöru eða framleiðsluefnislista, með þrepum og nauðsynlegu magni.';
+        DescriptionLbl: Label 'Finds the assemblies that use an item or production BOM, with levels and required quantities.', MaxLength = 250, Comment = 'is-IS=Finnur samsetningar sem nota vöru eða framleiðsluuppskrift, með þrepum og nauðsynlegu magni.';
 
     /// <summary>The type is always available. It does not read a setup table.</summary>
     /// <returns>True.</returns>
@@ -38,7 +38,7 @@ codeunit 10077102 "Mfg WhereUsed Impl ori" implements "Msg Interface ori", "Msg 
     /// <returns>Comma-separated keywords.</returns>
     procedure GetKeywords(): Text
     var
-        KeywordsLbl: Label 'where used, component, production bom, assembly, multilevel, quantity, engineering', Comment = 'is-IS=hvar notað, íhlutur, framleiðsluefnislisti, samsetning, mörg þrep, magn, verkfræði';
+        KeywordsLbl: Label 'where used, component, production bom, assembly, multilevel, quantity, engineering', Comment = 'is-IS=hvar notað, íhlutur, framleiðsluuppskrift, samsetning, mörg þrep, magn, verkfræði';
     begin
         exit(KeywordsLbl);
     end;
@@ -47,7 +47,7 @@ codeunit 10077102 "Mfg WhereUsed Impl ori" implements "Msg Interface ori", "Msg 
     /// <returns>When to choose this call.</returns>
     procedure GetSelectionDescription(): Text
     var
-        SelectionLbl: Label 'Finds the assemblies using an item or production BOM on a calculation date. Choose multiLevel for indirect usage. Nothing is changed.', Comment = 'is-IS=Finnur samsetningar sem nota vöru eða framleiðsluefnislista á útreikningsdegi. Veldu multiLevel fyrir óbeina notkun. Engu er breytt.';
+        SelectionLbl: Label 'Finds the assemblies using an item or production BOM on a calculation date. Choose multiLevel for indirect usage. Nothing is changed.', Comment = 'is-IS=Finnur samsetningar sem nota vöru eða framleiðsluuppskrift á útreikningsdegi. Veldu multiLevel fyrir óbeina notkun. Engu er breytt.';
     begin
         exit(SelectionLbl);
     end;

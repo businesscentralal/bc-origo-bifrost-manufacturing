@@ -27,12 +27,12 @@ codeunit 10077086 "Mfg BOMRtg Contract ori"
         VersionMissingErr: Label 'Version %1 of %2 %3 was not found.', Comment = '%1 = version code, %2 = production BOM or routing, %3 = number, is-IS=Útgáfa %1 af %2 %3 fannst ekki.';
         VersionMissingNextStepTxt: Label 'Read the versions with Data.Records.Get.', Comment = 'is-IS=Lestu útgáfurnar með Data.Records.Get.';
         CheckFailedNextStepTxt: Label 'Correct the lines with Data.Records.Set and send the same request again.', Comment = 'is-IS=Lagfærðu línurnar með Data.Records.Set og sendu sömu beiðni aftur.';
-        CircularRefExplainTxt: Label 'The production BOM has a circular reference.', Comment = 'is-IS=Framleiðsluefnislistinn hefur hringvísun.';
-        MissingCenterExplainTxt: Label 'The operation uses a work center or machine center that no longer exists.', Comment = 'is-IS=Aðgerðin notar vinnustöð eða vélamiðstöð sem er ekki til lengur.';
+        CircularRefExplainTxt: Label 'The production BOM has a circular reference.', Comment = 'is-IS=Framleiðsluuppskriftin hefur hringvísun.';
+        MissingCenterExplainTxt: Label 'The operation uses a work center or machine center that no longer exists.', Comment = 'is-IS=Aðgerðin notar vinnustöð eða vélastöð sem er ekki til lengur.';
         TerminationExplainTxt: Label 'The number of termination processes must be 1.', Comment = 'is-IS=Fjöldi stöðvunarferla verður að vera 1.';
         StartProcessExplainTxt: Label 'The number of start processes must be 1.', Comment = 'is-IS=Fjöldi ræsiferla verður að vera 1.';
         SequencedExplainTxt: Label 'Not all routing lines are sequenced.', Comment = 'is-IS=Ekki eru allar línur vinnsluleiðarinnar raðaðar.';
-        BlankComponentNoExplainTxt: Label 'No. must have a value on the production BOM line.', Comment = 'is-IS=Nr. verður að hafa gildi á línu framleiðsluefnislistans.';
+        BlankComponentNoExplainTxt: Label 'No. must have a value on the production BOM line.', Comment = 'is-IS=Nr. verður að hafa gildi á línu framleiðsluuppskriftarinnar.';
         UnchangedMsg: Label '%1 %2 already has status %3. Nothing was changed.', Comment = '%1 = production BOM or routing, %2 = number, %3 = status, is-IS=%1 %2 er þegar með stöðuna %3. Engu var breytt.';
         MissingParameterErr: Label 'Parameter %1 is required.', Comment = '%1 = parameter name, is-IS=Færibreyta %1 er nauðsynleg.';
         MissingNextStepTxt: Label 'Send no and status. status is Certified or UnderDevelopment.', Comment = 'is-IS=Sendu no og status. status er Certified eða UnderDevelopment.';
@@ -47,7 +47,7 @@ codeunit 10077086 "Mfg BOMRtg Contract ori"
         PermissionDeniedErr: Label 'You do not have permission to change this %1.', Comment = '%1 = production BOM or routing, is-IS=Þú hefur ekki heimild til að breyta þessu %1.';
         PermissionExpectedTxt: Label 'read and write permission on the manufacturing tables', Comment = 'is-IS=les- og skrifheimild á framleiðslutöflunum';
         PermissionNextStepTxt: Label 'Ask for BIFROST Full ori and the manufacturing table permissions, then send the same request again.', Comment = 'is-IS=Biddu um BIFROST Full ori og heimildir á framleiðslutöflunum og sendu sömu beiðni aftur.';
-        ProductionBomKindLbl: Label 'production BOM', Comment = 'is-IS=framleiðsluefnislisti';
+        ProductionBomKindLbl: Label 'production BOM', Comment = 'is-IS=framleiðsluuppskrift';
         RoutingKindLbl: Label 'routing', Comment = 'is-IS=vinnsluleið';
         CodeExpectedTxt: Label 'text of at most 20 characters', Comment = 'is-IS=texti sem er í mesta lagi 20 stafir';
         StatusExpectedTxt: Label 'Certified or UnderDevelopment', Comment = 'is-IS=Certified eða UnderDevelopment';

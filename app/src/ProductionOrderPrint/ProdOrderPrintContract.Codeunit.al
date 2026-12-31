@@ -95,7 +95,7 @@ codeunit 10077459 "Prod Order Print Contract ori"
     begin
         Effect.Add('effect', 'read');
         Effect.Add('idempotent', true);
-        Effect.Add('permissionSet', 'BIFROST MfgRead ori');
+        Effect.Add('permissionSet', 'BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori');
         Effect.Add('changes', 'Nothing in Business Central changes: whatever the report does is rolled back. output staged stores the PDF as a new staged file on each call.');
         Preconditions.Add('The user has a Business Central role that can read production orders and the other data the report uses.');
         Preconditions.Add('The user can run the report. The right to run it comes from the Business Central role, not from the Bifrost role.');

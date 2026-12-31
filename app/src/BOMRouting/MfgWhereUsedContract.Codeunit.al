@@ -10,9 +10,9 @@ codeunit 10077103 "Mfg WhereUsed Contract ori"
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
         RefusalLbl: Label 'The where-used request cannot use parameter %1.', Comment = '%1 = parameter name, is-IS=Beiðnin um notkun getur ekki notað færibreytuna %1.';
-        NextStepLbl: Label 'Send type item or productionBOM and an existing no. Use a yyyy-mm-dd calculationDate and a boolean multiLevel. Check the component units and BOM structure with Data.Records.Get.', Comment = 'is-IS=Sendu type item eða productionBOM og no sem er til. Notaðu calculationDate á forminu yyyy-mm-dd og multiLevel sem rökgildi. Athugaðu mælieiningar íhluta og gerð efnislista með Data.Records.Get.';
+        NextStepLbl: Label 'Send type item or productionBOM and an existing no. Use a yyyy-mm-dd calculationDate and a boolean multiLevel. Check the component units and BOM structure with Data.Records.Get.', Comment = 'is-IS=Sendu type item eða productionBOM og no sem er til. Notaðu calculationDate á forminu yyyy-mm-dd og multiLevel sem rökgildi. Athugaðu mælieiningar íhluta og gerð framleiðsluuppskriftar með Data.Records.Get.';
         UnknownNextStepLbl: Label 'Remove the undeclared parameter and send the request again.', Comment = 'is-IS=Fjarlægðu óskilgreindu færibreytuna og sendu beiðnina aftur.';
-        PermissionNextStepLbl: Label 'Ask for BIFROST Read ori and permission to read items and production BOMs.', Comment = 'is-IS=Biddu um BIFROST Read ori og heimild til að lesa vörur og framleiðsluefnislista.';
+        PermissionNextStepLbl: Label 'Ask for BIFROST Read ori and permission to read items and production BOMs.', Comment = 'is-IS=Biddu um BIFROST Read ori og heimild til að lesa vörur og framleiðsluuppskriftir.';
         CalculationFailedLbl: Label 'Business Central could not calculate usage: %1', Comment = '%1 = native validation error, is-IS=Business Central gat ekki reiknað notkun: %1';
         ExpectedLbl: Label 'a declared parameter with a valid value', Comment = 'is-IS=skilgreind færibreyta með gildu gildi';
 

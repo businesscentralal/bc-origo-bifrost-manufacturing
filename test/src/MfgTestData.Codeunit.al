@@ -8,6 +8,7 @@ using Microsoft.Manufacturing.Routing;
 using Microsoft.Manufacturing.Setup;
 using Microsoft.Manufacturing.WorkCenter;
 using Origo.Bifrost;
+using System.Security.AccessControl;
 using System.TestLibraries.Utilities;
 using System.Utilities;
 
@@ -200,5 +201,54 @@ codeunit 97607 "Mfg Test Data ori"
         Assert.AreNotEqual('', TextValue(Response, 'error'), 'Refusal must explain the problem.');
         if Code <> 'MultipleErrors' then
             Assert.AreNotEqual('', TextValue(Response, 'nextStep'), 'Refusal must offer recovery guidance.');
+        if Code = 'PermissionDenied' then
+            AssertAssignableSets(Response);
+    end;
+
+    /// <summary>Asserts that an administrator can assign every permission set the answer names.</summary>
+    procedure AssertAssignableSets(Response: JsonObject)
+    var
+        ResponseText: Text;
+        SetName: Text;
+    begin
+        Response.WriteTo(ResponseText);
+        foreach SetName in NamedPermissionSets(ResponseText) do
+            Assert.IsTrue(IsAssignableSet(SetName), 'An administrator cannot assign ''' + SetName + '''. Text: ' + ResponseText);
+    end;
+
+    /// <summary>Returns every "BIFROST ... ori" name in a text, each name once.</summary>
+    procedure NamedPermissionSets(Content: Text) Names: List of [Text]
+    var
+        SetName: Text;
+        Position: Integer;
+        Length: Integer;
+        StartTok: Label 'BIFROST ', Locked = true;
+        EndTok: Label ' ori', Locked = true;
+    begin
+        Position := Content.IndexOf(StartTok);
+        while Position > 0 do begin
+            Content := Content.Substring(Position);
+            Length := Content.IndexOf(EndTok);
+            if Length = 0 then
+                SetName := Content
+            else
+                SetName := Content.Substring(1, Length + StrLen(EndTok) - 1);
+            if not Names.Contains(SetName) then
+                Names.Add(SetName);
+            Content := Content.Substring(StrLen(StartTok) + 1);
+            Position := Content.IndexOf(StartTok);
+        end;
+    end;
+
+    /// <summary>Returns true when the set exists and is assignable; a permission set extension is neither.</summary>
+    procedure IsAssignableSet(SetName: Text): Boolean
+    var
+        PermissionSet: Record "Metadata Permission Set";
+    begin
+        if StrLen(SetName) > MaxStrLen(PermissionSet."Role ID") then
+            exit(false);
+        PermissionSet.SetRange("Role ID", CopyStr(SetName, 1, MaxStrLen(PermissionSet."Role ID")));
+        PermissionSet.SetRange(Assignable, true);
+        exit(not PermissionSet.IsEmpty());
     end;
 }

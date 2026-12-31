@@ -123,7 +123,7 @@ codeunit 10077071 "Mfg ProdJnl Contract ori"
         if Kind < 2 then begin
             Effect.Add('effect', 'read');
             Effect.Add('idempotent', true);
-            Effect.Add('permissionSet', 'BIFROST MfgRead ori');
+            Effect.Add('permissionSet', 'BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori');
             if Kind = 0 then
                 Effect.Add('changes', 'Changes nothing. The journal is built with Business Central and rolled back.')
             else

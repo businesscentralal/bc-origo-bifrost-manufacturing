@@ -202,7 +202,7 @@ codeunit 10077115 "Prod Order Reschedule Impl ori" implements "Msg Interface ori
         PostedFallbackLbl: Label 'Posted output or consumption prevents rescheduling. Nothing was changed.', Comment = 'is-IS=Bókuð afurð eða notkun kemur í veg fyrir endurtímasetningu. Engu var breytt.';
         MultiLbl: Label 'Production order %1 has lower planning levels and cannot be rescheduled. Nothing was changed.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 er með neðri áætlunarstig og ekki er hægt að endurtímasetja hana. Engu var breytt.';
         MultiNextLbl: Label 'Reschedule is available for a single-level order. Replan at no levels only when that operation allows it.', Comment = 'is-IS=Endurtímasetning er í boði fyrir pöntun á einu stigi. Endurskipuleggðu án undirstiga aðeins þegar sú aðgerð leyfir það.';
-        BcNextLbl: Label 'Correct the calendar, routing, BOM or field named in the Business Central error and retry. Nothing was changed.', Comment = 'is-IS=Leiðréttu dagatalið, vinnsluleiðina, efnislistann eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.';
+        BcNextLbl: Label 'Correct the calendar, routing, BOM or field named in the Business Central error and retry. Nothing was changed.', Comment = 'is-IS=Leiðréttu dagatalið, vinnsluleiðina, framleiðsluuppskriftina eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.';
     begin
         Argument.AssertIsLicensed();
         Argument.AssertVersion1();

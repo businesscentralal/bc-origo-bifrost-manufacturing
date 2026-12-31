@@ -27,6 +27,7 @@ codeunit 97666 "BOM Routing Test Lib ori"
 
     var
         Assert: Codeunit "Library Assert";
+        Data: Codeunit "Mfg Test Data ori";
         UomCodeTok: Label 'XMFG8', Locked = true;
         PrefixTok: Label 'XMFG8*', Locked = true;
 
@@ -269,6 +270,8 @@ codeunit 97666 "BOM Routing Test Lib ori"
         Assert.AreEqual('Error', GetText(ResponseJson, 'status'), 'Expected a refusal: ' + ResponseText);
         Assert.AreEqual(ExpectedCode, GetText(ResponseJson, 'code'), 'Unexpected error code: ' + ResponseText);
         Assert.IsTrue(ResponseText.Contains(ExpectedFragment), 'The refusal must contain ''' + ExpectedFragment + ''': ' + ResponseText);
+        if ExpectedCode = 'PermissionDenied' then
+            Data.AssertAssignableSets(ResponseJson);
     end;
 
     /// <summary>Selects the independent expected text for the actual test session language.</summary>

@@ -35,14 +35,14 @@
         </trans-unit>
         <trans-unit id="Codeunit 2938288336 - NamedType 1537389573" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open the Production BOM page in Business Central and set Status to Closed there.</source>
-          <target>Opnaðu síðu framleiðsluefnislistans í Business Central og lokaðu honum þar í reitnum Staða.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu síðu framleiðsluefnislistans í Business Central og lokaðu honum þar í reitnum Staða.</note>
+          <target>Opnaðu síðu framleiðsluuppskriftarinnar í Business Central og lokaðu henni þar í reitnum Staða.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu síðu framleiðsluuppskriftarinnar í Business Central og lokaðu henni þar í reitnum Staða.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType CloseBomNextStepTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2938288336 - NamedType 643905737" size-unit="char" translate="yes" xml:space="preserve">
           <source>A production BOM can only be closed on its page in Business Central. Nothing was changed.</source>
-          <target>Aðeins er hægt að loka framleiðsluefnislista á síðu hans í Business Central. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Aðeins er hægt að loka framleiðsluefnislista á síðu hans í Business Central. Engu var breytt.</note>
+          <target>Aðeins er hægt að loka framleiðsluuppskrift á síðu hennar í Business Central. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðeins er hægt að loka framleiðsluuppskrift á síðu hennar í Business Central. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType ClosedBomErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2938288336 - NamedType 3444623621" size-unit="char" translate="yes" xml:space="preserve">
@@ -71,8 +71,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2938288336 - NamedType 1910414138" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost Manufacturing: Data.Records.Set also writes Status on production BOMs and routings and on their versions, and Business Central runs its certification checks. The header of a production BOM or routing cannot be closed this way; close it on its page in Business Central. Status, Reopened and Finished Date on production orders stay closed.</source>
-          <target>Bifröst - framleiðsla: Data.Records.Set skrifar einnig stöðu framleiðsluefnislista og vinnsluleiða og útgáfna þeirra, og Business Central keyrir staðfestingarathuganir sínar. Ekki er hægt að loka haus framleiðsluefnislista eða vinnsluleiðar með þessum hætti; lokaðu honum á síðu hans í Business Central. Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - framleiðsla: Data.Records.Set skrifar einnig stöðu framleiðsluefnislista og vinnsluleiða og útgáfna þeirra, og Business Central keyrir staðfestingarathuganir sínar. Ekki er hægt að loka haus framleiðsluefnislista eða vinnsluleiðar með þessum hætti; lokaðu honum á síðu hans í Business Central. Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir.</note>
+          <target>Bifröst - framleiðsla: Data.Records.Set skrifar einnig stöðu framleiðsluuppskrifta og vinnsluleiða og útgáfna þeirra, og Business Central keyrir staðfestingarathuganir sínar. Ekki er hægt að loka haus framleiðsluuppskriftar eða vinnsluleiðar með þessum hætti; lokaðu honum á síðu hans í Business Central. Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst - framleiðsla: Data.Records.Set skrifar einnig stöðu framleiðsluuppskrifta og vinnsluleiða og útgáfna þeirra, og Business Central keyrir staðfestingarathuganir sínar. Ekki er hægt að loka haus framleiðsluuppskriftar eða vinnsluleiðar með þessum hætti; lokaðu honum á síðu hans í Business Central. Reitirnir Staða, Enduropnað og Lokið dags. á framleiðslupöntunum eru áfram lokaðir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BOM Routing Restrict ori - NamedType SetupModeScopeTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2336169679 - NamedType 1783714648" size-unit="char" translate="yes" xml:space="preserve">
@@ -107,8 +107,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2336169679 - NamedType 2153863243" size-unit="char" translate="yes" xml:space="preserve">
           <source>Assign the Bifrost Manufacturing permission set to the users and services that call these message types.</source>
-          <target>Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónustna sem kalla á þessar skeytagerðir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Úthlutaðu heimildasettinu Bifröst - framleiðsla til notenda og þjónustna sem kalla á þessar skeytagerðir.</note>
+          <target>Úthlutaðu heimildasamstæðunni Bifröst - framleiðsla til notenda og þjónustna sem kalla á þessar skeytagerðir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Úthlutaðu heimildasamstæðunni Bifröst - framleiðsla til notenda og þjónustna sem kalla á þessar skeytagerðir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg App Status ori - NamedType PermissionNoteLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2336169679 - NamedType 4227937506" size-unit="char" translate="yes" xml:space="preserve">
@@ -137,8 +137,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 3396816333" size-unit="char" translate="yes" xml:space="preserve">
           <source>No. must have a value on the production BOM line.</source>
-          <target>Nr. verður að hafa gildi á línu framleiðsluefnislistans.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Nr. verður að hafa gildi á línu framleiðsluefnislistans.</note>
+          <target>Nr. verður að hafa gildi á línu framleiðsluuppskriftarinnar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Nr. verður að hafa gildi á línu framleiðsluuppskriftarinnar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg BOMRtg Contract ori - NamedType BlankComponentNoExplainTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 4235606804" size-unit="char" translate="yes" xml:space="preserve">
@@ -149,8 +149,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 3785437809" size-unit="char" translate="yes" xml:space="preserve">
           <source>The production BOM has a circular reference.</source>
-          <target>Framleiðsluefnislistinn hefur hringvísun.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðsluefnislistinn hefur hringvísun.</note>
+          <target>Framleiðsluuppskriftin hefur hringvísun.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Framleiðsluuppskriftin hefur hringvísun.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg BOMRtg Contract ori - NamedType CircularRefExplainTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 2941275562" size-unit="char" translate="yes" xml:space="preserve">
@@ -179,8 +179,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 2249102780" size-unit="char" translate="yes" xml:space="preserve">
           <source>The operation uses a work center or machine center that no longer exists.</source>
-          <target>Aðgerðin notar vinnustöð eða vélamiðstöð sem er ekki til lengur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Aðgerðin notar vinnustöð eða vélamiðstöð sem er ekki til lengur.</note>
+          <target>Aðgerðin notar vinnustöð eða vélastöð sem er ekki til lengur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Aðgerðin notar vinnustöð eða vélastöð sem er ekki til lengur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg BOMRtg Contract ori - NamedType MissingCenterExplainTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 4200801003" size-unit="char" translate="yes" xml:space="preserve">
@@ -221,8 +221,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 1776417323" size-unit="char" translate="yes" xml:space="preserve">
           <source>production BOM</source>
-          <target>framleiðsluefnislisti</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluefnislisti</note>
+          <target>framleiðsluuppskrift</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluuppskrift</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg BOMRtg Contract ori - NamedType ProductionBomKindLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3398597949 - NamedType 3831327028" size-unit="char" translate="yes" xml:space="preserve">
@@ -809,8 +809,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 576095305 - NamedType 1776417323" size-unit="char" translate="yes" xml:space="preserve">
           <source>production BOM</source>
-          <target>framleiðsluefnislisti</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluefnislisti</note>
+          <target>framleiðsluuppskrift</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluuppskrift</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Copy Contract ori - NamedType ProductionBomKindLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 576095305 - NamedType 3831327028" size-unit="char" translate="yes" xml:space="preserve">
@@ -983,26 +983,26 @@
         </trans-unit>
         <trans-unit id="Codeunit 976918781 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replaces a component across active production BOMs by creating new versions; existing versions stay unchanged.</source>
-          <target>Skiptir um íhlut í virkum framleiðsluefnislistum með því að búa til nýjar útgáfur; eldri útgáfur haldast óbreyttar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skiptir um íhlut í virkum framleiðsluefnislistum með því að búa til nýjar útgáfur; eldri útgáfur haldast óbreyttar.</note>
+          <target>Skiptir um íhlut í virkum framleiðsluuppskriftum með því að búa til nýjar útgáfur; eldri útgáfur haldast óbreyttar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skiptir um íhlut í virkum framleiðsluuppskriftum með því að búa til nýjar útgáfur; eldri útgáfur haldast óbreyttar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Exchange Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 976918781 - Method 3507224617 - NamedType 3337375434" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 new production BOM versions</source>
-          <target>%1 nýjar útgáfur framleiðsluefnislista</target>
-          <note from="Developer" annotates="general" priority="2">%1 = new version count, is-IS=%1 nýjar útgáfur framleiðsluefnislista</note>
+          <target>%1 nýjar útgáfur framleiðsluuppskrifta</target>
+          <note from="Developer" annotates="general" priority="2">%1 = new version count, is-IS=%1 nýjar útgáfur framleiðsluuppskrifta</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Exchange Impl ori - Method GetConfirmCount - NamedType SummaryLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 976918781 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>exchange component, replace item, production bom, engineering change, new versions, discontinued item</source>
-          <target>skipta um íhlut, skipta út vöru, framleiðsluefnislisti, verkfræðibreyting, nýjar útgáfur, hætt vara</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=skipta um íhlut, skipta út vöru, framleiðsluefnislisti, verkfræðibreyting, nýjar útgáfur, hætt vara</note>
+          <target>skipta um íhlut, skipta út vöru, framleiðsluuppskrift, verkfræðibreyting, nýjar útgáfur, hætt vara</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=skipta um íhlut, skipta út vöru, framleiðsluuppskrift, verkfræðibreyting, nýjar útgáfur, hætt vara</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Exchange Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 976918781 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Replaces a component in new versions of active production BOMs. Preview without expectedCount, then confirm the number of new versions. Existing headers, versions and lines stay unchanged.</source>
-          <target>Skiptir út íhlut í nýjum útgáfum virkra framleiðsluefnislista. Forskoðaðu án expectedCount og staðfestu síðan fjölda nýrra útgáfa. Eldri hausar, útgáfur og línur haldast óbreytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skiptir út íhlut í nýjum útgáfum virkra framleiðsluefnislista. Forskoðaðu án expectedCount og staðfestu síðan fjölda nýrra útgáfa. Eldri hausar, útgáfur og línur haldast óbreytt.</note>
+          <target>Skiptir út íhlut í nýjum útgáfum virkra framleiðsluuppskrifta. Forskoðaðu án expectedCount og staðfestu síðan fjölda nýrra útgáfa. Eldri hausar, útgáfur og línur haldast óbreytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skiptir út íhlut í nýjum útgáfum virkra framleiðsluuppskrifta. Forskoðaðu án expectedCount og staðfestu síðan fjölda nýrra útgáfa. Eldri hausar, útgáfur og línur haldast óbreytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Exchange Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 577088327 - NamedType 3026428548" size-unit="char" translate="yes" xml:space="preserve">
@@ -1013,8 +1013,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 577088327 - NamedType 3306272166" size-unit="char" translate="yes" xml:space="preserve">
           <source>The source version is inactive or the BOM is closed.</source>
-          <target>Upprunaútgáfan er óvirk eða efnislistinn er lokaður.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Upprunaútgáfan er óvirk eða efnislistinn er lokaður.</note>
+          <target>Upprunaútgáfan er óvirk eða framleiðsluuppskriftin er lokuð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Upprunaútgáfan er óvirk eða framleiðsluuppskriftin er lokuð.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Exchange Proc ori - NamedType SkippedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 119456959 - NamedType 650235816" size-unit="char" translate="yes" xml:space="preserve">
@@ -1145,8 +1145,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3166404639 - Method 3571782927 - NamedType 2612954968" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correct the worksheet, referenced order, calendar, routing or BOM named in the error and retry. All selected changes were rolled back.</source>
-          <target>Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða efnislista sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða efnislista sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</note>
+          <target>Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða framleiðsluuppskrift sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða framleiðsluuppskrift sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Impl ori - Method ExecuteBifrostTask - NamedType NativeNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3166404639 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
@@ -1263,17 +1263,17 @@
           <note from="Developer" annotates="general" priority="2">%1 = worksheet line number, is-IS=Vinnublaðslína %1 er ekki til.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NotFoundLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 2945922260" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1361049666 - Method 3735624146 - NamedType 2945922260" size-unit="char" translate="yes" xml:space="preserve">
           <source>No eligible production suggestions were selected. Nothing was changed.</source>
           <target>Engar gildar framleiðslutillögur voru valdar. Engu var breytt.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Engar gildar framleiðslutillögur voru valdar. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NoneLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method RespondNoneEligible - NamedType NoneLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1361049666 - Method 1224498603 - NamedType 533720321" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1361049666 - Method 3735624146 - NamedType 533720321" size-unit="char" translate="yes" xml:space="preserve">
           <source>Review skipped entries, accept supported production suggestions and retry.</source>
           <target>Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method ReadPlan - NamedType NoneNextLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Planning Plan ori - Method RespondNoneEligible - NamedType NoneNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1674002485 - Method 4042794447 - NamedType 1068406684" size-unit="char" translate="yes" xml:space="preserve">
           <source>The eligible worksheet selection changed. Review it and confirm again.</source>
@@ -1295,14 +1295,14 @@
         </trans-unit>
         <trans-unit id="Codeunit 193237593 - NamedType 286034047" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posting denied: missing 'BIFROST MfgPost ori' permission set.</source>
-          <target>Bókun hafnað: vantar heimildasettið 'BIFROST MfgPost ori'.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bókun hafnað: vantar heimildasettið 'BIFROST MfgPost ori'.</note>
+          <target>Bókun hafnað: vantar heimildasamstæðuna 'BIFROST MfgPost ori'.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bókun hafnað: vantar heimildasamstæðuna 'BIFROST MfgPost ori'.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Posting Gate ori - NamedType DeniedLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 193237593 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to assign the BIFROST MfgPost ori permission set.</source>
-          <target>Biddu kerfisstjóra um að úthluta heimildasettinu BIFROST MfgPost ori.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta heimildasettinu BIFROST MfgPost ori.</note>
+          <target>Biddu kerfisstjóra um að úthluta heimildasamstæðunni BIFROST MfgPost ori.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um að úthluta heimildasamstæðunni BIFROST MfgPost ori.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Posting Gate ori - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 678932623 - NamedType 644283978" size-unit="char" translate="yes" xml:space="preserve">
@@ -1559,14 +1559,14 @@
         </trans-unit>
         <trans-unit id="Codeunit 3415044500 - NamedType 680257497" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send type item or productionBOM and an existing no. Use a yyyy-mm-dd calculationDate and a boolean multiLevel. Check the component units and BOM structure with Data.Records.Get.</source>
-          <target>Sendu type item eða productionBOM og no sem er til. Notaðu calculationDate á forminu yyyy-mm-dd og multiLevel sem rökgildi. Athugaðu mælieiningar íhluta og gerð efnislista með Data.Records.Get.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu type item eða productionBOM og no sem er til. Notaðu calculationDate á forminu yyyy-mm-dd og multiLevel sem rökgildi. Athugaðu mælieiningar íhluta og gerð efnislista með Data.Records.Get.</note>
+          <target>Sendu type item eða productionBOM og no sem er til. Notaðu calculationDate á forminu yyyy-mm-dd og multiLevel sem rökgildi. Athugaðu mælieiningar íhluta og gerð framleiðsluuppskriftar með Data.Records.Get.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu type item eða productionBOM og no sem er til. Notaðu calculationDate á forminu yyyy-mm-dd og multiLevel sem rökgildi. Athugaðu mælieiningar íhluta og gerð framleiðsluuppskriftar með Data.Records.Get.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg WhereUsed Contract ori - NamedType NextStepLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3415044500 - NamedType 1202302840" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask for BIFROST Read ori and permission to read items and production BOMs.</source>
-          <target>Biddu um BIFROST Read ori og heimild til að lesa vörur og framleiðsluefnislista.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu um BIFROST Read ori og heimild til að lesa vörur og framleiðsluefnislista.</note>
+          <target>Biddu um BIFROST Read ori og heimild til að lesa vörur og framleiðsluuppskriftir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu um BIFROST Read ori og heimild til að lesa vörur og framleiðsluuppskriftir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg WhereUsed Contract ori - NamedType PermissionNextStepLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3415044500 - NamedType 1805346340" size-unit="char" translate="yes" xml:space="preserve">
@@ -1583,20 +1583,20 @@
         </trans-unit>
         <trans-unit id="Codeunit 1842236166 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finds the assemblies that use an item or production BOM, with levels and required quantities.</source>
-          <target>Finnur samsetningar sem nota vöru eða framleiðsluefnislista, með þrepum og nauðsynlegu magni.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Finnur samsetningar sem nota vöru eða framleiðsluefnislista, með þrepum og nauðsynlegu magni.</note>
+          <target>Finnur samsetningar sem nota vöru eða framleiðsluuppskrift, með þrepum og nauðsynlegu magni.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Finnur samsetningar sem nota vöru eða framleiðsluuppskrift, með þrepum og nauðsynlegu magni.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg WhereUsed Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1842236166 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>where used, component, production bom, assembly, multilevel, quantity, engineering</source>
-          <target>hvar notað, íhlutur, framleiðsluefnislisti, samsetning, mörg þrep, magn, verkfræði</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=hvar notað, íhlutur, framleiðsluefnislisti, samsetning, mörg þrep, magn, verkfræði</note>
+          <target>hvar notað, íhlutur, framleiðsluuppskrift, samsetning, mörg þrep, magn, verkfræði</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=hvar notað, íhlutur, framleiðsluuppskrift, samsetning, mörg þrep, magn, verkfræði</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg WhereUsed Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1842236166 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finds the assemblies using an item or production BOM on a calculation date. Choose multiLevel for indirect usage. Nothing is changed.</source>
-          <target>Finnur samsetningar sem nota vöru eða framleiðsluefnislista á útreikningsdegi. Veldu multiLevel fyrir óbeina notkun. Engu er breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Finnur samsetningar sem nota vöru eða framleiðsluefnislista á útreikningsdegi. Veldu multiLevel fyrir óbeina notkun. Engu er breytt.</note>
+          <target>Finnur samsetningar sem nota vöru eða framleiðsluuppskrift á útreikningsdegi. Veldu multiLevel fyrir óbeina notkun. Engu er breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Finnur samsetningar sem nota vöru eða framleiðsluuppskrift á útreikningsdegi. Veldu multiLevel fyrir óbeina notkun. Engu er breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg WhereUsed Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 283880413 - Method 1223142373 - NamedType 1624787246" size-unit="char" translate="yes" xml:space="preserve">
@@ -1607,38 +1607,38 @@
         </trans-unit>
         <trans-unit id="Codeunit 4095955852 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copies the lines of a production BOM, or of one version, into a new version that is Under Development.</source>
-          <target>Afritar línur framleiðsluefnislista, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Afritar línur framleiðsluefnislista, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.</note>
+          <target>Afritar línur framleiðsluuppskriftar, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Afritar línur framleiðsluuppskriftar, eða einnar útgáfu, yfir í nýja útgáfu sem er í þróun.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod BOM Copy Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4095955852 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>production bom, copy bom, bom version, new version, engineering change, copy production bom, version code, starting date</source>
-          <target>framleiðsluefnislisti, afrita efnislista, útgáfa efnislista, ný útgáfa, verkfræðibreyting, afrita framleiðsluefnislista, útgáfunúmer, upphafsdagur</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluefnislisti, afrita efnislista, útgáfa efnislista, ný útgáfa, verkfræðibreyting, afrita framleiðsluefnislista, útgáfunúmer, upphafsdagur</note>
+          <target>framleiðsluuppskrift, afrita uppskrift, útgáfa uppskriftar, ný útgáfa, verkfræðibreyting, afrita framleiðsluuppskrift, útgáfunúmer, upphafsdagur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluuppskrift, afrita uppskrift, útgáfa uppskriftar, ný útgáfa, verkfræðibreyting, afrita framleiðsluuppskrift, útgáfunúmer, upphafsdagur</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod BOM Copy Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4095955852 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copies a production BOM, or one version of it, into a new version that stays Under Development. Send no or systemId, and startingDate. Omit targetVersionCode to take the next number from Version Nos. A code that already exists is refused, and nothing already present is deleted.</source>
-          <target>Afritar framleiðsluefnislista, eða eina útgáfu hans, yfir í nýja útgáfu sem er í þróun. Sendu no eða systemId, og startingDate. Slepptu targetVersionCode til að taka næsta númer úr Version Nos. Númer sem er þegar til er hafnað og engu sem er þegar til er eytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Afritar framleiðsluefnislista, eða eina útgáfu hans, yfir í nýja útgáfu sem er í þróun. Sendu no eða systemId, og startingDate. Slepptu targetVersionCode til að taka næsta númer úr Version Nos. Númer sem er þegar til er hafnað og engu sem er þegar til er eytt.</note>
+          <target>Afritar framleiðsluuppskrift, eða eina útgáfu hennar, yfir í nýja útgáfu sem er í þróun. Sendu no eða systemId, og startingDate. Slepptu targetVersionCode til að taka næsta númer úr Version Nos. Númer sem er þegar til er hafnað og engu sem er þegar til er eytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Afritar framleiðsluuppskrift, eða eina útgáfu hennar, yfir í nýja útgáfu sem er í þróun. Sendu no eða systemId, og startingDate. Slepptu targetVersionCode til að taka næsta númer úr Version Nos. Númer sem er þegar til er hafnað og engu sem er þegar til er eytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod BOM Copy Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2641729067 - NamedType 3569966352" maxwidth="250" size-unit="char" translate="yes" xml:space="preserve">
           <source>Certifies a production BOM or one of its versions, or sets it back to Under Development, with the standard Business Central checks.</source>
-          <target>Staðfestir framleiðsluefnislista eða útgáfu hans, eða setur hann aftur í þróun, með venjulegum athugunum Business Central.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Staðfestir framleiðsluefnislista eða útgáfu hans, eða setur hann aftur í þróun, með venjulegum athugunum Business Central.</note>
+          <target>Staðfestir framleiðsluuppskrift eða útgáfu hennar, eða setur hana aftur í þróun, með venjulegum athugunum Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðfestir framleiðsluuppskrift eða útgáfu hennar, eða setur hana aftur í þróun, með venjulegum athugunum Business Central.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod BOM Status Impl ori - NamedType DescriptionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2641729067 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>production bom, certify bom, bom status, under development, production bom version, certify production bom, bom certification, set bom status</source>
-          <target>framleiðsluefnislisti, staðfesta efnislista, staða efnislista, í þróun, útgáfa framleiðsluefnislista, staðfesta framleiðsluefnislista, vottun efnislista, setja stöðu efnislista</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluefnislisti, staðfesta efnislista, staða efnislista, í þróun, útgáfa framleiðsluefnislista, staðfesta framleiðsluefnislista, vottun efnislista, setja stöðu efnislista</note>
+          <target>framleiðsluuppskrift, staðfesta uppskrift, staða uppskriftar, í þróun, útgáfa framleiðsluuppskriftar, staðfesta framleiðsluuppskrift, vottun uppskriftar, setja stöðu uppskriftar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðsluuppskrift, staðfesta uppskrift, staða uppskriftar, í þróun, útgáfa framleiðsluuppskriftar, staðfesta framleiðsluuppskrift, vottun uppskriftar, setja stöðu uppskriftar</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod BOM Status Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2641729067 - Method 79446908 - NamedType 895773054" size-unit="char" translate="yes" xml:space="preserve">
           <source>Certify a production BOM, or one version of it, or set it back to Under Development so its lines can be edited. Send no and status Certified or UnderDevelopment. Send versionCode only for one version. Closed is not supported.</source>
-          <target>Staðfestu framleiðsluefnislista, eða eina útgáfu hans, eða settu hann aftur í þróun svo hægt sé að breyta línum hans. Sendu no og status Certified eða UnderDevelopment. Sendu versionCode aðeins fyrir eina útgáfu. Closed er ekki stutt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Staðfestu framleiðsluefnislista, eða eina útgáfu hans, eða settu hann aftur í þróun svo hægt sé að breyta línum hans. Sendu no og status Certified eða UnderDevelopment. Sendu versionCode aðeins fyrir eina útgáfu. Closed er ekki stutt.</note>
+          <target>Staðfestu framleiðsluuppskrift, eða eina útgáfu hennar, eða settu hana aftur í þróun svo hægt sé að breyta línum hennar. Sendu no og status Certified eða UnderDevelopment. Sendu versionCode aðeins fyrir eina útgáfu. Closed er ekki stutt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðfestu framleiðsluuppskrift, eða eina útgáfu hennar, eða settu hana aftur í þróun svo hægt sé að breyta línum hennar. Sendu no og status Certified eða UnderDevelopment. Sendu versionCode aðeins fyrir eina útgáfu. Closed er ekki stutt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod BOM Status Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4057685144 - NamedType 3816182577" size-unit="char" translate="yes" xml:space="preserve">
@@ -1667,8 +1667,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1933967693 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>production journal, output, consumption, proposal, released production order, manufacturing, scrap, run time</source>
-          <target>framleiðslubók, afköst, notkun, tillaga, útgefin framleiðslupöntun, framleiðsla, rýrnun, keyrslutími</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=framleiðslubók, afköst, notkun, tillaga, útgefin framleiðslupöntun, framleiðsla, rýrnun, keyrslutími</note>
+          <target>framleiðslubók, afköst, notkun, tillaga, útgefin framleiðslupöntun, framleiðsla, úrkast, keyrslutími</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=framleiðslubók, afköst, notkun, tillaga, útgefin framleiðslupöntun, framleiðsla, úrkast, keyrslutími</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Get Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1933967693 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
@@ -1703,8 +1703,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1219283663 - Method 1027590672 - NamedType 1290244428" size-unit="char" translate="yes" xml:space="preserve">
           <source>post production journal, post output, post consumption, scrap, run time, setup time, released production order, manufacturing</source>
-          <target>bóka framleiðslubók, bóka afköst, bóka notkun, rýrnun, keyrslutími, uppsetningartími, útgefin framleiðslupöntun, framleiðsla</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=bóka framleiðslubók, bóka afköst, bóka notkun, rýrnun, keyrslutími, uppsetningartími, útgefin framleiðslupöntun, framleiðsla</note>
+          <target>bóka framleiðslubók, bóka afköst, bóka notkun, úrkast, keyrslutími, uppsetningartími, útgefin framleiðslupöntun, framleiðsla</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=bóka framleiðslubók, bóka afköst, bóka notkun, úrkast, keyrslutími, uppsetningartími, útgefin framleiðslupöntun, framleiðsla</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Jnl Post Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1219283663 - Method 79446908 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
@@ -2087,14 +2087,14 @@
         </trans-unit>
         <trans-unit id="Codeunit 1918624465 - Method 36341020 - NamedType 796285598" size-unit="char" translate="yes" xml:space="preserve">
           <source>bomNotCertified: production BOM %1 is not certified</source>
-          <target>bomNotCertified: uppskrift %1 er ekki vottuð</target>
-          <note from="Developer" annotates="general" priority="2">%1 = BOM number, is-IS=bomNotCertified: uppskrift %1 er ekki vottuð</note>
+          <target>bomNotCertified: framleiðsluuppskrift %1 er ekki vottuð</target>
+          <note from="Developer" annotates="general" priority="2">%1 = BOM number, is-IS=bomNotCertified: framleiðsluuppskrift %1 er ekki vottuð</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Demand Plan ori - Method CheckLine - NamedType BomLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1918624465 - Method 36341020 - NamedType 4214491431" size-unit="char" translate="yes" xml:space="preserve">
           <source>Certify the production BOM with Manufacturing.ProductionBOM.SetStatus, then send the request again.</source>
-          <target>Vottaðu uppskriftina með Manufacturing.ProductionBOM.SetStatus og sendu síðan beiðnina aftur.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Vottaðu uppskriftina með Manufacturing.ProductionBOM.SetStatus og sendu síðan beiðnina aftur.</note>
+          <target>Vottaðu framleiðsluuppskriftina með Manufacturing.ProductionBOM.SetStatus og sendu síðan beiðnina aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Vottaðu framleiðsluuppskriftina með Manufacturing.ProductionBOM.SetStatus og sendu síðan beiðnina aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Demand Plan ori - Method CheckLine - NamedType BomNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1918624465 - Method 36341020 - NamedType 2547030786" size-unit="char" translate="yes" xml:space="preserve">
@@ -2159,8 +2159,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1918624465 - Method 1485775229 - NamedType 635097044" size-unit="char" translate="yes" xml:space="preserve">
           <source>Lines need an item replenished by production order, a certified production BOM and routing, a shipment date and an unreserved outstanding quantity.</source>
-          <target>Línur þurfa vöru sem er endurnýjuð með framleiðslupöntun, vottaða uppskrift og leið, afhendingardagsetningu og óframtekið útistandandi magn.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Línur þurfa vöru sem er endurnýjuð með framleiðslupöntun, vottaða uppskrift og leið, afhendingardagsetningu og óframtekið útistandandi magn.</note>
+          <target>Línur þurfa vöru sem er endurnýjuð með framleiðslupöntun, vottaða framleiðsluuppskrift og leið, afhendingardagsetningu og óframtekið útistandandi magn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Línur þurfa vöru sem er endurnýjuð með framleiðslupöntun, vottaða framleiðsluuppskrift og leið, afhendingardagsetningu og óframtekið útistandandi magn.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Demand Plan ori - Method CollectLines - NamedType NothingNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1918624465 - Method 3873177477 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">
@@ -2453,8 +2453,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2653135966 - Method 2786481186 - NamedType 2354419638" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator for one of the permission sets BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori, and for a Business Central role that can read production orders and run the report.</source>
-          <target>Biddu kerfisstjóra um eitt af heimildasettunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um eitt af heimildasettunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</note>
+          <target>Biddu kerfisstjóra um eina af heimildasamstæðunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra um eina af heimildasamstæðunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Print Impl ori - Method Deny - NamedType DeniedNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2653135966 - Method 3571782927 - NamedType 1902837738" size-unit="char" translate="yes" xml:space="preserve">
@@ -2963,8 +2963,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 3571782927 - NamedType 807145736" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correct the calendar, routing, BOM or field named in the Business Central error and retry. Nothing was changed.</source>
-          <target>Leiðréttu dagatalið, vinnsluleiðina, efnislistann eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu dagatalið, vinnsluleiðina, efnislistann eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</note>
+          <target>Leiðréttu dagatalið, vinnsluleiðina, framleiðsluuppskriftina eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu dagatalið, vinnsluleiðina, framleiðsluuppskriftina eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Replan Impl ori - Method ExecuteBifrostTask - NamedType BcNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3677759489 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">
@@ -3149,8 +3149,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 3571782927 - NamedType 807145736" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correct the calendar, routing, BOM or field named in the Business Central error and retry. Nothing was changed.</source>
-          <target>Leiðréttu dagatalið, vinnsluleiðina, efnislistann eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu dagatalið, vinnsluleiðina, efnislistann eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</note>
+          <target>Leiðréttu dagatalið, vinnsluleiðina, framleiðsluuppskriftina eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu dagatalið, vinnsluleiðina, framleiðsluuppskriftina eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Prod Order Reschedule Impl ori - Method ExecuteBifrostTask - NamedType BcNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3151956867 - Method 4077369804 - NamedType 2442600875" size-unit="char" translate="yes" xml:space="preserve">

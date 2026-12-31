@@ -32,8 +32,6 @@ codeunit 10077119 "Mfg Planning Plan ori"
         EmptyLbl: Label 'lineNos must contain at least one line number.', Comment = 'is-IS=lineNos verður að innihalda að minnsta kosti eitt línunúmer.';
         LinesNextLbl: Label 'Send positive integer worksheet line numbers, or omit lineNos to select accepted production suggestions.', Comment = 'is-IS=Sendu jákvæð heiltölulínunúmer vinnublaðs, eða slepptu lineNos til að velja samþykktar framleiðslutillögur.';
         NotFoundLbl: Label 'Worksheet line %1 does not exist.', Comment = '%1 = worksheet line number, is-IS=Vinnublaðslína %1 er ekki til.';
-        NoneLbl: Label 'No eligible production suggestions were selected. Nothing was changed.', Comment = 'is-IS=Engar gildar framleiðslutillögur voru valdar. Engu var breytt.';
-        NoneNextLbl: Label 'Review skipped entries, accept supported production suggestions and retry.', Comment = 'is-IS=Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.';
     begin
         TempEligible.Reset();
         TempEligible.DeleteAll();
@@ -102,10 +100,23 @@ codeunit 10077119 "Mfg Planning Plan ori"
         if Reader.RespondIfErrors(Argument) then
             exit(false);
         if TempEligible.IsEmpty() then begin
-            Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, NoneLbl, '', '', '', NoneNextLbl);
+            RespondNoneEligible(Skipped, Argument);
             exit(false);
         end;
         exit(true);
+    end;
+
+    /// <summary>Refuses a selection without eligible lines and lists the skipped lines as the successful answer does.</summary>
+    local procedure RespondNoneEligible(Skipped: JsonArray; var Argument: Record "Message Argument ori")
+    var
+        Response: JsonObject;
+        NoneLbl: Label 'No eligible production suggestions were selected. Nothing was changed.', Comment = 'is-IS=Engar gildar framleiðslutillögur voru valdar. Engu var breytt.';
+        NoneNextLbl: Label 'Review skipped entries, accept supported production suggestions and retry.', Comment = 'is-IS=Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.';
+    begin
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, NoneLbl, '', '', '', NoneNextLbl);
+        Response := Argument.GetResponseJson();
+        Response.Add('skipped', Skipped);
+        Argument.SetResponseJson(Response);
     end;
 
     local procedure Classify(Line: Record "Requisition Line"; var TempEligible: Record "Requisition Line" temporary; var Skipped: JsonArray; var Argument: Record "Message Argument ori")

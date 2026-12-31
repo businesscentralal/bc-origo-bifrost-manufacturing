@@ -83,7 +83,7 @@ codeunit 10077133 "Mfg Capacity Calc Contract ori"
     begin
         Effect.Add('effect', 'write');
         Effect.Add('idempotent', true);
-        Effect.Add('permissionSet', 'BIFROST MfgFull ori');
+        Effect.Add('permissionSet', 'BIFROST Mfg ori or BIFROST Full ori');
         Effect.Add('changes', 'Deletes and rebuilds the calendar entries of the selected centers in the date range from the shop calendar, as Business Central does, and commits. Running it again gives the same entries. Calculation re-applies absences (the Updated flag) as Business Central does; absence entries are never inserted, deleted or edited by the user-entered fields. Nothing outside the selected centers and dates changes.');
     end;
 
