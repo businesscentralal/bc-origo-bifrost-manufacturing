@@ -37,7 +37,7 @@ codeunit 10077042 "Prod Order Refresh Impl ori" implements "Msg Interface ori", 
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Recalculates the lines, routing and components of a planned or firm planned production order with the standard Business Central refresh.', Comment = 'is-IS=Endurreiknar línur, vinnsluleið og efnisþörf áætlaðrar eða fastákveðinnar framleiðslupöntunar með venjulegri endurnýjun Business Central.';
+        ValueLbl: Label 'Recalculates the lines, routing and components of a planned or firm planned production order with the standard Business Central refresh.', Comment = 'is-IS=Endurreiknar línur, vinnsluleið og efnisþörf áætlaðrar eða fastáætlaðrar framleiðslupöntunar með venjulegri endurnýjun Business Central.';
     begin
         exit(ValueLbl);
     end;
@@ -184,7 +184,7 @@ codeunit 10077042 "Prod Order Refresh Impl ori" implements "Msg Interface ori", 
         CalculateNextLbl: Label 'Enable routing and component calculation or set calculateLines to false.', Comment = 'is-IS=Virkjaðu útreikning vinnsluleiða og efnisþarfar eða stilltu calculateLines á false.';
         ReleasedLbl: Label 'Production order %1 is Released and cannot be refreshed by this message type. Nothing was changed.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 er útgefin og ekki er hægt að endurnýja hana með þessari skilaboðagerð. Engu var breytt.';
         FinishedLbl: Label 'Production order %1 is Finished and cannot be refreshed.', Comment = '%1 = order number, is-IS=Framleiðslupöntun %1 er lokið og ekki er hægt að endurnýja hana.';
-        StatusNextLbl: Label 'Refresh a Planned or FirmPlanned order before releasing it. Released orders are not refreshed by this type.', Comment = 'is-IS=Endurnýjaðu áætlaða eða fastákveðna pöntun áður en hún er gefin út. Þessi gerð endurnýjar ekki útgefnar pantanir.';
+        StatusNextLbl: Label 'Refresh a Planned or FirmPlanned order before releasing it. Released orders are not refreshed by this type.', Comment = 'is-IS=Endurnýjaðu áætlaða eða fastáætlaða pöntun áður en hún er gefin út. Þessi gerð endurnýjar ekki útgefnar pantanir.';
         OmitCommitLbl: Label 'Production order refresh always commits and cannot run with Omit Commit.', Comment = 'is-IS=Endurnýjun framleiðslupöntunar staðfestir alltaf færslur og getur ekki keyrt með Omit Commit.';
         OmitCommitNextLbl: Label 'Run Refresh as a separate committing operation without Omit Commit.', Comment = 'is-IS=Keyrðu Refresh sem aðskilda aðgerð sem staðfestir færslur, án Omit Commit.';
         BcNextLbl: Label 'Inspect the production order, correct the Business Central field, BOM, routing or setup named in the error, and retry.', Comment = 'is-IS=Skoðaðu framleiðslupöntunina, leiðréttu reitinn, framleiðsluuppskriftina, vinnsluleiðina eða uppsetninguna sem Business Central nefnir í villunni og reyndu aftur.';

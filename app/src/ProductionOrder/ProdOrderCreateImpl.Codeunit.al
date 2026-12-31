@@ -37,7 +37,7 @@ codeunit 10077041 "Prod Order Create Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Creates a planned or firm planned production order for an item, with the standard Business Central numbering. Use Refresh to calculate its lines.', Comment = 'is-IS=Stofnar áætlaða eða fastákveðna framleiðslupöntun fyrir vöru með venjulegri númeraröðun Business Central. Notaðu Refresh til að reikna línur hennar.';
+        ValueLbl: Label 'Creates a planned or firm planned production order for an item, with the standard Business Central numbering. Use Refresh to calculate its lines.', Comment = 'is-IS=Stofnar áætlaða eða fastáætlaða framleiðslupöntun fyrir vöru með venjulegri númeraröðun Business Central. Notaðu Refresh til að reikna línur hennar.';
     begin
         exit(ValueLbl);
     end;
@@ -53,7 +53,7 @@ codeunit 10077041 "Prod Order Create Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetSelectionDescription(): Text
     var
-        ValueLbl: Label 'Create a Planned or FirmPlanned header; then use Manufacturing.ProductionOrder.Refresh.', Comment = 'is-IS=Stofnaðu áætlaða eða fastákveðna pöntun; notaðu síðan Manufacturing.ProductionOrder.Refresh.';
+        ValueLbl: Label 'Create a Planned or FirmPlanned header; then use Manufacturing.ProductionOrder.Refresh.', Comment = 'is-IS=Stofnaðu áætlaða eða fastáætlaða pöntun; notaðu síðan Manufacturing.ProductionOrder.Refresh.';
     begin
         exit(ValueLbl);
     end;
@@ -175,7 +175,7 @@ codeunit 10077041 "Prod Order Create Impl ori" implements "Msg Interface ori", "
         StatusText: Text;
         ItemMissingLbl: Label 'Item %1 was not found.', Comment = '%1 = item number, is-IS=Vara %1 fannst ekki.';
         ItemNextLbl: Label 'Read the item list with Data.Records.Get and send a valid sourceNo.', Comment = 'is-IS=Lestu vörulistann með Data.Records.Get og sendu gilt sourceNo.';
-        StatusLbl: Label 'Production orders are created as Planned or Firm Planned. Create the order, refresh it, then change its status to Released.', Comment = 'is-IS=Framleiðslupantanir eru stofnaðar sem áætlaðar eða fastákveðnar. Stofnaðu pöntunina, endurnýjaðu hana og breyttu síðan stöðu hennar í útgefin.';
+        StatusLbl: Label 'Production orders are created as Planned or Firm Planned. Create the order, refresh it, then change its status to Released.', Comment = 'is-IS=Framleiðslupantanir eru stofnaðar sem áætlaðar eða fastáætlaðar. Stofnaðu pöntunina, endurnýjaðu hana og breyttu síðan stöðu hennar í útgefin.';
         StatusNextLbl: Label 'Use Manufacturing.ProductionOrder.Create, Manufacturing.ProductionOrder.Refresh, then Manufacturing.ProductionOrder.ChangeStatus.', Comment = 'is-IS=Notaðu Manufacturing.ProductionOrder.Create, Manufacturing.ProductionOrder.Refresh og síðan Manufacturing.ProductionOrder.ChangeStatus.';
         SeriesLbl: Label 'The production order number series is not configured.', Comment = 'is-IS=Númeraröð framleiðslupantana hefur ekki verið sett upp.';
         SeriesNextLbl: Label 'Set the production order number series in Manufacturing Setup.', Comment = 'is-IS=Settu upp númeraröð framleiðslupantana í framleiðslugrunni.';

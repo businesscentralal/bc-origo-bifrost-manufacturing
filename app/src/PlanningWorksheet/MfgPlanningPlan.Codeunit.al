@@ -28,7 +28,7 @@ codeunit 10077119 "Mfg Planning Plan ori"
         WorksheetLbl: Label 'The planning worksheet does not exist.', Comment = 'is-IS=Áætlunarvinnublaðið er ekki til.';
         WorksheetNextLbl: Label 'Read the planning worksheet template and batch names with Data.Records.Get.', Comment = 'is-IS=Lestu heiti sniðmáts og keyrslu áætlunarvinnublaðs með Data.Records.Get.';
         StatusLbl: Label 'prodOrderStatus must be Planned or FirmPlanned.', Comment = 'is-IS=prodOrderStatus verður að vera Planned eða FirmPlanned.';
-        StatusNextLbl: Label 'Send Planned or FirmPlanned, or omit prodOrderStatus to create Firm Planned orders. Existing order status stays unchanged.', Comment = 'is-IS=Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastákveðnar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.';
+        StatusNextLbl: Label 'Send Planned or FirmPlanned, or omit prodOrderStatus to create Firm Planned orders. Existing order status stays unchanged.', Comment = 'is-IS=Sendu Planned eða FirmPlanned, eða slepptu prodOrderStatus til að stofna fastáætlaðar pantanir. Staða fyrirliggjandi pöntunar helst óbreytt.';
         EmptyLbl: Label 'lineNos must contain at least one line number.', Comment = 'is-IS=lineNos verður að innihalda að minnsta kosti eitt línunúmer.';
         LinesNextLbl: Label 'Send positive integer worksheet line numbers, or omit lineNos to select accepted production suggestions.', Comment = 'is-IS=Sendu jákvæð heiltölulínunúmer vinnublaðs, eða slepptu lineNos til að velja samþykktar framleiðslutillögur.';
         NotFoundLbl: Label 'Worksheet line %1 does not exist.', Comment = '%1 = worksheet line number, is-IS=Vinnublaðslína %1 er ekki til.';
@@ -118,7 +118,7 @@ codeunit 10077119 "Mfg Planning Plan ori"
         OtherNextLbl: Label 'Use Inventory.PlanningWorksheet.CarryOut for purchase, transfer and assembly suggestions.', Comment = 'is-IS=Notaðu Inventory.PlanningWorksheet.CarryOut fyrir innkaupa-, flutnings- og samsetningartillögur.';
         CancelLbl: Label 'Cancel and unsupported suggestions are excluded because production orders and lines must be kept.', Comment = 'is-IS=Afturköllun og óstuddar tillögur eru undanskildar því varðveita verður framleiðslupantanir og línur.';
         ManualNextLbl: Label 'Review and handle this suggestion manually in Business Central.', Comment = 'is-IS=Farðu yfir og afgreiddu þessa tillögu handvirkt í Business Central.';
-        ReleasedLbl: Label 'A selected suggestion targets an order outside Planned and Firm Planned. Nothing was changed.', Comment = 'is-IS=Valin tillaga vísar í pöntun sem er hvorki áætluð né fastákveðin. Engu var breytt.';
+        ReleasedLbl: Label 'A selected suggestion targets an order outside Planned and Firm Planned. Nothing was changed.', Comment = 'is-IS=Valin tillaga vísar í pöntun sem er hvorki áætluð né fastáætluð. Engu var breytt.';
         ReleasedNextLbl: Label 'Use Manufacturing.ProductionOrder.Reschedule for supported date changes; otherwise handle the order manually in Business Central.', Comment = 'is-IS=Notaðu Manufacturing.ProductionOrder.Reschedule fyrir studdar dagsetningarbreytingar; annars skaltu afgreiða pöntunina handvirkt í Business Central.';
         MissingLbl: Label 'The referenced production order or line no longer exists.', Comment = 'is-IS=Framleiðslupöntunin eða línan sem vísað er í er ekki lengur til.';
     begin

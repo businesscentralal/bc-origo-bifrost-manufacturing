@@ -43,7 +43,7 @@ codeunit 10077084 "Prod Order Demand Plan ori" implements "Msg Confirm ori"
         Gate: Record "Mfg Write Gate ori";
         PostingGate: Codeunit "Mfg Posting Gate ori";
         DeniedLbl: Label 'Manufacturing write permission is required to create production orders.', Comment = 'is-IS=Skrifheimild framleiðslu er áskilin til að stofna framleiðslupantanir.';
-        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
+        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
     begin
         if not Gate.WritePermission() then begin
             Argument.RespondWithError("Bifrost Error Code ori"::PermissionDenied, DeniedLbl, '', '', 'BIFROST Mfg ori', DeniedNextLbl);

@@ -33,7 +33,7 @@ codeunit 97626 "Mfg Status Contract Tests ori"
         FinishDescription := 'Finishes a released production order: posts backward-flushed consumption, adjusts work in process and moves the order to Finished. Commits and cannot be undone.';
         CheckFinishDescription := 'Shows what would block or warn when a released production order is finished. Changes nothing.';
         if GlobalLanguage() = 1039 then begin
-            ChangeStatusDescription := 'Breytir stöðu framleiðslupöntunar í fastákveðna eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.';
+            ChangeStatusDescription := 'Breytir stöðu framleiðslupöntunar í fastáætlaða eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.';
             FinishDescription := 'Lýkur útgefinni framleiðslupöntun: bókar afturvirka notkun, jafnar vinnu í vinnslu og færir pöntunina í stöðuna lokið. Framkvæmir Commit og ekki er hægt að afturkalla.';
             CheckFinishDescription := 'Sýnir hvað myndi hindra eða vara við þegar útgefinni framleiðslupöntun er lokið. Breytir engu.';
         end;

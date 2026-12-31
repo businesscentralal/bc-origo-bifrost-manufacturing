@@ -150,7 +150,7 @@ codeunit 10077059 "Prod Ord Fin Check Impl ori" implements "Msg Interface ori", 
         Blockers: JsonArray;
         Warnings: JsonArray;
         PermissionDeniedLbl: Label 'Read access to production orders, their lines and components is required.', Comment = 'is-IS=Lesheimild á framleiðslupantanir, línur þeirra og íhluti er nauðsynleg.';
-        PermissionNextLbl: Label 'Ask an administrator for read access to production orders, their lines and components.', Comment = 'is-IS=Biddu stjórnanda um lesheimild á framleiðslupantanir, línur þeirra og íhluti.';
+        PermissionNextLbl: Label 'Ask an administrator for read access to production orders, their lines and components.', Comment = 'is-IS=Biddu kerfisstjóra um lesheimild á framleiðslupantanir, línur þeirra og íhluti.';
     begin
         Argument.AssertIsLicensed();
         Argument.AssertVersion1();

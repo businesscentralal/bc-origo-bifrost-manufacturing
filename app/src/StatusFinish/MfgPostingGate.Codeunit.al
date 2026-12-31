@@ -9,7 +9,7 @@ codeunit 10077053 "Mfg Posting Gate ori"
 
     var
         DeniedLbl: Label 'Posting denied: missing ''BIFROST MfgPost ori'' permission set.', Comment = 'is-IS=Bókun hafnað: vantar heimildasettið ''BIFROST MfgPost ori''.';
-        DeniedNextLbl: Label 'Ask an administrator to assign the BIFROST MfgPost ori permission set.', Comment = 'is-IS=Biddu stjórnanda um að úthluta heimildasettinu BIFROST MfgPost ori.';
+        DeniedNextLbl: Label 'Ask an administrator to assign the BIFROST MfgPost ori permission set.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta heimildasettinu BIFROST MfgPost ori.';
 
     /// <summary>Returns true when the caller holds write permission on the posting token.</summary>
     internal procedure HasPostingPermission(): Boolean

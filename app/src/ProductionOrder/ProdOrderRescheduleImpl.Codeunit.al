@@ -39,7 +39,7 @@ codeunit 10077115 "Prod Order Reschedule Impl ori" implements "Msg Interface ori
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Moves the due date or starting date-time of one firm planned or released production order or one of its lines, then recalculates routing, capacity and component dates. Commits.', Comment = 'is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastákveðinnar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.';
+        ValueLbl: Label 'Moves the due date or starting date-time of one firm planned or released production order or one of its lines, then recalculates routing, capacity and component dates. Commits.', Comment = 'is-IS=Færir gjalddaga eða upphafsdagsetningu einnar fastáætlaðrar eða útgefinnar framleiðslupöntunar eða einnar línu og endurreiknar vinnsluleið, afköst og efnisdagsetningar. Vistar.';
     begin
         exit(ValueLbl);
     end;
@@ -55,7 +55,7 @@ codeunit 10077115 "Prod Order Reschedule Impl ori" implements "Msg Interface ori
     /// <summary>Returns localized selection text.</summary>
     procedure GetSelectionDescription(): Text
     var
-        ValueLbl: Label 'Move the dates of one firm planned or released order or line. Commits.', Comment = 'is-IS=Færðu dagsetningar einnar fastákveðinnar eða útgefinnar pöntunar eða línu. Vistar.';
+        ValueLbl: Label 'Move the dates of one firm planned or released order or line. Commits.', Comment = 'is-IS=Færðu dagsetningar einnar fastáætlaðrar eða útgefinnar pöntunar eða línu. Vistar.';
     begin
         exit(ValueLbl);
     end;
@@ -181,7 +181,7 @@ codeunit 10077115 "Prod Order Reschedule Impl ori" implements "Msg Interface ori
         PreviousTransactionType: TransactionType;
         Succeeded: Boolean;
         DeniedLbl: Label 'Manufacturing write permission is required to reschedule a production order.', Comment = 'is-IS=Skrifheimild framleiðslu er áskilin til að endurtímasetja framleiðslupöntun.';
-        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu stjórnanda um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
+        DeniedNextLbl: Label 'Ask an administrator to assign BIFROST Mfg ori or BIFROST Full ori.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta BIFROST Mfg ori eða BIFROST Full ori.';
         OmitLbl: Label 'Reschedule always commits and cannot run with Omit Commit. Nothing was changed.', Comment = 'is-IS=Endurtímasetning vistar alltaf og getur ekki keyrt með Omit Commit. Engu var breytt.';
         OmitNextLbl: Label 'Run the reschedule as a separate committing operation without Omit Commit.', Comment = 'is-IS=Keyrðu endurtímasetninguna sem aðskilda aðgerð sem vistar, án Omit Commit.';
         DirectionLbl: Label 'direction must be forward or backward.', Comment = 'is-IS=direction verður að vera forward eða backward.';

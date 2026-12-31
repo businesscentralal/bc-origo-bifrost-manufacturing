@@ -34,7 +34,7 @@ codeunit 10077055 "Prod Order Status Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized catalogue text.</summary>
     procedure GetDescription(): Text[250]
     var
-        ValueLbl: Label 'Changes the status of a production order to Firm Planned or Released with the standard Business Central status change. Commits.', Comment = 'is-IS=Breytir stöðu framleiðslupöntunar í fastákveðna eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.';
+        ValueLbl: Label 'Changes the status of a production order to Firm Planned or Released with the standard Business Central status change. Commits.', Comment = 'is-IS=Breytir stöðu framleiðslupöntunar í fastáætlaða eða útgefna með venjulegri stöðubreytingu Business Central. Framkvæmir Commit.';
     begin
         exit(ValueLbl);
     end;
@@ -42,7 +42,7 @@ codeunit 10077055 "Prod Order Status Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized catalogue keywords.</summary>
     procedure GetKeywords(): Text
     var
-        KeywordsLbl: Label 'production order, manufacturing, status, firm planned, release, flushing', Comment = 'is-IS=framleiðslupöntun, framleiðsla, staða, fastákveðin, útgefa, afturvirk og framvirk notkun';
+        KeywordsLbl: Label 'production order, manufacturing, status, firm planned, release, flushing', Comment = 'is-IS=framleiðslupöntun, framleiðsla, staða, fastáætluð, útgefa, afturvirk og framvirk notkun';
     begin
         exit(KeywordsLbl);
     end;
@@ -50,7 +50,7 @@ codeunit 10077055 "Prod Order Status Impl ori" implements "Msg Interface ori", "
     /// <summary>Returns localized selection text.</summary>
     procedure GetSelectionDescription(): Text
     var
-        ValueLbl: Label 'Move a production order to Firm Planned or Released. Commits.', Comment = 'is-IS=Færðu framleiðslupöntun í fastákveðna eða útgefna. Framkvæmir Commit.';
+        ValueLbl: Label 'Move a production order to Firm Planned or Released. Commits.', Comment = 'is-IS=Færðu framleiðslupöntun í fastáætlaða eða útgefna. Framkvæmir Commit.';
     begin
         exit(ValueLbl);
     end;
