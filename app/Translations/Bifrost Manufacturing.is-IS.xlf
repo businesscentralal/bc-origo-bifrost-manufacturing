@@ -1462,9 +1462,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Reverse Plan ori - NamedType MissingLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 2612954968" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Correct the condition named by Business Central and retry. For a last operation, reverse its output item entry; for a Finished order use Manufacturing.ProductionOrder.Reopen. Nothing was changed.</source>
-          <target>Leiðréttu skilyrðið sem Business Central nefnir og reyndu aftur. Fyrir síðustu aðgerð skaltu bakfæra afkastafærslu vörunnar; fyrir lokna pöntun skaltu nota Manufacturing.ProductionOrder.Reopen. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu skilyrðið sem Business Central nefnir og reyndu aftur. Fyrir síðustu aðgerð skaltu bakfæra afkastafærslu vörunnar; fyrir lokna pöntun skaltu nota Manufacturing.ProductionOrder.Reopen. Engu var breytt.</note>
+          <source>Correct the condition named by Business Central and retry. For a last operation with output, reverse its output item entry; for a Finished order use Manufacturing.ProductionOrder.Reopen. Nothing was changed.</source>
+          <target>Leiðréttu skilyrðið sem Business Central nefnir og reyndu aftur. Fyrir síðustu aðgerð með afköstum skaltu bakfæra afkastafærslu vörunnar; fyrir lokna pöntun skaltu nota Manufacturing.ProductionOrder.Reopen. Engu var breytt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu skilyrðið sem Business Central nefnir og reyndu aftur. Fyrir síðustu aðgerð með afköstum skaltu bakfæra afkastafærslu vörunnar; fyrir lokna pöntun skaltu nota Manufacturing.ProductionOrder.Reopen. Engu var breytt.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mfg Reverse Plan ori - NamedType NativeNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3426494485 - NamedType 704880291" size-unit="char" translate="yes" xml:space="preserve">

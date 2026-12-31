@@ -457,6 +457,195 @@ codeunit 97653 "Mfg Reverse Tests ori"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmNative,MessageNative')]
+    procedure Issue107_LastOperationRunTimeOnly_1033()
+    begin
+        LastOperationTimeOnly('runTime', 1033);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmNative,MessageNative')]
+    procedure Issue107_LastOperationRunTimeOnly_1039()
+    begin
+        LastOperationTimeOnly('runTime', 1039);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmNative,MessageNative')]
+    procedure Issue107_LastOperationSetupTimeOnly_1033()
+    begin
+        LastOperationTimeOnly('setupTime', 1033);
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmNative,MessageNative')]
+    procedure Issue107_LastOperationSetupTimeOnly_1039()
+    begin
+        LastOperationTimeOnly('setupTime', 1039);
+    end;
+
+    local procedure LastOperationTimeOnly(TimeField: Text; LanguageId: Integer)
+    var
+        Order: Record "Production Order";
+        Line: Record "Prod. Order Line";
+        Original: Record "Capacity Ledger Entry";
+        Correction: Record "Capacity Ledger Entry";
+        ItemEntry: Record "Item Ledger Entry";
+        Response: JsonObject;
+        Request: JsonObject;
+        Row: JsonObject;
+        Token: JsonToken;
+        ItemCount: Integer;
+        Before: Text;
+        Raw: Text;
+    begin
+        Lib.Seed('X25REV', false, Order);
+        PostTimeOnly(Order, TimeField, LanguageId);
+        Original.SetRange("Order No.", Order."No.");
+        Assert.AreEqual(1, Original.Count(), 'One time-only capacity entry.');
+        Original.FindFirst();
+        Assert.AreEqual(0, Original."Output Quantity", 'No output was posted.');
+        ItemCount := ItemEntry.Count();
+        Request := CapacityRequest(Order, Original."Entry No.");
+
+        Before := Lib.Snapshot();
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.Output.Reverse", Request, LanguageId, false);
+        Response.WriteTo(Raw);
+        Assert.AreEqual('ConfirmationRequired', Data.TextValue(Response, 'code'), Raw);
+        Assert.AreEqual('1', Data.TextValue(Response, 'expected'), 'The preview counts the one selected entry.');
+        Assert.AreEqual(Before, Lib.Snapshot(), 'The preview posts nothing.');
+
+        Request.Add('expectedCount', 1);
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.Output.Reverse", Request, LanguageId, false);
+        Response.WriteTo(Raw);
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), Raw);
+        Row := CapacityRow(Response);
+        Response.Get('reversed', Token);
+        Assert.AreEqual(0, Token.AsArray().Count(), 'No item entry is corrected.');
+        Assert.AreEqual(Original."Entry No.", Data.NumberValue(Row, 'originalEntryNo'), 'The answer names the original capacity entry.');
+        Correction.Get(Data.NumberValue(Row, 'newEntryNo'));
+        Original.Get(Original."Entry No.");
+        Assert.AreEqual(2, Original.Count(), 'One new capacity entry.');
+        Assert.AreNotEqual(0, Original.Quantity, 'The fixture posted capacity time.');
+        Assert.AreEqual(-Original.Quantity, Correction.Quantity, 'Negative capacity time.');
+        Assert.AreEqual(-Original."Setup Time", Correction."Setup Time", 'Negative setup time.');
+        Assert.AreEqual(-Original."Run Time", Correction."Run Time", 'Negative run time.');
+        Assert.AreEqual(Original."Posting Date", Correction."Posting Date", 'Same posting date.');
+        Assert.AreEqual(Original."Document No.", Correction."Document No.", 'Same document.');
+        Assert.AreEqual(Original."Operation No.", Correction."Operation No.", 'Same operation.');
+        Assert.AreEqual(Original."Dimension Set ID", Correction."Dimension Set ID", 'Same dimensions.');
+        Assert.IsTrue(Original.Reversed, 'The original is marked Reversed.');
+        Assert.IsTrue(Correction.Reversed, 'The correction is marked Reversed.');
+        Assert.AreEqual(Correction."Entry No.", Original."Reversed by Entry No.", 'The original points to the correction.');
+        Assert.AreEqual(Original."Entry No.", Correction."Reversed Entry No.", 'The correction points to the original.');
+        Assert.AreEqual(ItemCount, ItemEntry.Count(), 'No item ledger entry is posted.');
+        Line.Get(Order.Status, Order."No.", 10000);
+        Assert.AreEqual(10, Line."Remaining Quantity", 'Remaining output is unchanged.');
+        Lib.Cleanup('X25REV');
+        Commit();
+    end;
+
+    [Test]
+    procedure Issue107_LastOperationWithOutputSameAnswerBothCalls_1033()
+    begin
+        LastOperationWithOutput(1033, 'Reverse the last operation through its output item ledger entry.', 'For a last operation with output, reverse its output item entry');
+    end;
+
+    [Test]
+    procedure Issue107_LastOperationWithOutputSameAnswerBothCalls_1039()
+    begin
+        LastOperationWithOutput(1039, 'Bakfærðu síðustu aðgerð í gegnum afkastafærslu vörunnar.', 'Fyrir síðustu aðgerð með afköstum skaltu bakfæra afkastafærslu vörunnar');
+    end;
+
+    local procedure LastOperationWithOutput(LanguageId: Integer; ExpectedError: Text; ExpectedNextStep: Text)
+    var
+        Order: Record "Production Order";
+        Capacity: Record "Capacity Ledger Entry";
+        Request: JsonObject;
+        Preview: JsonObject;
+        Confirmed: JsonObject;
+    begin
+        Lib.Seed('X25REV', false, Order);
+        Lib.PostOrder(Order);
+        Capacity.SetRange("Order No.", Order."No.");
+        Capacity.FindFirst();
+        Assert.AreNotEqual(0, Capacity."Output Quantity", 'The entry has output.');
+        Request := CapacityRequest(Order, Capacity."Entry No.");
+        Preview := Refusal("Message Type ori"::"Manufacturing.Output.Reverse", Request, 'PreconditionFailed', LanguageId);
+        Request.Add('expectedCount', 1);
+        Confirmed := Refusal("Message Type ori"::"Manufacturing.Output.Reverse", Request, 'PreconditionFailed', LanguageId);
+        Assert.AreEqual(ExpectedError, Data.TextValue(Preview, 'error'), 'Translated refusal.');
+        Assert.IsTrue(Data.TextValue(Preview, 'nextStep').Contains(ExpectedNextStep), Data.TextValue(Preview, 'nextStep'));
+        Assert.AreEqual('capacityLedgerEntryNos', Data.TextValue(Preview, 'parameter'), 'Parameter unchanged.');
+        Assert.AreEqual(Data.TextValue(Preview, 'error'), Data.TextValue(Confirmed, 'error'), 'Same refusal from both calls.');
+        Assert.AreEqual(Data.TextValue(Preview, 'parameter'), Data.TextValue(Confirmed, 'parameter'), 'Same parameter from both calls.');
+        Assert.AreEqual(Data.TextValue(Preview, 'nextStep'), Data.TextValue(Confirmed, 'nextStep'), 'Same next step from both calls.');
+        Lib.Cleanup('X25REV');
+        Commit();
+    end;
+
+    [Test]
+    procedure Issue107_HelpStatesLastOperationTimeOnlyRule()
+    var
+        Contract: Interface "Msg Contract ori";
+        Kind: Enum "Message Type ori";
+        Parameters: JsonArray;
+        Errors: JsonArray;
+        Overview: Text;
+        Notes: Text;
+        Part: Text;
+    begin
+        Kind := Kind::"Manufacturing.Output.Reverse";
+        Contract := Kind;
+        Assert.IsTrue(Contract.GetParameters(Parameters), 'parameters');
+        Assert.IsTrue(Contract.GetErrors(Errors), 'errors');
+        Assert.IsTrue(Contract.GetOverview(Overview), 'overview');
+        Assert.IsTrue(Contract.GetNotes(Notes), 'notes');
+        Parameters.WriteTo(Part);
+        Assert.IsTrue(Part.Contains('last-operation time posted without output'), Part);
+        Assert.IsTrue(Part.Contains('last-operation capacity with output'), Part);
+        Errors.WriteTo(Part);
+        Assert.IsTrue(Part.Contains('last-operation capacity with output'), Part);
+        Assert.IsTrue(Overview.Contains('last-operation capacity entries without output'), Overview);
+        Assert.IsTrue(Notes.Contains('Last-operation time without output is reversed by its capacity entry.'), Notes);
+    end;
+
+    local procedure PostTimeOnly(Order: Record "Production Order"; TimeField: Text; LanguageId: Integer)
+    var
+        Line: JsonObject;
+        Payload: JsonObject;
+        Rows: JsonArray;
+        Response: JsonObject;
+        Raw: Text;
+    begin
+        Line.Add('type', 'workCenter');
+        Line.Add('no', Order."No.");
+        Line.Add('postingDate', Format(WorkDate(), 0, 9));
+        Line.Add('documentNo', Order."No.");
+        Line.Add(TimeField, 0.5);
+        Line.Add('prodOrderNo', Order."No.");
+        Line.Add('operationNo', '10');
+        Rows.Add(Line);
+        Payload.Add('lines', Rows);
+        Payload.Add('expectedCount', 1);
+        Response := Data.Invoke("Message Type ori"::"Manufacturing.CapacityJournal.Post", Payload, LanguageId, false);
+        Response.WriteTo(Raw);
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), Raw);
+        Commit();
+    end;
+
+    local procedure CapacityRequest(Order: Record "Production Order"; EntryNo: Integer): JsonObject
+    var
+        Result: JsonObject;
+        Entries: JsonArray;
+    begin
+        Result.Add('prodOrderNo', Order."No.");
+        Entries.Add(EntryNo);
+        Result.Add('capacityLedgerEntryNos', Entries);
+        exit(Result);
+    end;
+
+    [Test]
     procedure AC03_AC04_ConsumptionInvalidAndConfirmation()
     var
         Order: Record "Production Order";
