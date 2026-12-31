@@ -21,7 +21,7 @@ codeunit 10077110 "Mfg Reverse Plan ori"
         ReopenLbl: Label 'Use Manufacturing.ProductionOrder.Reopen for a Finished order, or release the order before retrying.', Comment = 'is-IS=Notaðu Manufacturing.ProductionOrder.Reopen fyrir lokna pöntun eða gefðu pöntunina út áður en þú reynir aftur.';
         CountLbl: Label 'Confirm the number of selected ledger entries with expectedCount.', Comment = 'is-IS=Staðfestu fjölda valinna vöru- eða afkastafærslna með expectedCount.';
         CountNextLbl: Label 'Send the same request with expectedCount equal to %1.', Comment = '%1 = selected entry count, is-IS=Sendu sömu beiðni með expectedCount jafnt og %1.';
-        NativeNextLbl: Label 'Correct the condition named by Business Central and retry. For a last operation, reverse its output item entry; for a Finished order use Manufacturing.ProductionOrder.Reopen. Nothing was changed.', Comment = 'is-IS=Leiðréttu skilyrðið sem Business Central nefnir og reyndu aftur. Fyrir síðustu aðgerð skaltu bakfæra afkastafærslu vörunnar; fyrir lokna pöntun skaltu nota Manufacturing.ProductionOrder.Reopen. Engu var breytt.';
+        NativeNextLbl: Label 'Correct the condition named by Business Central and retry. For a last operation with output, reverse its output item entry; for a Finished order use Manufacturing.ProductionOrder.Reopen. Nothing was changed.', Comment = 'is-IS=Leiðréttu skilyrðið sem Business Central nefnir og reyndu aftur. Fyrir síðustu aðgerð með afköstum skaltu bakfæra afkastafærslu vörunnar; fyrir lokna pöntun skaltu nota Manufacturing.ProductionOrder.Reopen. Engu var breytt.';
 
     /// <summary>Reads both entry lists, checks permissions and resolves agreeing order identifiers.</summary>
     internal procedure Prepare(var Argument: Record "Message Argument ori"; var Order: Record "Production Order"; var Items: List of [Integer]; var Capacity: List of [Integer]): Boolean
@@ -183,7 +183,8 @@ codeunit 10077110 "Mfg Reverse Plan ori"
                 Routing.SetRange(Type, CapacityEntry.Type);
                 Routing.SetRange("Operation No.", CapacityEntry."Operation No.");
                 Routing.SetRange("Next Operation No.", '');
-                if not Routing.IsEmpty() then
+                // Business Central's own rule: time posted without output on the last operation is reversed by its capacity entry.
+                if not Routing.IsEmpty() and (CapacityEntry."Output Quantity" <> 0) then
                     exit(Fail(Argument, "Bifrost Error Code ori"::PreconditionFailed, LastOperationLbl, 'capacityLedgerEntryNos', NativeNextLbl));
             end;
         end;
