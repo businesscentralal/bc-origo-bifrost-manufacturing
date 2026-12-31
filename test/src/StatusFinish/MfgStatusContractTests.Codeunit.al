@@ -107,22 +107,23 @@ codeunit 97626 "Mfg Status Contract Tests ori"
         MessageType: Enum "Message Type ori";
         SetNames: List of [Text];
         SetName: Text;
-        Ordinal: Integer;
+        TypeName: Text;
         TypeCount: Integer;
     begin
         // Story #108 AC1: every manufacturing type, every help chapter and catalogue text.
         Assert.IsTrue(Data.IsAssignableSet('BIFROST Full ori'), 'Control: a permission set is assignable.');
         Assert.IsFalse(Data.IsAssignableSet('BIFROST MfgFull ori'), 'Control: a permission set extension is not assignable.');
-        foreach Ordinal in MessageType.Ordinals() do
-            if (Ordinal >= 10077035) and (Ordinal <= 10077134) then begin
-                MessageType := Enum::"Message Type ori".FromInteger(Ordinal);
+        // By name, not by ID: Manufacturing.ProductionOrder.Print is registered outside the ID range of the others.
+        foreach TypeName in MessageType.Names() do
+            if TypeName.StartsWith('Manufacturing.') then begin
+                MessageType := Enum::"Message Type ori".FromInteger(MessageType.Ordinals().Get(MessageType.Names().IndexOf(TypeName)));
                 Assert.AreNotEqual(0, Data.NamedPermissionSets(PermissionSetText(MessageType)).Count(), 'The effect names a set: ' + Format(MessageType));
                 SetNames := Data.NamedPermissionSets(AllHelpText(MessageType));
                 foreach SetName in SetNames do
                     Assert.IsTrue(Data.IsAssignableSet(SetName), Format(MessageType) + ' names a set that cannot be assigned: ' + SetName);
                 TypeCount += 1;
             end;
-        Assert.IsTrue(TypeCount > 20, 'All manufacturing types were read.');
+        Assert.AreEqual(27, TypeCount, 'Every manufacturing type was read. Update the count when a type is added.');
     end;
 
     [Test]
