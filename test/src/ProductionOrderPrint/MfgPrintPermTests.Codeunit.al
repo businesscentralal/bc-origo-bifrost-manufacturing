@@ -75,6 +75,7 @@ codeunit 97612 "Mfg Print Perm Tests ori"
         LanguageId: Integer;
         Languages: List of [Integer];
         Raw: Text;
+        NextStepInHelpMsg: Label 'The help in language %1 gives the next step of the refusal.', Locked = true;
     begin
         Names.Add('Manufacturing.ProductionOrder.Print');
         Request.Add('messageTypes', Names);
@@ -82,7 +83,7 @@ codeunit 97612 "Mfg Print Perm Tests ori"
         Languages.Add(1039);
         foreach LanguageId in Languages do begin
             Data.Invoke("Message Type ori"::"Help.Implementation.Get", Request, LanguageId, true).WriteTo(Raw);
-            Assert.IsTrue(Raw.Contains(DeniedNextStep(1033)), StrSubstNo('The help in language %1 gives the next step of the refusal.', LanguageId));
+            Assert.IsTrue(Raw.Contains(DeniedNextStep(1033)), StrSubstNo(NextStepInHelpMsg, LanguageId));
         end;
     end;
 
@@ -128,6 +129,8 @@ codeunit 97612 "Mfg Print Perm Tests ori"
         Response: JsonObject;
         LanguageId: Integer;
         Languages: List of [Integer];
+        ErrorTextMsg: Label 'Error text in language %1.', Locked = true;
+        NextStepMsg: Label 'Next step in language %1.', Locked = true;
     begin
         Languages.Add(1033);
         Languages.Add(1039);
@@ -142,8 +145,8 @@ codeunit 97612 "Mfg Print Perm Tests ori"
             if ExpectedError.EndsWith(': ') then
                 Assert.IsTrue(Data.TextValue(Response, 'error').StartsWith(ExpectedError), Data.TextValue(Response, 'error'))
             else
-                Assert.AreEqual(ExpectedError, Data.TextValue(Response, 'error'), StrSubstNo('Error text in language %1.', LanguageId));
-            Assert.AreEqual(DeniedNextStep(LanguageId), Data.TextValue(Response, 'nextStep'), StrSubstNo('Next step in language %1.', LanguageId));
+                Assert.AreEqual(ExpectedError, Data.TextValue(Response, 'error'), StrSubstNo(ErrorTextMsg, LanguageId));
+            Assert.AreEqual(DeniedNextStep(LanguageId), Data.TextValue(Response, 'nextStep'), StrSubstNo(NextStepMsg, LanguageId));
             Assert.IsFalse(Response.Contains('contentBase64'), 'A refusal carries no PDF.');
         end;
     end;

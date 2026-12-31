@@ -70,16 +70,10 @@ codeunit 97650 "Mfg WhereUsed Fixture ori"
     var
         Exchange: Report "Exchange Production BOM Item";
         Parameters: Text;
+        ExchangeParametersTok: Label '<?xml version="1.0" standalone="yes"?><ReportParameters name="Exchange Production BOM Item" id="99001043"><Options><Field name="FromProductionBOMLineType">1</Field><Field name="FromProductionBOMNo">%1LEAF</Field><Field name="ToProductionBOMLineType">1</Field><Field name="ToProductionBOMNo">%1NEW</Field><Field name="CreateNewVersion">true</Field><Field name="QtyMultiply">2</Field><Field name="StartingDate">%2</Field><Field name="Recertify">false</Field><Field name="CopyRoutingLink">true</Field><Field name="DeleteExcComp">false</Field></Options><DataItems /></ReportParameters>', Locked = true;
     begin
         CheckPrefix(Prefix);
-        Parameters := StrSubstNo(
-            '<?xml version="1.0" standalone="yes"?><ReportParameters name="Exchange Production BOM Item" id="99001043"><Options>' +
-            '<Field name="FromProductionBOMLineType">1</Field><Field name="FromProductionBOMNo">%1LEAF</Field>' +
-            '<Field name="ToProductionBOMLineType">1</Field><Field name="ToProductionBOMNo">%1NEW</Field>' +
-            '<Field name="CreateNewVersion">true</Field><Field name="QtyMultiply">2</Field>' +
-            '<Field name="StartingDate">%2</Field><Field name="Recertify">false</Field>' +
-            '<Field name="CopyRoutingLink">true</Field><Field name="DeleteExcComp">false</Field>' +
-            '</Options><DataItems /></ReportParameters>', Prefix, Format(Today(), 0, 9));
+        Parameters := StrSubstNo(ExchangeParametersTok, Prefix, Format(Today(), 0, 9));
         Exchange.Execute(Parameters);
     end;
 
