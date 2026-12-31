@@ -84,7 +84,7 @@ codeunit 10077075 "Prod Jnl Post Proc ori"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Preview", OnRunPreview, '', false, false)]
     local procedure RunPreview(var Result: Boolean; Subscriber: Variant; RecVar: Variant)
     var
-        TempArgument: Record "Message Argument ori";
+        TempArgument: Record "Message Argument ori" temporary;
         Process: Codeunit "Prod Jnl Post Proc ori";
     begin
         TempArgument := RecVar;

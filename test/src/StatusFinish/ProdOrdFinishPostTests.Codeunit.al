@@ -181,6 +181,7 @@ codeunit 97622 "Prod Ord Finish Post Tests ori"
         PurchaseLine: Record "Purchase Line";
         Check: JsonObject;
         Response: JsonObject;
+        OutstandingPurchaseTxt: Label 'Production order %1 cannot be finished as there is an outstanding purchase order for it.', Locked = true;
     begin
         PrepareReleased(Item, Order);
         Purchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, Purchase.CreateVendorNo());
@@ -197,7 +198,7 @@ codeunit 97622 "Prod Ord Finish Post Tests ori"
         Response := Lib.Finish(OverrideAllRequest(Order), 1033);
         Assert.AreEqual('Error', Data.TextValue(Response, 'status'), 'An outstanding subcontract order is refused.');
         Assert.IsTrue(Lib.ResponseContains(Response, 'PreconditionFailed'), 'PreconditionFailed');
-        Assert.IsTrue(Lib.ResponseContains(Response, StrSubstNo('Production order %1 cannot be finished as there is an outstanding purchase order for it.', Order."No.")), 'BC wording (parity with CheckFinish).');
+        Assert.IsTrue(Lib.ResponseContains(Response, StrSubstNo(OutstandingPurchaseTxt, Order."No.")), 'BC wording (parity with CheckFinish).');
         Assert.IsTrue(Order.Get(Order.Status::Released, Order."No."), 'No flag overrides it: the order is still Released.');
 
         PurchaseLine.Delete(false);
@@ -215,6 +216,7 @@ codeunit 97622 "Prod Ord Finish Post Tests ori"
         ActivityLine: Record "Warehouse Activity Line";
         Check: JsonObject;
         Response: JsonObject;
+        OutstandingPickTxt: Label 'Production order %1 cannot be finished as there is an outstanding warehouse pick for its components.', Locked = true;
     begin
         PrepareReleased(Item, Order);
         FirstComponent(Order, Component);
@@ -241,7 +243,7 @@ codeunit 97622 "Prod Ord Finish Post Tests ori"
         Response := Lib.Finish(OverrideAllRequest(Order), 1033);
         Assert.AreEqual('Error', Data.TextValue(Response, 'status'), 'An outstanding pick is refused.');
         Assert.IsTrue(Lib.ResponseContains(Response, 'PreconditionFailed'), 'PreconditionFailed');
-        Assert.IsTrue(Lib.ResponseContains(Response, StrSubstNo('Production order %1 cannot be finished as there is an outstanding warehouse pick for its components.', Order."No.")), 'Pick wording (parity with CheckFinish).');
+        Assert.IsTrue(Lib.ResponseContains(Response, StrSubstNo(OutstandingPickTxt, Order."No.")), 'Pick wording (parity with CheckFinish).');
         Assert.IsTrue(Order.Get(Order.Status::Released, Order."No."), 'No flag overrides it: the order is still Released.');
 
         ActivityLine.Delete(false);
@@ -408,8 +410,9 @@ codeunit 97622 "Prod Ord Finish Post Tests ori"
     local procedure AssertSameSnapshot(Before: List of [Decimal]; After: List of [Decimal])
     var
         Index: Integer;
+        UnchangedMsg: Label 'Ledger value %1 is unchanged.', Locked = true;
     begin
         for Index := 1 to Before.Count() do
-            Assert.AreEqual(Before.Get(Index), After.Get(Index), StrSubstNo('Ledger value %1 is unchanged.', Index));
+            Assert.AreEqual(Before.Get(Index), After.Get(Index), StrSubstNo(UnchangedMsg, Index));
     end;
 }
