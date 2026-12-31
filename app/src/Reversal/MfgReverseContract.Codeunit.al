@@ -38,7 +38,7 @@ codeunit 10077112 "Mfg Reverse Contract ori"
         Parameters.Add(Contract.Parameter('systemId', 'string', false, 'Production order GUID. All supplied identifiers must agree.'));
         Parameters.Add(Contract.Parameter('itemLedgerEntryNos', 'array', false, 'Unique positive integer entry numbers. Output accepts output entries; Consumption accepts consumption entries. Each entry is reversed in full.'));
         if WithCapacity then
-            Parameters.Add(Contract.Parameter('capacityLedgerEntryNos', 'array', false, 'Output only: unique capacity entry numbers for intermediate operations. Consumption refuses this parameter. Supply at least one entry across the lists. Reverse the last operation through its output item entry.'));
+            Parameters.Add(Contract.Parameter('capacityLedgerEntryNos', 'array', false, 'Output only: unique capacity entry numbers for intermediate operations and for last-operation time posted without output. Consumption refuses this parameter. Supply at least one entry across the lists. Reverse last-operation capacity with output through its output item entry.'));
         Parameters.Add(Contract.Parameter('expectedCount', 'integer', true, 'Number of explicitly selected item plus capacity entries. Implicit last-operation capacity corrections do not add to this count. Omit it to receive ConfirmationRequired without posting.'));
     end;
 
@@ -69,7 +69,7 @@ codeunit 10077112 "Mfg Reverse Contract ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'Supplied order identifiers disagree.', 'Send identifiers for the same production order.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'An order or selected entry does not exist.', 'Read the order and entries with Data.Records.Get.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'Manufacturing write or posting permission is missing.', 'Ask an administrator for BIFROST Mfg ori and BIFROST MfgPost ori.'));
-        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Order is not Released; entry is corrected, reserved, applied or subcontracted; last-operation capacity must be reversed through output; Business Central rejected posting; or Omit Commit was requested.', 'For a Finished order use Manufacturing.ProductionOrder.Reopen. For last-operation capacity reverse its output entry. Otherwise correct the condition in the returned Business Central text and retry. Nothing was changed.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Order is not Released; entry is corrected, reserved, applied or subcontracted; last-operation capacity with output must be reversed through output; Business Central rejected posting; or Omit Commit was requested.', 'For a Finished order use Manufacturing.ProductionOrder.Reopen. For last-operation capacity with output reverse its output entry. Otherwise correct the condition in the returned Business Central text and retry. Nothing was changed.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationRequired, 'expectedCount was omitted; nothing posted.', 'Repeat with expectedCount equal to the selected entry count.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationMismatch, 'expectedCount differs from selected entry count; nothing posted.', 'Read the entries and send their exact count.'));
     end;
@@ -131,12 +131,12 @@ codeunit 10077112 "Mfg Reverse Contract ori"
     /// <summary>Explains the correction scope.</summary>
     internal procedure GetOverview(var Overview: Text)
     begin
-        Overview := 'Posts whole-entry corrections for a Released production order. Output reverses output item entries and intermediate capacity entries; Consumption reverses consumption item entries. Original entries remain. Partial quantities are not supported.';
+        Overview := 'Posts whole-entry corrections for a Released production order. Output reverses output item entries, intermediate capacity entries and last-operation capacity entries without output; Consumption reverses consumption item entries. Original entries remain. Partial quantities are not supported.';
     end;
 
     /// <summary>Explains native restrictions and API dialog behavior.</summary>
     internal procedure GetNotes(var Notes: Text)
     begin
-        Notes := 'Business Central validates posting dates, applications, reservations, item tracking and subcontracting. Reverse last-operation capacity through the associated output item entry. Calls use the standard non-interactive API path. The entire selection rolls back on any refusal; no journal lines are left behind. If the installed Inventory app provides Inventory.AdjustCost.Run, use it to settle cost afterwards; otherwise run standard Business Central cost adjustment.';
+        Notes := 'Business Central validates posting dates, applications, reservations, item tracking and subcontracting. Reverse last-operation capacity with output through the associated output item entry. Last-operation time without output is reversed by its capacity entry. Calls use the standard non-interactive API path. The entire selection rolls back on any refusal; no journal lines are left behind. If the installed Inventory app provides Inventory.AdjustCost.Run, use it to settle cost afterwards; otherwise run standard Business Central cost adjustment.';
     end;
 }
