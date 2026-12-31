@@ -142,10 +142,11 @@ codeunit 97621 "Prod Order Finish Tests ori"
         Item: Record Item;
         Order: Record "Production Order";
         Check: JsonObject;
+        MissingOutputTxt: Label 'Framleiðslupöntun %1 vantar enn afköst. Engu var breytt.', Locked = true;
     begin
         PrepareReleased(Item, Order);
         Check := Lib.CheckFinish(Order, 1039);
-        Assert.IsTrue(Lib.ResponseContains(Check, StrSubstNo('Framleiðslupöntun %1 vantar enn afköst. Engu var breytt.', Order."No.")), 'Icelandic missing-output text.');
+        Assert.IsTrue(Lib.ResponseContains(Check, StrSubstNo(MissingOutputTxt, Order."No.")), 'Icelandic missing-output text.');
         Lib.Cleanup(Item."No.");
     end;
 

@@ -143,7 +143,7 @@ codeunit 97694 "Mfg Register Test Lib ori"
         GLRegisterNos.Get(1, RegisterNo);
         Source.Get(RegisterNo);
         Relation.SetRange("G/L Register No.", RegisterNo);
-        Relation.FindFirst();
+        Assert.IsFalse(Relation.IsEmpty(), 'The fixture G/L register must be linked to an item ledger entry.');
         GLRegister.FindLast();
         UnrelatedGLRegisterNo := GLRegister."No." + 1000;
         GLRegister.Init();

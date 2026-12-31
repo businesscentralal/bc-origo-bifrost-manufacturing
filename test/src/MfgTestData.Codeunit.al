@@ -176,6 +176,8 @@ codeunit 97607 "Mfg Test Data ori"
         Field: JsonToken;
         Documented: List of [Text];
         AnswerKey: Text;
+        NotListedMsg: Label '%1 help does not list the answer key %2, language %3.', Locked = true;
+        NotAnsweredMsg: Label '%1 help lists %2, which the answer lacks, language %3.', Locked = true;
     begin
         Assert.AreEqual('Success', TextValue(Answer, 'status'), 'Only a successful answer is compared.');
         Names.Add(MessageTypeName);
@@ -188,9 +190,9 @@ codeunit 97607 "Mfg Test Data ori"
         foreach Field in Token.AsArray() do
             Documented.Add(TextValue(Field.AsObject(), 'name'));
         foreach AnswerKey in Answer.Keys() do
-            Assert.IsTrue(Documented.Contains(AnswerKey), StrSubstNo('%1 help does not list the answer key %2, language %3.', MessageTypeName, AnswerKey, LanguageId));
+            Assert.IsTrue(Documented.Contains(AnswerKey), StrSubstNo(NotListedMsg, MessageTypeName, AnswerKey, LanguageId));
         foreach AnswerKey in Documented do
-            Assert.IsTrue(Answer.Contains(AnswerKey), StrSubstNo('%1 help lists %2, which the answer lacks, language %3.', MessageTypeName, AnswerKey, LanguageId));
+            Assert.IsTrue(Answer.Contains(AnswerKey), StrSubstNo(NotAnsweredMsg, MessageTypeName, AnswerKey, LanguageId));
     end;
 
     /// <summary>Asserts a structured refusal with next-step guidance.</summary>

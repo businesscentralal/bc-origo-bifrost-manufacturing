@@ -332,6 +332,7 @@ codeunit 97649 "Mfg WhereUsed Tests ori"
         Token: JsonToken;
         ParameterToken: JsonToken;
         Found: Boolean;
+        DefaultStatedMsg: Label 'The help states the default, language %1.', Locked = true;
     begin
         Names.Add('Manufacturing.WhereUsed.Get');
         Request.Add('messageTypes', Names);
@@ -349,7 +350,7 @@ codeunit 97649 "Mfg WhereUsed Tests ori"
         Assert.IsFalse(Token.AsValue().AsBoolean(), 'multiLevel stays optional.');
         Assert.AreEqual(
             'Include indirect assemblies when true. False returns direct owning assemblies only. Defaults to true.',
-            Data.TextValue(Parameter, 'description'), StrSubstNo('The help states the default, language %1.', LanguageId));
+            Data.TextValue(Parameter, 'description'), StrSubstNo(DefaultStatedMsg, LanguageId));
     end;
 
     local procedure ItemRequest(ItemNo: Code[20]) Request: JsonObject
