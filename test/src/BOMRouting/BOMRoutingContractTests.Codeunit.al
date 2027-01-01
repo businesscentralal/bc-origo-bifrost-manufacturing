@@ -31,7 +31,7 @@ codeunit 97663 "BOM Routing Contract Tests ori"
     begin
         Bom := Enum::"Message Type ori"::"Manufacturing.ProductionBOM.SetStatus";
         Routing := Enum::"Message Type ori"::"Manufacturing.Routing.SetStatus";
-        Assert.AreEqual(Lib.ExpectedText('Certifies a production BOM or one of its versions, or sets it back to Under Development, with the standard Business Central checks.', 'Staðfestir framleiðsluefnislista eða útgáfu hans, eða setur hann aftur í þróun, með venjulegum athugunum Business Central.'), Bom.GetDescription(), 'BOM description');
+        Assert.AreEqual(Lib.ExpectedText('Certifies a production BOM or one of its versions, or sets it back to Under Development, with the standard Business Central checks.', 'Staðfestir framleiðsluuppskrift eða útgáfu hennar, eða setur hana aftur í þróun, með venjulegum athugunum Business Central.'), Bom.GetDescription(), 'BOM description');
         Assert.AreEqual(Lib.ExpectedText('Certifies a routing or one of its versions, or sets it back to Under Development, with the standard Business Central checks.', 'Staðfestir vinnsluleið eða útgáfu hennar, eða setur hana aftur í þróun, með venjulegum athugunum Business Central.'), Routing.GetDescription(), 'routing description');
     end;
 

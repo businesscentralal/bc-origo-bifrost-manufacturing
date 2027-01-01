@@ -186,7 +186,7 @@ codeunit 10077118 "Mfg Planning Impl ori" implements "Msg Interface ori", "Msg D
         ConfirmLbl: Label 'Confirm expectedCount %1 before carrying out these production suggestions. Nothing was changed.', Comment = '%1 = unique eligible line count, is-IS=Staðfestu expectedCount %1 áður en þessum framleiðslutillögum er framfylgt. Engu var breytt.';
         MismatchLbl: Label 'expectedCount does not match the %1 eligible production suggestions. Nothing was changed.', Comment = '%1 = unique eligible line count, is-IS=expectedCount samsvarar ekki %1 gildum framleiðslutillögum. Engu var breytt.';
         ConfirmNextLbl: Label 'Review the worksheet and send expectedCount %1 to carry out the unique eligible production lines. The call commits.', Comment = '%1 = unique eligible line count, is-IS=Farðu yfir vinnublaðið og sendu expectedCount %1 til að framfylgja einstökum gildum framleiðslulínum. Kallið vistar.';
-        NativeNextLbl: Label 'Correct the worksheet, referenced order, calendar, routing or BOM named in the error and retry. All selected changes were rolled back.', Comment = 'is-IS=Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða efnislista sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.';
+        NativeNextLbl: Label 'Correct the worksheet, referenced order, calendar, routing or BOM named in the error and retry. All selected changes were rolled back.', Comment = 'is-IS=Leiðréttu vinnublaðið, tilvísaða pöntun, dagatal, vinnsluleið eða framleiðsluuppskrift sem villan nefnir og reyndu aftur. Allar valdar breytingar voru afturkallaðar.';
     begin
         Argument.AssertIsLicensed();
         Argument.AssertVersion1();

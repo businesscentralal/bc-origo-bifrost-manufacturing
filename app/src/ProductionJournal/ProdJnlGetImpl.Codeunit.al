@@ -49,7 +49,7 @@ codeunit 10077072 "Prod Jnl Get Impl ori" implements "Msg Interface ori", "Msg D
     /// <summary>Returns localized catalogue keywords.</summary>
     procedure GetKeywords(): Text
     var
-        KeywordsLbl: Label 'production journal, output, consumption, proposal, released production order, manufacturing, scrap, run time', Comment = 'is-IS=framleiðslubók, afköst, notkun, tillaga, útgefin framleiðslupöntun, framleiðsla, rýrnun, keyrslutími';
+        KeywordsLbl: Label 'production journal, output, consumption, proposal, released production order, manufacturing, scrap, run time', Comment = 'is-IS=framleiðslubók, afköst, notkun, tillaga, útgefin framleiðslupöntun, framleiðsla, úrkast, keyrslutími';
     begin
         exit(KeywordsLbl);
     end;

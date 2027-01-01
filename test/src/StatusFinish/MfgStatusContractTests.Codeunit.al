@@ -11,6 +11,7 @@ codeunit 97626 "Mfg Status Contract Tests ori"
 
     var
         Assert: Codeunit "Library Assert";
+        Data: Codeunit "Mfg Test Data ori";
 
     [Test]
     procedure Scenario_AC16_Effects_AndErrors()
@@ -98,6 +99,100 @@ codeunit 97626 "Mfg Status Contract Tests ori"
         GlobalLanguage(PreviousLanguage);
         Assert.AreEqual('Reopen a finished production order once. Writes.', English, 'English write help.');
         Assert.AreEqual('Opnaðu lokna framleiðslupöntun aftur einu sinni. Skrifar.', Icelandic, 'Icelandic write help.');
+    end;
+
+    [Test]
+    procedure Issue108_AC1_EveryNamedPermissionSetIsAssignable()
+    var
+        MessageType: Enum "Message Type ori";
+        SetNames: List of [Text];
+        SetName: Text;
+        TypeName: Text;
+        TypeCount: Integer;
+    begin
+        // Story #108 AC1: every manufacturing type, every help chapter and catalogue text.
+        Assert.IsTrue(Data.IsAssignableSet('BIFROST Full ori'), 'Control: a permission set is assignable.');
+        Assert.IsFalse(Data.IsAssignableSet('BIFROST MfgFull ori'), 'Control: a permission set extension is not assignable.');
+        // By name, not by ID: Manufacturing.ProductionOrder.Print is registered outside the ID range of the others.
+        foreach TypeName in MessageType.Names() do
+            if TypeName.StartsWith('Manufacturing.') then begin
+                MessageType := Enum::"Message Type ori".FromInteger(MessageType.Ordinals().Get(MessageType.Names().IndexOf(TypeName)));
+                Assert.AreNotEqual(0, Data.NamedPermissionSets(PermissionSetText(MessageType)).Count(), 'The effect names a set: ' + Format(MessageType));
+                SetNames := Data.NamedPermissionSets(AllHelpText(MessageType));
+                foreach SetName in SetNames do
+                    Assert.IsTrue(Data.IsAssignableSet(SetName), Format(MessageType) + ' names a set that cannot be assigned: ' + SetName);
+                TypeCount += 1;
+            end;
+        Assert.AreEqual(27, TypeCount, 'Every manufacturing type was read. Update the count when a type is added.');
+    end;
+
+    [Test]
+    procedure Issue108_AC1_CorrectedTypesNameEverySetThatOpensThem()
+    var
+        ReadSetsTok: Label 'BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori', Locked = true;
+        WriteSetsTok: Label 'BIFROST Mfg ori or BIFROST Full ori', Locked = true;
+    begin
+        // Story #108 AC1 and clarification 1.
+        Assert.AreEqual(WriteSetsTok, PermissionSetText("Message Type ori"::"Manufacturing.CapacityCalendar.Calculate"), 'Calendar calculation');
+        Assert.AreEqual(ReadSetsTok, PermissionSetText("Message Type ori"::"Manufacturing.ProductionJournal.Get"), 'Production journal get');
+        Assert.AreEqual(ReadSetsTok, PermissionSetText("Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost"), 'Production journal preview');
+        Assert.AreEqual(ReadSetsTok, PermissionSetText("Message Type ori"::"Manufacturing.ProductionOrder.Print"), 'Print');
+        Assert.AreEqual(ReadSetsTok, PermissionSetText("Message Type ori"::"Manufacturing.ProductionOrder.CheckFinish"), 'Finish check');
+    end;
+
+    local procedure PermissionSetText(MessageType: Enum "Message Type ori"): Text
+    var
+        Contract: Interface "Msg Contract ori";
+        Effect: JsonObject;
+    begin
+        Contract := MessageType;
+        Contract.GetEffect(Effect);
+        exit(Data.TextValue(Effect, 'permissionSet'));
+    end;
+
+    local procedure AllHelpText(MessageType: Enum "Message Type ori"): Text
+    var
+        Contract: Interface "Msg Contract ori";
+        Discovery: Interface "Msg Interface ori";
+        Content: TextBuilder;
+        Envelope: JsonObject;
+        Response: JsonObject;
+        Effect: JsonObject;
+        Workflow: JsonObject;
+        Target: JsonArray;
+        Parameters: JsonArray;
+        Errors: JsonArray;
+        Related: JsonArray;
+        Examples: JsonArray;
+        Overview: Text;
+        Notes: Text;
+    begin
+        Contract := MessageType;
+        Discovery := MessageType;
+        if Contract.GetEnvelope(Envelope) then
+            Content.AppendLine(Format(Envelope));
+        if Contract.GetTarget(Target) then
+            Content.AppendLine(Format(Target));
+        if Contract.GetParameters(Parameters) then
+            Content.AppendLine(Format(Parameters));
+        if Contract.GetResponse(Response) then
+            Content.AppendLine(Format(Response));
+        if Contract.GetErrors(Errors) then
+            Content.AppendLine(Format(Errors));
+        if Contract.GetEffect(Effect) then
+            Content.AppendLine(Format(Effect));
+        if Contract.GetRelated(Related) then
+            Content.AppendLine(Format(Related));
+        if Contract.GetWorkflow(Workflow) then
+            Content.AppendLine(Format(Workflow));
+        if Contract.GetExamples(Examples) then
+            Content.AppendLine(Format(Examples));
+        if Contract.GetOverview(Overview) then
+            Content.AppendLine(Overview);
+        if Contract.GetNotes(Notes) then
+            Content.AppendLine(Notes);
+        Content.AppendLine(Discovery.GetDescription());
+        exit(Content.ToText());
     end;
 
     local procedure AssertContract(MessageType: Enum "Message Type ori"; ExpectedEffect: Text; Writing: Boolean)

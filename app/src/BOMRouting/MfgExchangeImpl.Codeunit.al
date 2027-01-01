@@ -11,7 +11,7 @@ codeunit 10077105 "Mfg Exchange Impl ori" implements "Msg Interface ori", "Msg D
 
     var
         Contract: Codeunit "Mfg Exchange Contract ori";
-        DescriptionLbl: Label 'Replaces a component across active production BOMs by creating new versions; existing versions stay unchanged.', MaxLength = 250, Comment = 'is-IS=Skiptir um íhlut í virkum framleiðsluefnislistum með því að búa til nýjar útgáfur; eldri útgáfur haldast óbreyttar.';
+        DescriptionLbl: Label 'Replaces a component across active production BOMs by creating new versions; existing versions stay unchanged.', MaxLength = 250, Comment = 'is-IS=Skiptir um íhlut í virkum framleiðsluuppskriftum með því að búa til nýjar útgáfur; eldri útgáfur haldast óbreyttar.';
 
     /// <summary>The type is always available. It does not read a setup table.</summary>
     /// <returns>True.</returns>
@@ -38,7 +38,7 @@ codeunit 10077105 "Mfg Exchange Impl ori" implements "Msg Interface ori", "Msg D
     /// <returns>Comma-separated keywords.</returns>
     procedure GetKeywords(): Text
     var
-        KeywordsLbl: Label 'exchange component, replace item, production bom, engineering change, new versions, discontinued item', Comment = 'is-IS=skipta um íhlut, skipta út vöru, framleiðsluefnislisti, verkfræðibreyting, nýjar útgáfur, hætt vara';
+        KeywordsLbl: Label 'exchange component, replace item, production bom, engineering change, new versions, discontinued item', Comment = 'is-IS=skipta um íhlut, skipta út vöru, framleiðsluuppskrift, verkfræðibreyting, nýjar útgáfur, hætt vara';
     begin
         exit(KeywordsLbl);
     end;
@@ -47,7 +47,7 @@ codeunit 10077105 "Mfg Exchange Impl ori" implements "Msg Interface ori", "Msg D
     /// <returns>When to choose this call.</returns>
     procedure GetSelectionDescription(): Text
     var
-        SelectionLbl: Label 'Replaces a component in new versions of active production BOMs. Preview without expectedCount, then confirm the number of new versions. Existing headers, versions and lines stay unchanged.', Comment = 'is-IS=Skiptir út íhlut í nýjum útgáfum virkra framleiðsluefnislista. Forskoðaðu án expectedCount og staðfestu síðan fjölda nýrra útgáfa. Eldri hausar, útgáfur og línur haldast óbreytt.';
+        SelectionLbl: Label 'Replaces a component in new versions of active production BOMs. Preview without expectedCount, then confirm the number of new versions. Existing headers, versions and lines stay unchanged.', Comment = 'is-IS=Skiptir út íhlut í nýjum útgáfum virkra framleiðsluuppskrifta. Forskoðaðu án expectedCount og staðfestu síðan fjölda nýrra útgáfa. Eldri hausar, útgáfur og línur haldast óbreytt.';
     begin
         exit(SelectionLbl);
     end;
@@ -153,7 +153,7 @@ codeunit 10077105 "Mfg Exchange Impl ori" implements "Msg Interface ori", "Msg D
         Proc: Codeunit "Mfg Exchange Proc ori";
         Request: JsonObject;
         Skipped: JsonArray;
-        SummaryLbl: Label '%1 new production BOM versions', Comment = '%1 = new version count, is-IS=%1 nýjar útgáfur framleiðsluefnislista';
+        SummaryLbl: Label '%1 new production BOM versions', Comment = '%1 = new version count, is-IS=%1 nýjar útgáfur framleiðsluuppskrifta';
     begin
         if not Proc.Prepare(Argument, Request, TempSelected, Skipped) then
             exit(false);

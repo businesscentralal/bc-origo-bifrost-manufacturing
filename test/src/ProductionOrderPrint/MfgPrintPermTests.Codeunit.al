@@ -154,7 +154,7 @@ codeunit 97612 "Mfg Print Perm Tests ori"
     local procedure DeniedNextStep(LanguageId: Integer): Text
     begin
         if LanguageId = 1039 then
-            exit('Biddu kerfisstjóra um eitt af heimildasettunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.');
+            exit('Biddu kerfisstjóra um eina af heimildasamstæðunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.');
         exit('Ask an administrator for one of the permission sets BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori, and for a Business Central role that can read production orders and run the report.');
     end;
 

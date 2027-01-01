@@ -343,7 +343,7 @@ codeunit 10077455 "Prod Order Print Impl ori" implements "Msg Interface ori", "M
 
     local procedure Deny(var Argument: Record "Message Argument ori"; MessageText: Text)
     var
-        DeniedNextLbl: Label 'Ask an administrator for one of the permission sets BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori, and for a Business Central role that can read production orders and run the report.', Comment = 'is-IS=Biddu kerfisstjóra um eitt af heimildasettunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.';
+        DeniedNextLbl: Label 'Ask an administrator for one of the permission sets BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori, and for a Business Central role that can read production orders and run the report.', Comment = 'is-IS=Biddu kerfisstjóra um eina af heimildasamstæðunum BIFROST Read ori, BIFROST Full ori eða BIFROST Mfg ori og um Business Central hlutverk sem má lesa framleiðslupantanir og keyra skýrsluna.';
     begin
         Argument.RespondWithError("Bifrost Error Code ori"::PermissionDenied, MessageText, '', '', '', DeniedNextLbl);
     end;

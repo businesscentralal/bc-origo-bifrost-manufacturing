@@ -167,6 +167,72 @@ codeunit 97685 "Mfg Planning Tests ori"
     end;
 
     [Test]
+    procedure Issue108_RefusalListsSkippedLinesAsSuccessDoes()
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+        Batch: Record "Requisition Wksh. Name";
+        Line: Record "Requisition Line";
+        Request: JsonObject;
+        Refused: JsonObject;
+        Response: JsonObject;
+        Lines: JsonArray;
+        LanguageId: Integer;
+        RefusedSkipped: Text;
+    begin
+        // Story #108 AC2 | Time: WorkDate +12D | Risk: None.
+        foreach LanguageId in Languages() do begin
+            Lib.CreateRefreshedOrder(Item, Order);
+            Lib.CreateWorksheet(Batch);
+            Lib.CreateLine(Batch, Line, Item, 10000);
+            Line."Accept Action Message" := false;
+            Line.Modify(true);
+            Commit();
+            Refused := Lib.Refusal(Lib.Request(Batch, -1), 'PreconditionFailed', LanguageId);
+            Assert.AreEqual('[]', SkippedText(Refused), 'No accepted production line: skipped is empty.');
+
+            Lib.CreateLine(Batch, Line, Item, 20000);
+            Line."Replenishment System" := Line."Replenishment System"::Purchase;
+            Line.Modify(true);
+            Lib.CreateLine(Batch, Line, Item, 30000);
+            Lib.ReferenceOrder(Line, Order, Line."Action Message"::Cancel);
+            Lines.Add(10000);
+            Lines.Add(20000);
+            Lines.Add(30000);
+            Request := Lib.Request(Batch, -1);
+            Request.Add('lineNos', Lines);
+            Commit();
+            Refused := Lib.Refusal(Request, 'PreconditionFailed', LanguageId);
+            AssertNoneEligibleTexts(Refused, LanguageId);
+            RefusedSkipped := SkippedText(Refused);
+            AssertSkippedEntries(Refused, LanguageId);
+
+            Lib.CreateLine(Batch, Line, Item, 40000);
+            Lines.Add(40000);
+            Request := Lib.Request(Batch, -1);
+            Request.Add('lineNos', Lines);
+            Commit();
+            Refused := Lib.Refusal(Request, 'ConfirmationRequired', LanguageId);
+            Assert.IsFalse(Refused.Contains('skipped'), 'The confirmation refusal is unchanged.');
+            Request.Add('expectedCount', 1);
+            Response := Lib.Invoke(Request, LanguageId);
+            AssertSuccess(Response);
+            Assert.AreEqual(SkippedText(Response), RefusedSkipped, 'The refusal lists the skipped lines exactly as the successful answer does.');
+
+            Lines.Add(50000);
+            Request := Lib.Request(Batch, -1);
+            Request.Add('lineNos', Lines);
+            Lib.CreateLine(Batch, Line, Item, 40000);
+            Commit();
+            Refused := Lib.Refusal(Request, 'RecordNotFound', LanguageId);
+            Assert.IsFalse(Refused.Contains('skipped'), 'The missing line refusal is unchanged.');
+            Lib.CleanupWorksheet(Batch);
+            Lib.CleanupItem(Item."No.");
+            Clear(Lines);
+        end;
+    end;
+
+    [Test]
     procedure Clarification_ReleasedOnlyAndMixedRefuseBeforeConfirm()
     var
         Item: Record Item;
@@ -199,7 +265,8 @@ codeunit 97685 "Mfg Planning Tests ori"
             Lines.Add(20000);
             Request := Lib.Request(Batch, 2);
             Request.Add('lineNos', Lines);
-            Lib.Refusal(Request, 'PreconditionFailed', LanguageId);
+            StatusResponse := Lib.Refusal(Request, 'PreconditionFailed', LanguageId);
+            Assert.IsFalse(StatusResponse.Contains('skipped'), 'The Released order refusal is unchanged.');
             Order.Get(Order.Status, Order."No.");
             Assert.AreEqual(BeforeQuantity, Order.Quantity, 'Released quantity remains unchanged.');
             Lib.CleanupWorksheet(Batch);
@@ -416,6 +483,53 @@ codeunit 97685 "Mfg Planning Tests ori"
         Clear(English);
         Contract.GetEffect(English);
         Assert.AreEqual('write', Data.TextValue(English, 'effect'), 'Carry out is a committing write.');
+    end;
+
+    local procedure SkippedText(Response: JsonObject) Result: Text
+    var
+        Token: JsonToken;
+    begin
+        Assert.IsTrue(Response.Get('skipped', Token), 'The answer must contain skipped.');
+        Token.WriteTo(Result);
+    end;
+
+    local procedure AssertNoneEligibleTexts(Response: JsonObject; LanguageId: Integer)
+    var
+        ExpectedError: Text;
+        ExpectedNextStep: Text;
+    begin
+        ExpectedError := 'No eligible production suggestions were selected. Nothing was changed.';
+        ExpectedNextStep := 'Review skipped entries, accept supported production suggestions and retry.';
+        if LanguageId = 1039 then begin
+            ExpectedError := 'Engar gildar framleiðslutillögur voru valdar. Engu var breytt.';
+            ExpectedNextStep := 'Farðu yfir slepptar færslur, samþykktu studdar framleiðslutillögur og reyndu aftur.';
+        end;
+        Assert.AreEqual(ExpectedError, Data.TextValue(Response, 'error'), 'The error text is unchanged.');
+        Assert.AreEqual(ExpectedNextStep, Data.TextValue(Response, 'nextStep'), 'The next step is unchanged.');
+    end;
+
+    local procedure AssertSkippedEntries(Response: JsonObject; LanguageId: Integer)
+    var
+        Token: JsonToken;
+        Entry: JsonToken;
+        ReasonCodes: List of [Text];
+        Reasons: List of [Text];
+        Index: Integer;
+    begin
+        ReasonCodes := 'notAccepted|notProduction|unsupportedAction'.Split('|');
+        if LanguageId = 1039 then
+            Reasons := 'Tillagan er ekki samþykkt.|Tillagan endurnýjar ekki framleiðslupöntun.|Afturköllun og óstuddar tillögur eru undanskildar því varðveita verður framleiðslupantanir og línur.'.Split('|')
+        else
+            Reasons := 'The suggestion is not accepted.|The suggestion does not replenish a production order.|Cancel and unsupported suggestions are excluded because production orders and lines must be kept.'.Split('|');
+        Response.Get('skipped', Token);
+        Assert.AreEqual(3, Token.AsArray().Count(), 'Every skipped line is listed once.');
+        for Index := 1 to 3 do begin
+            Token.AsArray().Get(Index - 1, Entry);
+            Assert.AreEqual(Format(Index * 10000, 0, 9), Data.TextValue(Entry.AsObject(), 'lineNo'), 'Line number.');
+            Assert.AreEqual(ReasonCodes.Get(Index), Data.TextValue(Entry.AsObject(), 'reasonCode'), 'Reason code.');
+            Assert.AreEqual(Reasons.Get(Index), Data.TextValue(Entry.AsObject(), 'reason'), 'Translated reason.');
+            Assert.AreNotEqual('', Data.TextValue(Entry.AsObject(), 'nextStep'), 'Every skipped line has a next step.');
+        end;
     end;
 
     local procedure Languages(): List of [Integer]

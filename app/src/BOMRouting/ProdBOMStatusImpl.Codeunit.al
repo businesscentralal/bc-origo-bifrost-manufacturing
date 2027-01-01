@@ -16,7 +16,7 @@ codeunit 10077087 "Prod BOM Status Impl ori" implements "Msg Interface ori", "Ms
 
     var
         Contract: Codeunit "Mfg BOMRtg Contract ori";
-        DescriptionLbl: Label 'Certifies a production BOM or one of its versions, or sets it back to Under Development, with the standard Business Central checks.', MaxLength = 250, Comment = 'is-IS=Staðfestir framleiðsluefnislista eða útgáfu hans, eða setur hann aftur í þróun, með venjulegum athugunum Business Central.';
+        DescriptionLbl: Label 'Certifies a production BOM or one of its versions, or sets it back to Under Development, with the standard Business Central checks.', MaxLength = 250, Comment = 'is-IS=Staðfestir framleiðsluuppskrift eða útgáfu hennar, eða setur hana aftur í þróun, með venjulegum athugunum Business Central.';
 
     /// <summary>The type is always available. It does not read a setup table.</summary>
     /// <returns>True.</returns>
@@ -43,7 +43,7 @@ codeunit 10077087 "Prod BOM Status Impl ori" implements "Msg Interface ori", "Ms
     /// <returns>Comma-separated keywords.</returns>
     procedure GetKeywords(): Text
     var
-        KeywordsLbl: Label 'production bom, certify bom, bom status, under development, production bom version, certify production bom, bom certification, set bom status', Comment = 'is-IS=framleiðsluefnislisti, staðfesta efnislista, staða efnislista, í þróun, útgáfa framleiðsluefnislista, staðfesta framleiðsluefnislista, vottun efnislista, setja stöðu efnislista';
+        KeywordsLbl: Label 'production bom, certify bom, bom status, under development, production bom version, certify production bom, bom certification, set bom status', Comment = 'is-IS=framleiðsluuppskrift, staðfesta uppskrift, staða uppskriftar, í þróun, útgáfa framleiðsluuppskriftar, staðfesta framleiðsluuppskrift, vottun uppskriftar, setja stöðu uppskriftar';
     begin
         exit(KeywordsLbl);
     end;
@@ -52,7 +52,7 @@ codeunit 10077087 "Prod BOM Status Impl ori" implements "Msg Interface ori", "Ms
     /// <returns>When to choose this message type.</returns>
     procedure GetSelectionDescription(): Text
     var
-        SelectionLbl: Label 'Certify a production BOM, or one version of it, or set it back to Under Development so its lines can be edited. Send no and status Certified or UnderDevelopment. Send versionCode only for one version. Closed is not supported.', Comment = 'is-IS=Staðfestu framleiðsluefnislista, eða eina útgáfu hans, eða settu hann aftur í þróun svo hægt sé að breyta línum hans. Sendu no og status Certified eða UnderDevelopment. Sendu versionCode aðeins fyrir eina útgáfu. Closed er ekki stutt.';
+        SelectionLbl: Label 'Certify a production BOM, or one version of it, or set it back to Under Development so its lines can be edited. Send no and status Certified or UnderDevelopment. Send versionCode only for one version. Closed is not supported.', Comment = 'is-IS=Staðfestu framleiðsluuppskrift, eða eina útgáfu hennar, eða settu hana aftur í þróun svo hægt sé að breyta línum hennar. Sendu no og status Certified eða UnderDevelopment. Sendu versionCode aðeins fyrir eina útgáfu. Closed er ekki stutt.';
     begin
         exit(SelectionLbl);
     end;

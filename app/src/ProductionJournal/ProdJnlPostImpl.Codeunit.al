@@ -45,7 +45,7 @@ codeunit 10077074 "Prod Jnl Post Impl ori" implements "Msg Interface ori", "Msg 
     /// <summary>Returns localized catalogue keywords.</summary>
     procedure GetKeywords(): Text
     var
-        KeywordsLbl: Label 'post production journal, post output, post consumption, scrap, run time, setup time, released production order, manufacturing', Comment = 'is-IS=bóka framleiðslubók, bóka afköst, bóka notkun, rýrnun, keyrslutími, uppsetningartími, útgefin framleiðslupöntun, framleiðsla';
+        KeywordsLbl: Label 'post production journal, post output, post consumption, scrap, run time, setup time, released production order, manufacturing', Comment = 'is-IS=bóka framleiðslubók, bóka afköst, bóka notkun, úrkast, keyrslutími, uppsetningartími, útgefin framleiðslupöntun, framleiðsla';
     begin
         exit(KeywordsLbl);
     end;

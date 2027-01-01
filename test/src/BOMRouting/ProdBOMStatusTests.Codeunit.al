@@ -404,7 +404,7 @@ codeunit 97660 "Prod BOM Status Tests ori"
             // [THEN] The explanation is localized while the platform error, status and context remain safe.
             Lib.AssertRefusal(Response, 'BusinessCentralError', '');
             if LanguageId = 1039 then
-                ExpectedExplanation := 'Nr. verður að hafa gildi á línu framleiðsluefnislistans.'
+                ExpectedExplanation := 'Nr. verður að hafa gildi á línu framleiðsluuppskriftarinnar.'
             else
                 ExpectedExplanation := 'No. must have a value on the production BOM line.';
             Assert.IsTrue(Lib.GetText(Response, 'error').StartsWith(ExpectedExplanation), 'The session-language explanation precedes the platform error.');
@@ -424,7 +424,7 @@ codeunit 97660 "Prod BOM Status Tests ori"
         FieldPortion: Text;
     begin
         // [GIVEN] An explanation and a field portion that are both session-language independent literals.
-        Explanation := 'Nr. verður að hafa gildi á línu framleiðsluefnislistans.';
+        Explanation := 'Nr. verður að hafa gildi á línu framleiðsluuppskriftarinnar.';
         FieldPortion := 'Nr. í Framl.uppskriftarlína';
 
         // [WHEN] The caption occurs only in the explanation, or only in the record key.

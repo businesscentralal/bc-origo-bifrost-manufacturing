@@ -200,7 +200,7 @@ codeunit 10077113 "Prod Order Replan Impl ori" implements "Msg Interface ori", "
         ConfirmReqLbl: Label 'Confirm expectedCount 1 before this production order is replanned. Nothing was changed.', Comment = 'is-IS=Staðfestu expectedCount 1 áður en þessi framleiðslupöntun er endurskipulögð. Engu var breytt.';
         ConfirmMisLbl: Label 'expectedCount must be 1. Nothing was changed.', Comment = 'is-IS=expectedCount verður að vera 1. Engu var breytt.';
         ConfirmNextLbl: Label 'Send expectedCount 1 to replan this one production order. The call then commits and cannot be undone.', Comment = 'is-IS=Sendu expectedCount 1 til að endurskipuleggja þessa eina framleiðslupöntun. Kallið vistar þá og ekki er hægt að afturkalla það.';
-        BcNextLbl: Label 'Correct the calendar, routing, BOM or field named in the Business Central error and retry. Nothing was changed.', Comment = 'is-IS=Leiðréttu dagatalið, vinnsluleiðina, efnislistann eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.';
+        BcNextLbl: Label 'Correct the calendar, routing, BOM or field named in the Business Central error and retry. Nothing was changed.', Comment = 'is-IS=Leiðréttu dagatalið, vinnsluleiðina, framleiðsluuppskriftina eða reitinn sem Business Central nefnir og reyndu aftur. Engu var breytt.';
     begin
         Argument.AssertIsLicensed();
         Argument.AssertVersion1();

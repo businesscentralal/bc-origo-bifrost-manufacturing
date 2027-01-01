@@ -12,7 +12,7 @@ codeunit 10077101 "Mfg Exchange Proc ori"
 
     var
         Contract: Codeunit "Mfg Exchange Contract ori";
-        SkippedLbl: Label 'The source version is inactive or the BOM is closed.', Comment = 'is-IS=Upprunaútgáfan er óvirk eða efnislistinn er lokaður.';
+        SkippedLbl: Label 'The source version is inactive or the BOM is closed.', Comment = 'is-IS=Upprunaútgáfan er óvirk eða framleiðsluuppskriftin er lokuð.';
         ResultCountLbl: Label 'The exchange created an unexpected number of versions. All changes were rolled back.', Comment = 'is-IS=Íhlutaskiptin bjuggu til óvæntan fjölda útgáfa. Öllum breytingum var afturkallað.';
 
     trigger OnRun()

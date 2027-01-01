@@ -249,7 +249,7 @@ codeunit 10077084 "Prod Order Demand Plan ori" implements "Msg Confirm ori"
         LineMissingNextLbl: Label 'Read the sales lines with Data.Records.Get and send existing line numbers.', Comment = 'is-IS=Lestu sölulínurnar með Data.Records.Get og sendu línunúmer sem eru til.';
         WholeOrderLbl: Label 'Sales order %1 line %2 cannot be part of one order for the whole sales order: %3. Nothing was changed.', Comment = '%1 = sales order number, %2 = line number, %3 = reason, is-IS=Lína %2 í sölupöntun %1 getur ekki verið hluti af einni pöntun fyrir alla sölupöntunina: %3. Engu var breytt.';
         NothingLbl: Label 'No line of sales order %1 needs a production order. Nothing was changed.', Comment = '%1 = sales order number, is-IS=Engin lína í sölupöntun %1 þarfnast framleiðslupöntunar. Engu var breytt.';
-        NothingNextLbl: Label 'Lines need an item replenished by production order, a certified production BOM and routing, a shipment date and an unreserved outstanding quantity.', Comment = 'is-IS=Línur þurfa vöru sem er endurnýjuð með framleiðslupöntun, vottaða uppskrift og leið, afhendingardagsetningu og óframtekið útistandandi magn.';
+        NothingNextLbl: Label 'Lines need an item replenished by production order, a certified production BOM and routing, a shipment date and an unreserved outstanding quantity.', Comment = 'is-IS=Línur þurfa vöru sem er endurnýjuð með framleiðslupöntun, vottaða framleiðsluuppskrift og leið, afhendingardagsetningu og óframtekið útistandandi magn.';
     begin
         TempEligible.Reset();
         TempEligible.DeleteAll();
@@ -302,8 +302,8 @@ codeunit 10077084 "Prod Order Demand Plan ori" implements "Msg Confirm ori"
         NotMfgNextLbl: Label 'Supply the line by purchase or transfer, or set the item replenishment system to production order.', Comment = 'is-IS=Útvegaðu línuna með innkaupum eða millifærslu, eða stilltu endurnýjunarkerfi vörunnar á framleiðslupöntun.';
         BlockedLbl: Label 'itemBlocked: the item is blocked or blocked for production output', Comment = 'is-IS=itemBlocked: varan er lokuð eða lokuð fyrir framleiðsluafköst';
         BlockedNextLbl: Label 'Unblock the item, then send the request again.', Comment = 'is-IS=Opnaðu fyrir vöruna og sendu síðan beiðnina aftur.';
-        BomLbl: Label 'bomNotCertified: production BOM %1 is not certified', Comment = '%1 = BOM number, is-IS=bomNotCertified: uppskrift %1 er ekki vottuð';
-        BomNextLbl: Label 'Certify the production BOM with Manufacturing.ProductionBOM.SetStatus, then send the request again.', Comment = 'is-IS=Vottaðu uppskriftina með Manufacturing.ProductionBOM.SetStatus og sendu síðan beiðnina aftur.';
+        BomLbl: Label 'bomNotCertified: production BOM %1 is not certified', Comment = '%1 = BOM number, is-IS=bomNotCertified: framleiðsluuppskrift %1 er ekki vottuð';
+        BomNextLbl: Label 'Certify the production BOM with Manufacturing.ProductionBOM.SetStatus, then send the request again.', Comment = 'is-IS=Vottaðu framleiðsluuppskriftina með Manufacturing.ProductionBOM.SetStatus og sendu síðan beiðnina aftur.';
         RoutingLbl: Label 'routingNotCertified: routing %1 is not certified', Comment = '%1 = routing number, is-IS=routingNotCertified: leið %1 er ekki vottuð';
         RoutingNextLbl: Label 'Certify the routing with Manufacturing.Routing.SetStatus, then send the request again.', Comment = 'is-IS=Vottaðu leiðina með Manufacturing.Routing.SetStatus og sendu síðan beiðnina aftur.';
         DateLbl: Label 'missingShipmentDate: the line has no shipment date', Comment = 'is-IS=missingShipmentDate: línan hefur enga afhendingardagsetningu';

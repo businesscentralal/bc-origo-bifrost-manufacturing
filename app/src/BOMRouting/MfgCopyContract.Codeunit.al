@@ -52,7 +52,7 @@ codeunit 10077098 "Mfg Copy Contract ori"
         PermissionDeniedErr: Label 'You do not have permission to change this %1.', Comment = '%1 = production BOM or routing, is-IS=Þú hefur ekki heimild til að breyta þessu %1.';
         PermissionExpectedTxt: Label 'read and write permission on the manufacturing tables', Comment = 'is-IS=les- og skrifheimild á framleiðslutöflunum';
         PermissionNextStepTxt: Label 'Ask for BIFROST Full ori and the manufacturing table permissions, then send the same request again.', Comment = 'is-IS=Biddu um BIFROST Full ori og heimildir á framleiðslutöflunum og sendu sömu beiðni aftur.';
-        ProductionBomKindLbl: Label 'production BOM', Comment = 'is-IS=framleiðsluefnislisti';
+        ProductionBomKindLbl: Label 'production BOM', Comment = 'is-IS=framleiðsluuppskrift';
         RoutingKindLbl: Label 'routing', Comment = 'is-IS=vinnsluleið';
         BomCertifyNextStepTxt: Label 'Certify the new version with Manufacturing.ProductionBOM.SetStatus.', Comment = 'is-IS=Staðfestu nýju útgáfuna með Manufacturing.ProductionBOM.SetStatus.';
         RoutingCertifyNextStepTxt: Label 'Certify the new version with Manufacturing.Routing.SetStatus.', Comment = 'is-IS=Staðfestu nýju útgáfuna með Manufacturing.Routing.SetStatus.';

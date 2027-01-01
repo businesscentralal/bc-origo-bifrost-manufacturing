@@ -208,7 +208,7 @@ codeunit 10077054 "Mfg Status Contract ori"
         if Kind = 2 then begin
             Effect.Add('effect', 'read');
             Effect.Add('idempotent', true);
-            Effect.Add('permissionSet', 'BIFROST MfgRead ori');
+            Effect.Add('permissionSet', 'BIFROST Read ori, BIFROST Full ori or BIFROST Mfg ori');
             Effect.Add('changes', 'Changes nothing and posts nothing.');
             Effect.Add('preconditions', Preconditions);
             exit;
