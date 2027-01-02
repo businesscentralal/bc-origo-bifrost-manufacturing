@@ -23,6 +23,29 @@ codeunit 97626 "Mfg Status Contract Tests ori"
     end;
 
     [Test]
+    procedure Scenario_Issue111_UpdateUnitCost_DescribesTheOrderLines()
+    var
+        Contract: Interface "Msg Contract ori";
+        Parameters: JsonArray;
+        Token: JsonToken;
+        Value: JsonToken;
+        Description: Text;
+    begin
+        Contract := "Message Type ori"::"Manufacturing.ProductionOrder.Finish";
+        Assert.IsTrue(Contract.GetParameters(Parameters), 'Finish declares parameters.');
+        foreach Token in Parameters do begin
+            Token.AsObject().Get('name', Value);
+            if Value.AsValue().AsText() = 'updateUnitCost' then begin
+                Token.AsObject().Get('description', Value);
+                Description := Value.AsValue().AsText();
+            end;
+        end;
+        Assert.IsTrue(Description.Contains('unit cost on the lines of the production order'), 'updateUnitCost recalculates the order lines: ' + Description);
+        Assert.IsTrue(Description.Contains('cost adjustment'), 'The item card changes only through cost adjustment: ' + Description);
+        Assert.IsFalse(Description.Contains('unit cost of the produced item'), 'The old, wrong statement is gone: ' + Description);
+    end;
+
+    [Test]
     procedure Scenario_AC15_CatalogueTexts_MatchSessionLanguage()
     var
         Discovery: Interface "Msg Interface ori";

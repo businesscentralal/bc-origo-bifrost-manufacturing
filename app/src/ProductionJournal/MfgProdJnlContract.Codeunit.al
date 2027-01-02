@@ -71,7 +71,7 @@ codeunit 10077071 "Mfg ProdJnl Contract ori"
                     Fields.Add(Contract.ResponseField('entryCount', 'integer', 'Entries that Post would create.'));
                     Fields.Add(Contract.ResponseField('linesToPost', 'integer', 'Non-empty journal lines.'));
                     Fields.Add(Contract.ResponseField('rollback', 'boolean', 'Always true: nothing was posted.'));
-                    Fields.Add(Contract.ResponseField('preview', 'array', 'Entries per table.'));
+                    Fields.Add(Contract.ResponseField('preview', 'array', 'One element per table that would get entries, with tableId, tableName, tableCaption, entryCount and entries. entries holds the rows in the shape of the records that Data.Records.Get returns.'));
                     Fields.Add(Contract.ResponseField('glEntryCount', 'integer', 'G/L entries that Post would create.'));
                     Fields.Add(Contract.ResponseField('summary', 'string', 'One sentence with the number of lines, the order and the entries.'));
                 end;
@@ -99,6 +99,12 @@ codeunit 10077071 "Mfg ProdJnl Contract ori"
     begin
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameter, 'A value is not allowed.', 'Use the parameter values in this contract.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'A JSON type, date or GUID is invalid.', 'Correct the JSON type and format.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'Neither no nor systemId was sent, or both are blank.', 'Send the order number in no or the order SystemId in systemId.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'systemId names an order with another number or status than no or productionOrderStatus.', 'Send identifiers that belong to the same order, or only one of them.'));
+        if Kind <> 0 then
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidLine, 'An element of lines is not an object, its kind is not output or consumption, it lacks lineNo, operationNo or componentLineNo, or it names an operation or component that the order does not have.', 'Correct the element named in the error; copy the lines from proposedLines of Manufacturing.ProductionJournal.Get.'));
+        if Kind = 1 then
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::NothingToPreview, 'The preview ran but posting would create no entry.', 'Send lines with a quantity or a time, or read the proposal with Manufacturing.ProductionJournal.Get.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The production order does not exist.', 'Read the record with Data.Records.Get first.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::AmbiguousRecord, 'An order number exists under more than one status.', 'Send productionOrderStatus or systemId.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The order is not Released, or there is nothing to post.', 'Change the status with Manufacturing.ProductionOrder.ChangeStatus or send lines with a quantity.'));

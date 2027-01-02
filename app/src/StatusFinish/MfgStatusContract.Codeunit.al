@@ -53,7 +53,7 @@ codeunit 10077054 "Mfg Status Contract ori"
         Parameters.Add(Contract.Parameter('systemId', 'string', false, 'Order SystemId GUID; required unless no is supplied. Every supplied identifier must agree.'));
         Parameters.Add(Contract.Parameter('productionOrderStatus', 'string', false, 'Optional current status that narrows the lookup: Simulated, Planned, FirmPlanned, Released or Finished.'));
         Parameters.Add(Contract.Parameter('postingDate', 'string', false, 'ISO date yyyy-mm-dd for backward flushing and the finished date. Default is the session work date.'));
-        Parameters.Add(Contract.Parameter('updateUnitCost', 'boolean', false, 'Default false (the Business Central page default): update the unit cost of the produced item.'));
+        Parameters.Add(Contract.Parameter('updateUnitCost', 'boolean', false, 'Default false (the Business Central page default). True recalculates the unit cost on the lines of the production order; the unit cost on the item card does not change here, only through the normal cost adjustment.'));
         Parameters.Add(Contract.Parameter('finishWithoutOutput', 'boolean', false, 'Default false. True finishes an order that has consumption or capacity posted but no output.'));
         Parameters.Add(Contract.Parameter('acceptMissingOutput', 'boolean', false, 'Default false. True acknowledges that some output is still missing.'));
         Parameters.Add(Contract.Parameter('acceptMissingConsumption', 'boolean', false, 'Default false. True acknowledges that some consumption is still missing.'));
