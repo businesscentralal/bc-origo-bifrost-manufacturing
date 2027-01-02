@@ -1,5 +1,8 @@
 namespace Origo.Bifrost.Manufacturing.Test;
 
+using Microsoft.Inventory.Item;
+using Microsoft.Manufacturing.Document;
+using Origo.Bifrost;
 using Origo.Bifrost.Manufacturing;
 using System.TestLibraries.Utilities;
 
@@ -11,6 +14,8 @@ codeunit 97645 "Prod Jnl Contract Tests ori"
 
     var
         Assert: Codeunit "Library Assert";
+        Data: Codeunit "Mfg Test Data ori";
+        Lib: Codeunit "Prod Jnl Test Lib ori";
 
     [Test]
     procedure Scenario_AC16_Contracts_Are_Complete()
@@ -63,6 +68,97 @@ codeunit 97645 "Prod Jnl Contract Tests ori"
         Assert.IsFalse(DeniedEntry(GetErrors).Contains('BIFROST MfgPost ori'), 'Get does not ask for the posting set.');
         Assert.IsFalse(DeniedEntry(PreviewErrors).Contains('BIFROST MfgPost ori'), 'PreviewPost does not ask for the posting set.');
         Assert.IsTrue(DeniedEntry(PostErrors).Contains('BIFROST MfgPost ori'), 'Post still documents the posting set.');
+    end;
+
+    [Test]
+    procedure Scenario_Issue112_AnsweredRefusalCodes_AreDocumented()
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+        MessageType: Enum "Message Type ori";
+        Request: JsonObject;
+        Line: JsonObject;
+        Lines: JsonArray;
+        Index: Integer;
+        LanguageId: Integer;
+    begin
+        Lib.PrepareReleased(Item, Order);
+        Line.Add('other', 1);
+        Lines.Add(Line);
+        for LanguageId := 1033 to 1039 do
+            if LanguageId in [1033, 1039] then
+                for Index := 1 to 3 do begin
+                    case Index of
+                        1:
+                            MessageType := MessageType::"Manufacturing.ProductionJournal.Get";
+                        2:
+                            MessageType := MessageType::"Manufacturing.ProductionJournal.PreviewPost";
+                        3:
+                            MessageType := MessageType::"Manufacturing.ProductionJournal.Post";
+                    end;
+                    Clear(Request);
+                    AssertDocumentedRefusal(MessageType, Request, 'MissingParameter', LanguageId);
+                    Request.Add('no', '');
+                    AssertDocumentedRefusal(MessageType, Request, 'MissingParameter', LanguageId);
+                    Clear(Request);
+                    Request.Add('no', 'NO-SUCH-ORDER');
+                    Request.Add('systemId', Format(Order.SystemId, 0, 4));
+                    AssertDocumentedRefusal(MessageType, Request, 'ConflictingIdentifiers', LanguageId);
+                    if Index > 1 then begin
+                        Clear(Request);
+                        Request.Add('no', Order."No.");
+                        Request.Add('lines', Lines);
+                        AssertDocumentedRefusal(MessageType, Request, 'InvalidLine', LanguageId);
+                    end;
+                end;
+        Assert.IsFalse(ErrorsText("Message Type ori"::"Manufacturing.ProductionJournal.Get").Contains('"InvalidLine"'), 'Get takes no lines.');
+        Assert.IsTrue(ErrorsText("Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost").Contains('"NothingToPreview"'), 'PreviewPost documents the empty preview.');
+        Assert.IsFalse(ErrorsText("Message Type ori"::"Manufacturing.ProductionJournal.Post").Contains('"NothingToPreview"'), 'Post previews nothing.');
+        Lib.Cleanup(Item."No.");
+    end;
+
+    [Test]
+    procedure Scenario_Issue112_PreviewDescription_NamesTheElementFields()
+    var
+        Item: Record Item;
+        Order: Record "Production Order";
+        Contract: Interface "Msg Contract ori";
+        Extra: JsonObject;
+        Answer: JsonObject;
+        Response: JsonObject;
+        Token: JsonToken;
+        Element: JsonToken;
+        Description: Text;
+        KeyName: Text;
+    begin
+        Lib.PrepareReleased(Item, Order);
+        Contract := "Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost";
+        Assert.IsTrue(Contract.GetResponse(Response), 'PreviewPost declares its response.');
+        Response.WriteTo(Description);
+        Answer := Lib.Call("Message Type ori"::"Manufacturing.ProductionJournal.PreviewPost", Order, Extra, 1033);
+        Assert.IsTrue(Answer.Get('preview', Token), 'The preview is answered.');
+        Assert.IsTrue(Token.AsArray().Count() > 0, 'The preview has at least one table.');
+        Token.AsArray().Get(0, Element);
+        foreach KeyName in Element.AsObject().Keys() do
+            Assert.IsTrue(Description.Contains(KeyName), 'The preview description names ' + KeyName + '.');
+        Assert.IsTrue(Description.Contains('Data.Records.Get'), 'The preview description names the row shape.');
+        Lib.Cleanup(Item."No.");
+    end;
+
+    local procedure AssertDocumentedRefusal(MessageType: Enum "Message Type ori"; Request: JsonObject; Code: Text; LanguageId: Integer)
+    begin
+        Data.AssertRefusal(Data.Invoke(MessageType, Request, LanguageId, false), Code);
+        Assert.IsTrue(ErrorsText(MessageType).Contains('"' + Code + '"'), 'The errors chapter lists ' + Code + '.');
+    end;
+
+    local procedure ErrorsText(MessageType: Enum "Message Type ori") Result: Text
+    var
+        Contract: Interface "Msg Contract ori";
+        Errors: JsonArray;
+    begin
+        Contract := MessageType;
+        Assert.IsTrue(Contract.GetErrors(Errors), 'The type declares its errors.');
+        Errors.WriteTo(Result);
     end;
 
     local procedure DeniedEntry(Errors: JsonArray): Text
